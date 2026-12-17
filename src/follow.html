@@ -1,0 +1,51 @@
+<main id="practice" hidden>
+ <section id="practicePanel" class="player" aria-label="Ikuti pembahasan">
+  <div class="screen">
+   <div class="row guideHeader">
+    <span class="stepId" id="guideStep">1 / 4</span>
+    <div class="ref" aria-label="Soal semula"><span>Soal</span>75% × 48 ÷ <span class="frac"><span>9</span><span>8</span></span></div>
+    <button id="tryAgain" class="orig" title="Ulangi latihan" aria-label="Ulangi latihan"><svg aria-hidden="true"><use href="#ic-again"/></svg><span>Ulangi</span></button>
+   </div>
+   <div class="ruler" aria-hidden="true"><div id="fillProgress"></div></div>
+   <div class="exercise">
+    <h2 id="ask"></h2>
+    <div class="practiceArea" id="inputArea">
+     <div id="fieldRow"><span class="lhs" id="lhs"></span><span class="eq">=</span><div id="fieldHolder"></div></div>
+     <div id="pad" role="group" aria-label="Papan tombol hitung"></div>
+    </div>
+    <div class="practiceArea" id="flip" hidden>
+     <div class="moveLine">
+      <button aria-label="Tiga per empat" data-swap="0"><span class="frac"><span>3</span><span>4</span></span></button>
+      <span>×</span><button data-swap="1" aria-label="Empat puluh delapan">48</button>
+      <span id="sign">÷</span><button data-swap="2" aria-label="Sembilan per delapan"><span class="frac"><span id="numerator">9</span><span id="denominator">8</span></span></button>
+     </div>
+    </div>
+    <div class="practiceArea" id="factors" hidden>
+     <div class="fractionBoard">
+      <div id="upper" class="factorLine" role="group" aria-label="Pembilang"></div>
+      <div class="middle"></div>
+      <div id="lower" class="factorLine" role="group" aria-label="Penyebut"></div>
+     </div>
+     <div class="workings" aria-live="polite" id="working"></div>
+    </div>
+    <div class="practiceArea" id="completion" hidden>
+      <span class="finishMark"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="m4 12 5 5 11-11"/></svg>4 langkah selesai</span>
+      <div class="finalFormula" id="finalFormula"></div>
+      <div class="checkEquation">32 × <span class="frac"><span>9</span><span>8</span></span> = 36</div>
+    </div>
+   </div>
+   <div class="message" id="feedback" role="status"></div>
+  </div>
+  <div class="guideBottom">
+    <button id="guideBack" class="orig" aria-label="Langkah sebelumnya"><svg aria-hidden="true" style="transform:rotate(180deg)"><use href="#ic-right"/></svg><span>Sebelumnya</span></button>
+    <button id="undo" class="orig" hidden><svg aria-hidden="true"><use href="#ic-again"/></svg>Urungkan</button>
+    <button id="hint" class="orig"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18c-1-4-5-4-5-9a8 8 0 0 1 16 0c0 5-4 5-5 9zM10 21h4"/></svg>Petunjuk</button>
+    <button id="guideNext" class="action">Periksa</button>
+  </div>
+ </section>
+ <aside class="chapters">
+  <div class="asideTitle"><h2>Ikuti pembahasan</h2><span id="countDone">0 / 4</span></div>
+  <nav id="guideParts" aria-label="Tahap latihan"></nav>
+  <div class="sideSummary" id="history"></div>
+ </aside>
+</main>

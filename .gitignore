@@ -1,0 +1,8 @@
+node_modules/
+test-results/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+debug.log

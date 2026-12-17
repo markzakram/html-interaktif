@@ -1,0 +1,118 @@
+#Persen dan pecahan bertingkat|Tentukan x jika 75% × 48 ÷ (9/8) = (1 − 2/3 ÷ 5/6) × x + 12,5% × 96.|20;40;80;100;160|flip:75% × 48;9/8;8/9|Dua pembagian pecahan tersembunyi di sisi persamaan yang berbeda.
+Ubah persen|75% × 48@36|Ambil tiga perempat dari 48. Ini baru bagian pertama dari ruas kiri.
+Balik pembagi|36 × 8/9@32|Pembaginya 9/8. Kalikan dengan kebalikannya dan sederhanakan 36 dengan 9.
+Cari koefisien x|1 − 2/3 × 6/5@1/5|Pembagian di dalam kurung didahulukan. Nilainya 4/5, lalu kurangkan dari satu.
+Pisahkan suku tetap|32 − 96 ÷ 8@20|Sebanyak 12,5% sama dengan seperdelapan. Setelah dikurangi, tersisa nilai x/5.
+Pulihkan x|20 ÷ (1/5)@100|Lima bagian masing-masing bernilai 20. Cek dengan memasukkan x kembali ke persamaan.
+>Potong faktor|4 × 8 − 12@20|Sederhanakan 36 dengan 9 sebelum mengalikan 8. Langsung kurangi seperdelapan dari 96.
+>Gunakan komplemen|20 × 5@100|Dua pertiga setara 4/6. Dibagi 5/6 hasilnya 4/5. Sisanya hanya seperlima.
+
+#Operasi campuran dan tanda|Nilai A = −3² + 4 × (−2)³ dan B = (−3)² − 2 × (−2)³. Hitung (A² − B²) ÷ (A + B) − A ÷ (−1).|−107;−66;−25;16;107|pair:−3²;(−3)²|Posisi tanda negatif mengubah hasil pangkat. Perhatikan juga operasi paling akhir.
+Pangkat tanpa kurung|−9 + 4 × (−8)@−41|Pangkat pada −3² hanya mengenai 3. Kubik dari −2 tetap negatif. Inilah nilai A.
+Pangkat dalam kurung|9 − 2 × (−8)@25|Kuadrat dari −3 di dalam kurung bernilai positif. Mengurangi bilangan negatif berarti menambah.
+Sederhanakan pembagian|−41 − 25@−66|Selisih kuadrat dibagi jumlahnya sama dengan A − B. Di sini A + B = −16 sehingga pembagian sah.
+Periksa tanda akhir|−66 − 41@−107|A dibagi −1 adalah positif 41. Suku terakhir mengurangkan 41 dari −66.
+>Ringkas bentuk|2 × (−41) − 25@−107|Coret faktor A + B yang tidak nol. Mengurangi A ÷ (−1) sama dengan menambah A, sehingga cukup hitung 2A − B.
+
+#Selisih kuadrat|Jika N = (2026² − 2024²) ÷ (1013² − 1012²), tentukan 3N² − 2N tanpa kalkulator.|8;12;32;40;48|pair:2026² − 2024²;1013² − 1012²|Cari kaitan skala kedua pasangan bilangan agar tidak menghitung kuadrat besar.
+Uraikan pembilang|(2026 − 2024) × 4050@8100|Gunakan selisih kali jumlah. Jumlah kedua bilangan adalah 4050.
+Uraikan penyebut|(1013 − 1012) × 2025@2025|Kedua bilangan berurutan sehingga selisihnya satu.
+Cari N|8100 ÷ 2025@4|Bandingkan kedua hasil sebelum memasukkan N ke bentuk akhir.
+Substitusi|3 × 4² − 2 × 4@40|Kuadratkan 4 sebelum mengalikan dengan 3. Soal meminta nilai bentuk ini, bukan N saja.
+>Kenali skala|2²@4|2026 dan 2024 tepat dua kali pasangan di penyebut. Setelah dikuadratkan, faktor bersama menjadi empat.
+>Faktorkan N|4 × (12 − 2)@40|Tulis target sebagai N × (3N − 2), lalu masukkan 4.
+
+#Pecahan bersarang|Untuk x positif, 1 ÷ [2 − 1 ÷ (3 − 1 ÷ (2 − 1/x))] = 12/19. Tentukan x.|2;3;4;5;6|flow:2 − 1/x;3 − 1/…;2 − 1/…|Bongkar pecahan dari luar dan pertahankan urutan pengurangan.
+Buka lapisan luar|2 − 19/12@5/12|Balik kedua ruas. Bagian yang dikurangi dari 2 adalah selisih 2 dengan 19/12.
+Buka lapisan kedua|3 − 12/5@3/5|Karena nilai kebalikan sebelumnya 5/12, isi penyebutnya 12/5. Kurangkan dari 3.
+Temukan kebalikan x|2 − 5/3@1/3|Balik lagi 3/5. Bagian yang dikurangi dari 2 sekarang adalah 1/x.
+Kembalikan x|1 ÷ (1/3)@3|Kebalikan dari sepertiga adalah tiga.
+>Telusuri sisa|3 × 5 − 12@3|Sisa pertama 2 × 12 − 19 = 5. Setelah dibalik, sisa kedua 3 × 5 − 12 = 3.
+>Sisa terakhir|3 ÷ (2 × 3 − 5)@3|Urutan sisanya 5, 3, 1. Pada lapisan terakhir 1/x = 1/3.
+
+#Desimal dan pembulatan|Hitung tepat (0,375 × 2,4 + 0,625 × 0,8) ÷ 0,035. Berapa selisih hasil itu dengan hasil jika hanya 0,035 dibulatkan ke 0,04?|4;5;6;8;10|pair:0,035;0,04|Pembulatan dilakukan pada penyebut sehingga perubahan hasil tidak sebanding secara langsung.
+Satukan pembilang|0,375 × 2,4 + 0,625 × 0,8@1,4|Kedua hasil perkalian adalah 0,9 dan 0,5. Penjumlahan dilakukan sebelum pembagian.
+Nilai tepat|1400 ÷ 35@40|Kalikan pembilang dan penyebut dengan seribu agar tidak ada koma.
+Nilai pembulatan|140 ÷ 4@35|Gunakan pembilang yang sama. Sekarang penyebutnya 0,04.
+Cari selisih|40 − 35@5|Penyebut yang lebih besar membuat hasil bagi lebih kecil.
+>Faktorkan 0,8|0,8 × (3 × 0,375 + 0,625)@1,4|Ubah 2,4 menjadi tiga kali 0,8 untuk menyederhanakan perkalian.
+>Selisih kebalikan|1400 × 5 ÷ (35 × 40)@5|Kedua pembagi menjadi 35 dan 40 setelah diskalakan. Hasil kali keduanya tepat 1400.
+
+#Pangkat berbeda basis|Jika 4ˣ + 2ˣ⁺¹ = 80 dan x bilangan real, tentukan 8ˣ ÷ 2ˣ⁻¹.|32;64;80;128;256|flow:2ˣ;4ˣ;8ˣ|Samakan basis lalu singkirkan akar yang tidak mungkin.
+Ganti variabel|80 + 1@81|Misalkan t = 2ˣ. Persamaan t² + 2t = 80 menjadi (t + 1)² dengan menambahkan 1 ke kedua ruas.
+Pilih akar positif|√81 − 1@8|Karena 2ˣ selalu positif, t + 1 juga positif. Nilai t adalah 8.
+Cari eksponen|2ˣ = 8  ⇒  x@3|Delapan adalah dua pangkat tiga.
+Gabungkan pangkat|2⁹ ÷ 2²@128|Ubah 8 menjadi 2³. Ketika membagi dengan basis sama, kurangi pangkatnya.
+>Gunakan t langsung|2 × 8²@128|Dari t(t + 2) = 80, pasangan positif berselisih dua ialah 8 dan 10. Targetnya t³ ÷ (t/2), yaitu 2t².
+
+#Akar sekawan|Hitung √(49 + 20√6) + √(49 − 20√6) tanpa mendekati nilai √6.|7;8;10;12;14|pair:49 + 20√6;49 − 20√6|Akar bersarang dapat diselesaikan tanpa pernah menaksir nilai desimalnya.
+Kalikan isi akar|49² − 20² × 6@1|Misalkan kedua akar adalah a dan b. Isi akarnya berpasangan sekawan, jadi gunakan selisih kuadrat.
+Ambil hasil kali|√1@1|Kedua akar utama tidak negatif. Karena itu ab bernilai positif.
+Kuadratkan jumlah|49 + 49 + 2 × 1@100|Pada a² + b², suku yang memuat √6 saling hapus. Tambahkan dua kali ab.
+Ambil akar positif|√100@10|Yang dicari adalah jumlah akar, sehingga gunakan akar positif dari kuadratnya.
+>Kenali dua kuadrat|2 × 5@10|49 = 25 + 24 dan 20√6 = 2 × 5 × √24. Kedua akar menjadi 5 + √24 dan 5 − √24 karena 5 lebih besar dari √24.
+
+#FPB dan KPK|Dua bilangan bulat positif mempunyai FPB 18 dan KPK 1.080. Berapa selisih terkecil yang mungkin antara kedua bilangan itu?|18;54;90;126;198|flow:18 × a;18 × b;FPB a,b = 1|Pasangan faktor terdekat bisa gagal memenuhi syarat FPB.
+Buang faktor bersama|1080 ÷ 18@60|Tulis bilangan sebagai 18a dan 18b. Karena a dan b relatif prima, hasil kalinya sama dengan KPK dibagi FPB.
+Uji pasangan terdekat|FPB(6, 10)@2|Pasangan 6 dan 10 menghasilkan 60 tetapi masih berbagi faktor. Pasangan ini tidak sah.
+Pilih pasangan sah|12 − 5@7|Pasangan 1 dan 60, 3 dan 20, 4 dan 15, serta 5 dan 12 saling prima. Selisih terkecil berasal dari 5 dan 12.
+Kembalikan pengali|7 × 18@126|Kedua bilangan semula adalah 90 dan 216. Selisihnya juga harus dikali 18.
+>Kelompokkan faktor|18 × (12 − 5)@126|Pecah 60 menjadi blok 4, 3, dan 5. Setiap blok harus utuh di satu sisi. Pembagian paling dekat adalah 4 × 3 melawan 5.
+
+#Sisa pembagian|Bilangan tiga digit terkecil yang habis dibagi 7 bersisa 3, 7, dan 13 jika dibagi berturut-turut dengan 8, 12, dan 18. Berapa bilangannya?|139;211;283;355;427|flow:8 − 3;12 − 7;18 − 13|Tiga syarat sisa dapat digabung, tetapi syarat habis dibagi 7 tetap harus dipenuhi.
+Temukan jarak bersama|18 − 13@5|Ketiga sisanya selalu kurang lima dari pembagi. Jadi n + 5 habis dibagi 8, 12, dan 18.
+Cari kelipatan bersama|KPK(8, 12, 18)@72|Gabungkan pangkat tertinggi dari faktor 2 dan 3. Maka n = 72k − 5.
+Pilih k terkecil|2k ≡ 5 (mod 7) ⇒ k@6|Karena 72 bersisa 2 saat dibagi 7, 2k harus bersisa 5. Tanda ≡ menyatakan sisa yang sama. Coba 5 + 7 = 12, kelipatan 2 pertama yang sesuai.
+Kembalikan n|72 × 6 − 5@427|Periksa 427 = 7 × 61. Semua nilai k lebih kecil gagal memenuhi syarat 7.
+>Uji opsi|432 − 5@427|Semua opsi berjarak 72. Hanya 427 yang habis dibagi 7. Periksa bahwa 432 juga kelipatan ketiga pembagi.
+
+#Dua angka terakhir|Berapa nilai yang dibentuk dua angka terakhir dari 3²⁰²⁶ + 7²⁰²⁶?|18;38;58;68;78|pair:3²⁰²⁶;7²⁰²⁶|Siklus digit satuan saja belum cukup untuk menentukan puluhan.
+Siklus basis 7|7⁴ − 2400@1|Pangkat empat berakhir 01. Sisa 2026 dibagi 4 adalah 2, jadi suku kedua berakhir 49.
+Siklus basis 3|49² − 2400@1|3¹⁰ = 59049. Kuadratkan dua digit terakhir untuk melihat bahwa 3²⁰ berakhir 01.
+Ambil pangkat sisa|3⁶ − 700@29|Sisa 2026 dibagi 20 adalah 6. Pangkat enam dari 3 adalah 729.
+Gabungkan akhiran|29 + 49@78|Cukup tambahkan dua digit terakhir kedua suku.
+>Gunakan blok sepuluh|49 × 49 − 2400@1|3¹⁰ berakhir 49. Dua blok sepuluh berakhir 01, sama seperti satu blok empat untuk basis tujuh.
+>Ambil sisa|29 + 49@78|Pangkat sisa untuk 3 adalah 6 dan untuk 7 adalah 2. Jumlahkan akhiran 729 dan 49.
+
+#Identitas aljabar|Diketahui x + 1/x = 3. Tanpa mencari x, berapa nilai x⁶ + 1/x⁶?|123;198;288;322;324|flow:x + 1/x;x³ + 1/x³;x⁶ + 1/x⁶|Hasil kali dua suku selalu satu, meski nilai x belum diketahui.
+Kuadratkan|3² − 2@7|Saat menguadratkan jumlah, kurangi dua kali x × 1/x untuk memperoleh x² + 1/x².
+Bentuk pangkat tiga|7 × 3 − 3@18|Kalikan jumlah pangkat dua dengan jumlah pangkat satu. Kurangi lagi x + 1/x untuk membuang suku silang.
+Lipatgandakan pangkat|18² − 2@322|Hasil kali x³ dan 1/x³ tetap satu. Koreksi dua suku silang sekali lagi.
+>Langsung pangkat tiga|3³ − 3 × 3@18|Gunakan a³ + b³ = (a + b)³ − 3ab(a + b), dengan ab = 1.
+>Kuadratkan sekali|18² − 2@322|Jangan lupa mengurangi dua kali hasil kali kedua suku.
+
+#Sistem persamaan|Jika 2x + 3y − z = 19 dan 4x − y + 3z = 31, berapa nilai (8x + 5y + z) ÷ 3?|17;21;23;25;29|pair:2x + 3y − z;4x − y + 3z|Dua persamaan tidak menentukan tiga variabel secara terpisah, tetapi bisa menentukan target.
+Cocokkan y|3 × 2 − 1@5|Gandakan persamaan pertama lalu tambahkan persamaan kedua. Koefisien y menjadi 5.
+Periksa z|−2 + 3@1|Koefisien z menjadi 1. Koefisien x juga sesuai karena 2 × 2 + 4 = 8.
+Jumlahkan ruas kanan|2 × 19 + 31@69|Operasi yang dikenakan pada ruas kiri juga dilakukan pada ruas kanan.
+Bagi sesuai target|69 ÷ 3@23|Ekspresi yang diminta hanya sepertiga dari kombinasi tersebut.
+>Baca koefisien|(19 × 2 + 31) ÷ 3@23|Perhatikan pasangan koefisien x dan z. Dua kali persamaan pertama ditambah persamaan kedua langsung memberi pembilang target.
+
+#Nol akhir faktorial|Berapa banyak angka nol berurutan di ujung kanan hasil 250! ÷ [(50!)² × 25!]?|27;30;32;35;38|flow:250!;(50!)²;25!|Hitung pangkat faktor prima dalam hasil bagi, termasuk kelipatan 25 dan 125.
+Faktor lima di atas|50 + 10 + 2@62|Di dalam 250! ada 50 kelipatan 5, sepuluh kelipatan 25, dan dua kelipatan 125. Setiap lapisan memberi faktor tambahan.
+Faktor lima pada 50!|10 + 2@12|Ada sepuluh kelipatan 5 dan dua kelipatan 25. Nilai ini dipakai dua kali.
+Faktor lima di bawah|2 × 12 + 5 + 1@30|Tambahkan faktor dari 25!, yaitu lima ditambah satu.
+Kurangi pangkat|62 − 30@32|Setiap nol membutuhkan sepasang 2 dan 5. Faktor 2 tersisa 244 − 94 − 22 = 128, jadi jumlah faktor 5 membatasi banyak nol.
+>Kurangi per lapisan|(50 − 20 − 5) + (10 − 4 − 1) + 2@32|Hitung langsung selisih jumlah kelipatan 5, 25, dan 125 di pembilang dan penyebut. Faktor 2 mencukupi.
+
+#Penjumlahan teleskopik|Hitung 192 × [1/(2×5) + 1/(5×8) + 1/(8×11) + … + 1/(29×32)]. Setiap faktor bertambah 3.|20;24;28;30;36|flow:1/2 − 1/5;1/5 − 1/8;… − 1/32|Pecah tiap suku agar bagian tengah saling menghapus.
+Selisih penyebut|5 − 2@3|Selisih setiap pasangan selalu tiga. Maka 1/[a(a+3)] sama dengan sepertiga dari 1/a − 1/(a+3).
+Keluarkan pengali|192 ÷ 3@64|Tarik faktor sepertiga ke depan. Setiap suku negatif di tengah berpasangan dengan suku positif berikutnya.
+Sisa pertama|64 × 1/2@32|Bagian positif paling awal tidak memiliki pasangan.
+Kurangi sisa akhir|32 − 64 × 1/32@30|Satu-satunya pengurang yang tersisa adalah bagian terakhir.
+>Ambil kedua ujung|64 × (1/2 − 1/32)@30|Selisih penyebut tiga membuat pengali menjadi 64. Setelah bagian tengah hilang, hitung 32 dikurangi 2.
+
+#Operasi simbol khusus|Didefinisikan a ◆ b = a² − ab + b². Jika x positif dan x ◆ 6 = 31, hitung (x ◆ 2) ◆ 3 untuk x terbesar.|127;157;217;313;343|flow:x ◆ 6;x ◆ 2;… ◆ 3|Operasi bertingkat dilakukan sesuai kurung. Persamaan awal memiliki dua akar positif.
+Lengkapi kuadrat|31 − 27@4|x² − 6x + 36 = (x − 3)² + 27. Pindahkan konstanta 27 ke kanan.
+Pilih nilai terbesar|3 + √4@5|Akar lainnya 1. Syarat terbesar menentukan pilihan.
+Operasi pertama|5² − 5 × 2 + 2²@19|Gunakan definisi simbol untuk pasangan x dan 2.
+Operasi luar|19² − 19 × 3 + 3²@313|Ganti seluruh isi kurung dengan 19, lalu terapkan definisi sekali lagi.
+>Gunakan selisih|(5 − 2)² + 5 × 2@19|x = 5 dan x = 1 sama-sama memenuhi. Pilih 5. Bentuk a ◆ b sama dengan (a − b)² + ab.
+>Hitung lewat 16|16² + 19 × 3@313|Untuk 19 dan 3, selisihnya 16. Kuadrat 16 mudah dihitung di kepala.
+
+#Bilangan dan nilai tempat|Bilangan tiga digit bernilai 396 lebih besar daripada bilangan yang dibaca terbalik. Jumlah digitnya 16. Digit puluhan dua kali digit satuan. Tentukan bilangan semula.|642;673;736;763;862|flow:Ratusan;Puluhan;Satuan|Pembalikan digit menghilangkan kontribusi tempat puluhan.
+Selisih digit ujung|396 ÷ 99@4|Selisih bilangan dan kebalikannya adalah 99 kali selisih digit ratusan dan satuan.
+Cari satuan|(16 − 4) ÷ 4@3|Jika satuan s, ratusan s + 4 dan puluhan 2s. Jumlahnya 4s + 4 = 16.
+Cari puluhan|2 × 3@6|Puluhan dua kali satuan. Ratusannya empat lebih besar dari satuan.
+Susun digit|700 + 60 + 3@763|Cek dengan membalik angka. Selisih 763 dan 367 tepat 396.
+>Gunakan opsi|367 + 396@763|Saring opsi yang digit tengahnya dua kali digit terakhir. Periksa jumlah digit dan selisih terbalik untuk mengunci pilihan.

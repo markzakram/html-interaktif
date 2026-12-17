@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perbandingan dan rasio · TIU Numerik</title>
+<style>:root{color-scheme:light dark}body{max-width:890px;margin:0 auto;padding:14px 4px 30px;background:light-dark(#f4f7fc,#0d141f);font:15px/1.5 "Segoe UI",sans-serif}body>a{margin:10px;text-decoration:none;font-weight:600;color:light-dark(#076353,#68e4ca)}button,select,input{font:inherit;color:inherit}button{cursor:pointer}svg{display:block}</style></head>
+<body><a href="../index.html">← Kembali ke koleksi TIU</a>
+<div id="tiu-bagian" class="viz-dotted-background" lang="id">
+<style>
+#tiu-bagian{padding:9px;container-type:inline-size}
+#tiu-bagian .lesson{
+  --paper:light-dark(#fff,#171924);--ink:light-dark(#19223c,#f0f3ff);--sub:light-dark(#52607a,#b0bad3);
+  --edge:light-dark(#e1e6f0,#34394b);--soft:light-dark(#f1f4f9,#272c3b);--board:light-dark(#f6f8fe,#101522);
+  --blue:light-dark(#3d50d3,#9fabff);--teal:light-dark(#007969,#52dfc7);--violet:light-dark(#9241bd,#d49bff);
+  --gold:light-dark(#ac5306,#ffbd66);--action:light-dark(#3748cf,#a6b2ff);--onaction:light-dark(#fff,#151934);
+  background:var(--paper);color:var(--ink);border-radius:19px;border:1px solid var(--edge);
+  font:400 14px/1.45 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;
+  box-shadow:0 5px 16px light-dark(#17234309,#0002);overflow:hidden;
+}
+#tiu-bagian .lesson *{box-sizing:border-box}
+#tiu-bagian .lesson [hidden]{display:none!important}
+#tiu-bagian .lesson button,#tiu-bagian .lesson select{appearance:none;font:inherit;cursor:pointer;border:0;background:transparent;color:inherit;margin:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;transition:background .13s}
+#tiu-bagian .lesson button:disabled{opacity:.32;cursor:default}
+#tiu-bagian .lesson button:not(:disabled):hover,#tiu-bagian .lesson select:hover{background:var(--soft)}
+#tiu-bagian .lesson button:focus-visible,#tiu-bagian .lesson select:focus-visible,#tiu-bagian .lesson input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#tiu-bagian .lesson svg{display:block;flex-shrink:0}
+#tiu-bagian .top{padding:16px 21px 14px;display:grid;gap:13px}
+#tiu-bagian .brand,#tiu-bagian .chap,#tiu-bagian .tools,#tiu-bagian .playback,#tiu-bagian .rail,#tiu-bagian .checktitle{display:flex;align-items:center}
+#tiu-bagian .brand{gap:9px;font-size:14px;font-weight:650;flex-wrap:wrap}
+#tiu-bagian .brand svg{color:var(--blue)}
+#tiu-bagian .brand .topic{color:var(--sub);font-weight:500}
+#tiu-bagian .level{font-size:11.5px;font-weight:650;color:var(--tone);border-radius:20px;background:color-mix(in srgb,var(--tone) 10%,var(--paper));padding:3px 10px;letter-spacing:.1px}
+#tiu-bagian .picker{display:grid;gap:6px;grid-template-columns:repeat(10,minmax(0,1fr))}
+#tiu-bagian .picker button{height:34px;color:var(--sub);background:var(--soft);font-size:13px;font-weight:600}
+#tiu-bagian .picker button[aria-current=true],#tiu-bagian .picker button[aria-current=true]:hover,#tiu-bagian .tools .main,#tiu-bagian .tools .main:hover{background:var(--action);color:var(--onaction)}
+#tiu-bagian .picker button:not([aria-current=true]):hover{background:var(--edge)}
+#tiu-bagian .prompt{font-size:16px;line-height:1.5;letter-spacing:-.12px}
+#tiu-bagian b{font-weight:680}
+#tiu-bagian .board{margin:0 12px;border-radius:14px;position:relative;isolation:isolate;overflow:hidden;padding:15px 18px 14px;background:var(--board)}
+#tiu-bagian .board:before{content:"";position:absolute;inset:0;background:radial-gradient(color-mix(in srgb,var(--sub) 14%,transparent) .8px,transparent .95px) 0 0/15px 15px;z-index:-1;mask-image:linear-gradient(transparent,#000 26%,#000 65%,transparent 90%)}
+#tiu-bagian .chap{gap:9px;min-height:22px;line-height:1.25}
+#tiu-bagian .count{color:var(--blue);font-weight:700;font-size:12px;white-space:nowrap}
+#tiu-bagian .ctitle{font-weight:650;font-size:14px}
+#tiu-bagian .chap .sep{width:1px;height:13px;background:var(--edge)}
+#tiu-bagian .graph{height:151px;width:100%;display:block;margin:5px auto 0;max-width:580px;overflow:visible}
+#tiu-bagian .math{min-height:51px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(5px,1.6cqw,12px);letter-spacing:-.4px;font-size:clamp(21px,4.6cqw,30px);font-weight:650;line-height:1.2}
+#tiu-bagian .math span{display:inline-block;white-space:nowrap}
+#tiu-bagian .math .op{font-weight:400;color:var(--sub)}
+#tiu-bagian .math .answer{padding:4px 9px 5px;color:var(--teal);background:color-mix(in srgb,var(--teal) 11%,var(--paper));border-radius:9px}
+#tiu-bagian .math .a{color:var(--blue)}
+#tiu-bagian .math .b{color:var(--teal)}
+#tiu-bagian .math .c{color:var(--violet)}
+#tiu-bagian .math .x{color:var(--gold)}
+#tiu-bagian .caption{max-width:550px;margin:9px auto 0;font-size:14px;line-height:1.45;min-height:41px;text-align:center;text-wrap:pretty}
+#tiu-bagian .transport{padding:8px 21px 12px}
+#tiu-bagian .rail{gap:14px}
+#tiu-bagian .time{font-size:12px;font-weight:500;color:var(--sub);white-space:nowrap}
+#tiu-bagian .scrub{flex:1;position:relative;min-width:0;height:32px;display:flex;align-items:center}
+#tiu-bagian .scrub input{width:100%;height:100%;margin:0;position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}
+#tiu-bagian .scrub:focus-within{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+#tiu-bagian .track{width:100%;height:6px;background:linear-gradient(to right,var(--blue) 0 var(--played),var(--edge) var(--played) 100%);border-radius:6px;position:relative}
+#tiu-bagian .track i{position:absolute;top:0;bottom:0;border-left:3px solid var(--paper)}
+#tiu-bagian .track:after{content:"";width:13px;height:13px;position:absolute;background:var(--blue);border-radius:50%;top:50%;left:var(--played);transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--paper)}
+#tiu-bagian .tools{justify-content:space-between;gap:10px;flex-wrap:wrap}
+#tiu-bagian .playback{gap:4px}
+#tiu-bagian .tools button,#tiu-bagian .tools select{font-size:13px;font-weight:600;min-width:35px;min-height:36px}
+#tiu-bagian .tools .main{padding:0 14px;min-width:95px;min-height:40px;border-radius:11px}
+#tiu-bagian .tools .main:hover{filter:brightness(1.08)}
+#tiu-bagian .tools select{padding:0 6px;min-width:52px;text-align:center;text-align-last:center;background:var(--soft);color:var(--sub)}
+#tiu-bagian .tools .quiz{padding:0 10px;color:var(--blue);margin-left:auto}
+#tiu-bagian .quiz[aria-expanded=true]{background:var(--soft)}
+#tiu-bagian .test{padding:15px 21px 18px;border-top:1px solid var(--edge)}
+#tiu-bagian .checktitle{gap:8px;font-weight:600}
+#tiu-bagian .choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+#tiu-bagian .choices button{border:1px solid var(--edge);padding:7px 14px;min-height:38px;font-size:14px;font-weight:550}
+#tiu-bagian .choices button[aria-pressed=true]{color:var(--tone);border-color:var(--tone);background:color-mix(in srgb,var(--tone) 8%,var(--paper))}
+#tiu-bagian .feedback{margin-top:9px;color:var(--tone);font-size:14px}
+#tiu-bagian .feedback:empty{display:none}
+#tiu-bagian .smallnav{display:none}
+@media (pointer:coarse){
+ #tiu-bagian .picker button,#tiu-bagian .tools button,#tiu-bagian .choices button,#tiu-bagian select,#tiu-bagian .tools select,#tiu-bagian .scrub{min-height:44px;min-width:44px}
+}
+@container (max-width:535px){
+ #tiu-bagian .top{padding:13px 13px 12px;gap:10px}
+ #tiu-bagian .brand{gap:7px;font-size:13px}
+ #tiu-bagian .picker{display:none}
+ #tiu-bagian .smallnav{display:flex;align-items:center;gap:7px}
+ #tiu-bagian .lesson .smallnav select{flex:1;appearance:auto;min-width:0;background:var(--soft);padding:5px 9px;font-size:14px;font-weight:600}
+ #tiu-bagian .smallnav button{min-width:44px;min-height:40px;background:var(--soft)}
+ #tiu-bagian .prompt{font-size:15px}
+ #tiu-bagian .board{padding:12px 10px;margin:0 7px}
+ #tiu-bagian .chap{gap:7px}
+ #tiu-bagian .graph{height:146px}
+ #tiu-bagian .caption{font-size:13.5px;min-height:59px}
+ #tiu-bagian .transport{padding:6px 13px 10px}
+ #tiu-bagian .tools{gap:6px}
+ #tiu-bagian .playback{gap:1px}
+ #tiu-bagian .test{padding:13px}
+ #tiu-bagian .tools .quiz{padding:0 6px}
+ #tiu-bagian .tools .main{min-width:84px;padding:0 9px}
+}
+@container (max-width:448px){
+ #tiu-bagian .tools .quiz{width:100%;background:var(--soft);margin-top:3px}
+ #tiu-bagian .tools .playback{flex:1;justify-content:space-between;max-width:260px}
+ #tiu-bagian .tools .speed{margin-left:auto}
+ #tiu-bagian .math{font-size:clamp(18px,5.7cqw,23px);gap:5px}
+}
+@container (max-width:338px){
+ #tiu-bagian .brand .num{display:none}
+ #tiu-bagian .level{font-size:11px}
+ #tiu-bagian .math .answer{padding:4px 5px}
+ #tiu-bagian .tools .main{min-width:76px;padding:0 6px}
+ #tiu-bagian .ctitle{font-size:13px}
+ #tiu-bagian .tools select{min-width:46px;padding:0 2px}
+}
+</style>
+<section class="lesson" aria-label="Pembahasan interaktif TIU numerik">
+  <div class="top">
+    <div class="brand">
+      <svg width="21" height="21" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><rect x="1" y="12" width="5" height="9" rx="2"/><rect x="8.5" y="7" width="5" height="14" rx="2"/><rect x="16" y="1" width="5" height="20" rx="2"/></svg>
+      <span>TIU<span class="num"> Numerik</span></span><span class="topic">/</span><span>Perbandingan</span><span class="level"></span>
+    </div>
+    <div class="picker" role="group" aria-label="Pilih nomor soal"></div>
+    <div class="smallnav">
+      <button type="button" class="lastQuestion" aria-label="Soal sebelumnya"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m13 4-6 6 6 6"/></svg></button>
+      <select class="pick" aria-label="Nomor soal"></select>
+      <button type="button" class="nextQuestion" aria-label="Soal berikutnya"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button>
+    </div>
+    <div class="prompt" aria-live="polite"></div>
+  </div>
+  <div class="board">
+    <div class="chap"><span class="count"></span><span class="sep"></span><span class="ctitle"></span></div>
+    <svg class="graph" role="img" aria-label="Diagram bagian kelereng"></svg>
+    <div class="math" aria-label="Perhitungan"></div>
+    <div class="caption" aria-live="polite"></div>
+  </div>
+  <div class="transport">
+    <div class="rail">
+      <div class="scrub"><div class="track"></div><input type="range" min="0" value="0" step="0.05" aria-label="Posisi pembahasan"></div>
+      <span class="time"></span>
+    </div>
+    <div class="tools">
+      <div class="playback">
+        <button class="main" type="button"></button>
+        <button class="back" type="button" aria-label="Langkah sebelumnya"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 3h2v14H3zm14 .5v13L7 10Z"/></svg></button>
+        <button class="again" type="button" aria-label="Putar ulang langkah ini"><svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9a8 8 0 1 1 .9 6M3.5 3.7V9h5.3"/></svg></button>
+        <button class="next" type="button" aria-label="Langkah berikutnya"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M15 3h2v14h-2zM3 3.5v13L13 10Z"/></svg></button>
+      </div>
+      <select class="speed" aria-label="Kecepatan putar"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
+      <button class="quiz" type="button" aria-expanded="false" aria-controls="tiu-coba"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M7.8 7.5a2.25 2.25 0 1 1 3 2.1q-.8.35-.8 1.5M10 14h.01"/></svg><span>Cek pemahaman</span></button>
+    </div>
+  </div>
+  <div class="test" id="tiu-coba" hidden>
+    <div class="checktitle"></div>
+    <div class="choices"></div>
+    <div class="feedback" role="status"></div>
+  </div>
+</section>
+</div>
+<script>
+(()=>{
+"use strict";
+const root=document.getElementById("tiu-bagian"), $=s=>root.querySelector(s);
+const names=["Ayu","Bima","Citra"], inks=["var(--blue)","var(--teal)","var(--violet)"];
+const seq=(title,eq,cap,fx={})=>({title,eq,cap,dur:Math.max(6,Math.ceil(cap.split(" ").length*.39+1.25)),...fx});
+const first=(parts,cap,fx={})=>seq("Gambar perbandingannya",parts.map((n,i)=>["a","b","c"][i]+n).join(" : "),cap,{intro:true,...fx});
+const unit=(v,n,cap,fx={})=>seq("Cari nilai satu bagian",v+" ÷ "+n+" = !"+v/n,cap,{reveal:true,...fx});
+const total=(pieces,val,cap,fx={})=>seq("Jumlahkan semua kelereng",pieces+" × "+val+" = !"+pieces*val,cap,{fill:true,all:true,...fx});
+const combined=[
+ seq("Samakan bagian Bima","a1 : b2 → a3 : b6","Kalikan kedua angka pada rasio Ayu dan Bima dengan 3. Bima kini punya 6 bagian.",{rows:[3,6,0],split:3}),
+ seq("Ubah rasio Bima dan Citra","b3 : c5 → b6 : c10","Kalikan kedua angka pada rasio kedua dengan 2. Bima juga punya 6 bagian di sini.",{rows:[0,6,10],split:2}),
+ seq("Gabungkan kedua rasio","a3 : b6 : c10","Bima adalah orang yang sama dalam kedua rasio. Enam bagiannya cukup dihitung sekali.",{intro:true})
+];
+const list=[
+{
+ topic:"Nilai satu bagian",r:[2,3],u:4,given:[8,null],beads:true,
+ prompt:"Kelereng Ayu dan Bima berbanding <b>2 : 3</b>. Ayu punya <b>8 kelereng</b>. Berapa kelereng Bima?",
+ steps:[
+ first([2,3],"Ayu mendapat 2 bagian dan Bima 3 bagian. Setiap kotak mewakili jumlah kelereng yang sama."),
+ unit(8,2,"Delapan kelereng Ayu terbagi rata ke dalam dua kotak. Jadi, tiap kotak berisi 4 kelereng.",{focus:0}),
+ seq("Isi tiga bagian Bima","b4 + b4 + b4 = !12","Isi setiap kotak Bima dengan 4 kelereng. Menjumlahkan tiga kotak sama dengan mengalikan 4 dengan 3.",{target:1}),
+ seq("Ringkas hitungannya","b3 × 4 = !12","Bima punya 12 kelereng. Untuk soal serupa, cari isi satu kotak lalu kalikan dengan banyak kotak yang ditanya.",{fill:true,focus:1})
+ ],
+ test:["Untuk mencari isi satu kotak, 8 perlu dibagi berapa?",["2","3","5"],0,["Delapan kelereng itu milik Ayu, yang mendapat 2 bagian.","Tiga adalah banyak bagian Bima. Angka 8 berasal dari sisi Ayu.","Lima bagian mencakup keduanya, sedangkan 8 hanya milik Ayu."]]
+},
+{
+ topic:"Jumlah dua orang",r:[3,5],u:6,given:[null,30],
+ prompt:"Kelereng Ayu dan Bima berbanding <b>3 : 5</b>. Bima punya <b>30 kelereng</b>. Berapa jumlah kelereng mereka?",
+ steps:[
+ first([3,5],"Mulai dari Bima karena jumlah kelerengnya diketahui. Lima kotak Bima berisi 30 kelereng."),
+ unit(30,5,"Bagi 30 ke dalam lima kotak yang sama besar. Satu kotak berisi 6 kelereng.",{focus:1}),
+ seq("Hitung bagian keduanya","a3 + b5 = !8","Soal menanyakan jumlah milik kedua anak. Gabungkan 3 kotak Ayu dan 5 kotak Bima.",{fill:true,all:true}),
+ total(8,6,"Ada 8 kotak, masing-masing berisi 6 kelereng. Jumlahnya 48 kelereng. Hasilnya juga sama dengan 18 ditambah 30.")
+ ],
+ test:["Jika yang ditanya jumlah milik keduanya, berapa kotak yang dihitung?",["2 kotak","5 kotak","8 kotak"],2,["Dua kotak adalah selisih antara kedua baris.","Lima kotak hanya mencakup milik Bima.","Semua bagian Ayu dan Bima dihitung, yaitu 3 ditambah 5."]]
+},
+{
+ topic:"Diketahui jumlah",r:[3,5],u:4,
+ prompt:"Kelereng Ayu dan Bima berbanding <b>3 : 5</b>. Jumlahnya <b>32 kelereng</b>. Berapa kelereng Bima?",
+ steps:[
+ first([3,5],"Angka 32 mencakup seluruh kelereng Ayu dan Bima. Karena itu, hitung kotak di kedua baris."),
+ seq("Hitung seluruh bagian","a3 + b5 = !8","Gabungkan 3 bagian Ayu dan 5 bagian Bima. Kini kita tahu bahwa 32 kelereng mengisi 8 kotak.",{all:true}),
+ unit(32,8,"Bagi jumlah kelereng dengan jumlah kotak. Tiap kotak berisi 4 kelereng."),
+ seq("Ambil bagian Bima","b5 × 4 = !20","Bima memiliki 5 dari 8 bagian. Kelima kotak itu berisi 20 kelereng.",{target:1})
+ ],
+ test:["Jika jumlahnya berubah menjadi 40, berapa isi satu kotak?",["5 kelereng","8 kelereng","20 kelereng"],0,["Jumlah bagian tetap 8. Jadi 40 dibagi 8 menghasilkan 5.","Membagi 40 dengan 5 akan menganggap semuanya milik Bima.","Dua adalah selisih bagian. Di sini yang diketahui adalah jumlah kelereng."]]
+},
+{
+ topic:"Diketahui selisih",r:[3,5],u:12,delta:24,
+ prompt:"Kelereng Ayu dan Bima berbanding <b>3 : 5</b>. Selisihnya <b>24 kelereng</b>. Berapa kelereng Bima?",
+ steps:[
+ first([3,5],"Perhatikan ujung kedua baris. Bima punya lebih banyak kelereng, tetapi hanya kelebihannya yang bernilai 24."),
+ seq("Pasangkan kotak yang sama","b5 − a3 = !2","Tiga kotak Bima berpasangan dengan tiga kotak Ayu. Dua kotak yang tersisa mewakili selisih 24 kelereng.",{diff:[0,1]}),
+ unit(24,2,"Dua kotak yang disorot berisi 24 kelereng. Bagi 24 dengan 2 untuk mendapat isi satu kotak.",{diff:[0,1]}),
+ seq("Hitung kelima kotak Bima","b5 × 12 = !60","Setiap kotak berisi 12 kelereng. Bima punya 60 kelereng dan Ayu punya 36. Selisihnya tepat 24.",{target:1})
+ ],
+ test:["Mengapa 24 dibagi 2?",["Karena ada 2 anak","Karena ada 2 kotak lebih","Seharusnya dibagi 8"],1,["Banyak anak tidak menentukan pembagi. Lihat kotak Bima yang tidak punya pasangan.","Dua kotak tambahan milik Bima itulah yang bernilai 24.","Delapan dipakai jika 24 adalah jumlah kelereng. Di soal ini, 24 adalah selisihnya."]]
+},
+{
+ topic:"Mencari selisih",r:[4,7],u:5,
+ prompt:"Kelereng Ayu dan Bima berbanding <b>4 : 7</b>. Jumlahnya <b>55 kelereng</b>. Berapa selisihnya?",
+ steps:[
+ first([4,7],"Kita tahu jumlah seluruh kelereng, sedangkan yang ditanya adalah kelebihan kelereng Bima."),
+ seq("Cari pembagi dari informasi awal","a4 + b7 = !11","Angka 55 mencakup kedua baris. Hitung semua kotak lebih dulu, termasuk yang saling berpasangan.",{all:true}),
+ unit(55,11,"Sebelas kotak berisi 55 kelereng. Masing-masing kotak berisi 5 kelereng."),
+ seq("Sisihkan pasangan yang sama","b7 − a4 = !3","Empat kotak di tiap baris saling berpasangan. Bima punya 3 kotak tambahan.",{fill:true,diff:[0,1]}),
+ seq("Ubah selisih menjadi kelereng","x3 × 5 = !15","Tiga kotak tambahan berisi 15 kelereng. Cek dengan mengurangi 35 milik Bima dengan 20 milik Ayu.",{fill:true,diff:[0,1]})
+ ],
+ test:["Walaupun ditanya selisih, mengapa langkah awal memakai 4 + 7?",["55 adalah jumlah","55 adalah selisih"],0,["Informasi awal yang menentukan pembagi. Selisih dicari setelah isi per kotak diketahui.","Kalimat soal menyebut jumlah. Membagi 55 dengan selisih bagian akan salah menafsirkan 55."]]
+},
+{
+ topic:"Tiga orang",r:[2,3,5],u:6,
+ prompt:"Kelereng Ayu, Bima, dan Citra berbanding <b>2 : 3 : 5</b>. Citra punya <b>18 kelereng lebih banyak</b> dari Ayu. Berapa jumlah kelereng ketiganya?",
+ steps:[
+ first([2,3,5],"Ada tiga orang. Informasi selisih 18 hanya menghubungkan Citra dan Ayu."),
+ seq("Bandingkan Citra dengan Ayu","c5 − a2 = !3","Abaikan baris Bima untuk sementara. Tiga kotak terakhir Citra mewakili 18 kelereng.",{diff:[0,2]}),
+ unit(18,3,"Tiap kotak berisi 6 kelereng. Nilai ini juga berlaku untuk bagian Bima.",{diff:[0,2]}),
+ seq("Masukkan lagi bagian Bima","a2 + b3 + c5 = !10","Karena yang ditanya jumlah ketiganya, hitung seluruh 10 kotak.",{fill:true,all:true}),
+ total(10,6,"Ayu memiliki 12, Bima 18, dan Citra 30 kelereng. Jumlah seluruhnya 60 kelereng.")
+ ],
+ test:["Bagian siapa yang dipakai untuk mencari isi satu kotak?",["Ayu dan Citra","Bima dan Citra","Semua anak"],0,["Selisih 18 mengacu langsung pada Citra dan Ayu.","Angka 18 membandingkan Citra dengan Ayu. Bagian Bima belum diperlukan.","Seluruh bagian dipakai di akhir, saat menghitung jumlah."]]
+},
+{
+ topic:"Berbagi sama rata",r:[3,5],u:8,
+ prompt:"Kelereng Ayu dan Bima berbanding <b>3 : 5</b>. Jumlahnya <b>64 kelereng</b>. Berapa yang harus diberikan Bima kepada Ayu agar sama banyak?",
+ steps:[
+ first([3,5],"Saat Bima memberi Ayu kelereng, jumlah keduanya tetap 64. Hanya pemiliknya yang berubah."),
+ unit(64,8,"Tiga bagian Ayu dan lima bagian Bima membentuk 8 bagian. Satu bagian berisi 8 kelereng."),
+ seq("Hitung selisih awal","b40 − a24 = !16","Bima punya 40 dan Ayu 24 kelereng. Ada selisih 16 kelereng, setara dua kotak.",{fill:true,diff:[0,1]}),
+ seq("Pindahkan satu kotak","16 ÷ 2 = !8","Setiap kelereng yang berpindah mengurangi selisih sebanyak dua. Bima cukup memberi Ayu 8 kelereng.",{fill:true,move:[1,0,1],dur:9}),
+ seq("Periksa jumlah akhir","a32 + b32 = !64","Sekarang masing-masing punya 32 kelereng. Jumlah keduanya tetap 64, jadi pemindahan 8 kelereng sudah tepat.",{rows:[4,4],fill:true,all:true})
+ ],
+ test:["Jika Bima memberi Ayu 1 kelereng, selisihnya berkurang berapa?",["1 kelereng","2 kelereng","Tetap"],1,["Kelereng Bima berkurang satu dan milik Ayu juga bertambah satu. Kedua perubahan ini memperkecil jarak.","Satu berkurang dari Bima, satu bertambah untuk Ayu. Selisih berkurang dua.","Yang tetap adalah jumlah kelereng keduanya."]]
+},
+{
+ topic:"Rasio berantai",r:[4,6,9],u:4,
+ prompt:"Perbandingan kelereng <b>Ayu dan Bima 2 : 3</b>, sedangkan <b>Bima dan Citra 2 : 3</b>. Jumlah ketiganya <b>76 kelereng</b>. Berapa kelereng Citra?",
+ steps:[
+ seq("Samakan bagian Bima","a2 : b3 → a4 : b6","Bima muncul dengan 3 bagian dan 2 bagian. Pilih 6 sebagai kelipatan bersama. Kalikan rasio pertama dengan 2.",{rows:[4,6,0],split:2}),
+ seq("Sesuaikan rasio kedua","b2 : c3 → b6 : c9","Kalikan kedua angka pada rasio Bima dan Citra dengan 3. Sekarang Bima juga memiliki 6 bagian.",{rows:[0,6,9],split:3}),
+ first([4,6,9],"Tuliskan Bima sekali saja. Kini semua kotak sama besar dan perbandingan ketiganya adalah 4 banding 6 banding 9."),
+ seq("Hitung jumlah bagian","a4 + b6 + c9 = !19","Gabungkan ketiga baris. Ada 19 kotak yang bersama-sama berisi 76 kelereng.",{all:true}),
+ unit(76,19,"Isi satu kotak adalah 4 kelereng. Gunakan nilai ini pada baris Citra."),
+ seq("Ambil sembilan bagian Citra","c9 × 4 = !36","Citra memiliki 36 kelereng. Kita bisa memeriksa jumlahnya dari 16 milik Ayu, 24 milik Bima, dan 36 milik Citra.",{target:2})
+ ],
+ test:["Mengapa angka untuk Bima disamakan menjadi 6?",["Karena 6 kelipatan 2 dan 3","Karena ada 3 orang"],0,["Bima mewakili jumlah yang sama dalam kedua rasio. Enam adalah kelipatan bersama terkecil dari 2 dan 3.","Banyak orang tidak menentukan penyebut bersama. Lihat angka Bima pada kedua rasio."]]
+},
+{
+ topic:"Rasio berubah",r:[2,3],u:4,cols:5,
+ prompt:"Kelereng Ayu dan Bima mula-mula berbanding <b>2 : 3</b>. Setelah masing-masing mendapat <b>8 kelereng lagi</b>, rasionya menjadi <b>4 : 5</b>. Berapa kelereng Bima semula?",
+ steps:[
+ first([2,3],"Semula Bima unggul satu bagian. Perhatikan selisihnya saat kedua anak menerima tambahan yang sama."),
+ seq("Temukan apa yang tetap","a2 : b3 → a4 : b5","Keduanya menerima 8 kelereng. Selisihnya tetap, dan pada kedua rasio selisihnya sama-sama satu bagian. Jadi ukuran bagiannya sama.",{grow:true,rows:[4,5],dur:10}),
+ seq("Bandingkan baris Ayu","a4 − a2 = !2","Dari 2 kotak menjadi 4 kotak, Ayu bertambah 2 kotak. Dua kotak tambahan itu bernilai 8 kelereng.",{added:true,rows:[4,5]}),
+ unit(8,2,"Tambahan 8 dibagi ke dua kotak. Setiap bagian bernilai 4 kelereng, baik sebelum maupun sesudah penambahan.",{added:true,rows:[4,5]}),
+ seq("Kembali ke kondisi awal","b3 × 4 = !12","Yang ditanya kelereng Bima semula. Gunakan 3 bagian awal, sehingga jawabannya 12 kelereng.",{target:1})
+ ],
+ test:["Apa yang tetap ketika kedua anak mendapat tambahan yang sama?",["Jumlah","Selisih","Perbandingan"],1,["Dua anak masing-masing mendapat 8, sehingga jumlah naik 16.","Menambah dua bilangan dengan nilai yang sama mempertahankan selisihnya.","Rasio berubah dari 2 banding 3 menjadi 4 banding 5."]]
+},
+{
+ topic:"Rasio dan perpindahan",r:[3,6,10],u:6,
+ prompt:"Perbandingan kelereng <b>Ayu dan Bima 1 : 2</b>, sedangkan <b>Bima dan Citra 3 : 5</b>. Setelah Citra memberi Bima <b>12 kelereng</b>, keduanya punya sama banyak. Berapa jumlah kelereng ketiganya?",
+ steps:[
+ ...combined,
+ seq("Cari selisih bagian semula","c10 − b6 = !4","Citra memiliki 4 bagian lebih banyak dari Bima. Kita perlu tahu berapa kelereng yang diwakili 4 bagian ini.",{diff:[1,2]}),
+ seq("Telusuri perpindahan 12 kelereng","12 + 12 = !24","Citra berkurang 12 dan Bima bertambah 12 hingga sama banyak. Selisih semula pasti 24 kelereng.",{move:[2,1,2],dur:9}),
+ unit(24,4,"Kembali ke posisi awal. Empat kotak tambahan Citra bernilai 24 kelereng, jadi satu kotak berisi 6.",{diff:[1,2]}),
+ seq("Hitung semua bagian awal","a3 + b6 + c10 = !19","Gunakan rasio awal yang sudah disamakan. Terdapat 19 kotak untuk ketiga anak.",{fill:true,all:true}),
+ total(19,6,"Jumlahnya 114 kelereng. Setelah pemindahan, Ayu tetap punya 18, sementara Bima dan Citra masing-masing punya 48.",{move:[2,1,2],dur:9})
+ ],
+ test:["Jika yang berpindah 12, mengapa selisih awalnya 24?",["Bima dan Citra sama-sama berubah","Ada dua perbandingan","Seharusnya 12"],0,["Masing-masing berjarak 12 dari titik tengah. Satu bertambah dan yang lain berkurang.","Dua rasio diperlukan untuk mencari jumlah bagian. Angka 24 berasal dari perpindahan.","Selisih awal 12 akan habis saat 6 kelereng berpindah. Setiap perpindahan mengubah kedua sisi."]]
+}
+];
+const stage=$(".graph"), formula=$(".math"), slider=$(".scrub input"), track=$(".track");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+const clamp=(a,lo=0,hi=1)=>Math.max(lo,Math.min(hi,a));
+const mix=(a,b,p)=>a+(b-a)*p;
+const eased=x=>{x=clamp(x);return x*x*(3-2*x)};
+const phase=(t,a,b)=>reduced.matches?Number(t>=a):eased((t-a)/(b-a));
+const label=(x,y,msg,color,sz,weight=600,anchor="middle",op=1)=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+sz+'" font-weight="'+weight+'" text-anchor="'+anchor+'" opacity="'+op+'">'+msg+'</text>';
+const box=(x,y,w,h,r,c,op)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(.1,w)+'" height="'+h+'" rx="'+r+'" fill="'+c+'" opacity="'+op+'"/>';
+function draw(q,s,t){
+ const w=stage.clientWidth,h=stage.clientHeight;
+ if(!w||!h)return;
+ const rows=s.rows||q.r, visible=rows.map((v,i)=>v?i:-1).filter(i=>i>=0);
+ const active=visible.length, small=w<375, gap=small?3:5, hh=active===3?34:39;
+ const left=clamp(w*.16,55,86), right=small?32:46;
+ const grid=w-left-right, slot=grid/(q.cols||Math.max(...q.r,...rows)), cy=i=>h*.5+(visible.indexOf(i)-(active-1)/2)*(active===3?49:64);
+ const pitch=Math.max(1,slot-gap),rad=Math.min(7,pitch*.24);
+ const gv=s.move, floating=[], mov=phase(t,1.4,3.35), diff=s.diff, parts=s.split;
+ const add=phase(t,1.1,2.9), split=phase(t,1.2,2.65), settle=phase(t,2.6,3.5);
+ let markup="";
+ if(diff&&Math.abs(diff[0]-diff[1])===1){
+   for(let k=0;k<rows[diff[0]];k++){
+     const cx=left+(k+.5)*slot,y=cy(diff[0])+hh/2, y2=cy(diff[1])-hh/2;
+     markup+='<path d="M'+cx+' '+y+' V'+mix(y,y2,phase(t,k*.18,k*.18+.48))+'" stroke="var(--sub)" stroke-width="1.35" stroke-dasharray="3 3" opacity=".68"/>';
+   }
+   if(q.delta){
+     const from=left+rows[diff[0]]*slot+gap/2,to=left+rows[diff[1]]*slot-gap/2;
+     const y=cy(diff[1])-hh/2-6, p=s.reveal?1:phase(t,1.05,2.15);
+     markup+='<path d="M'+from+' '+(y+3)+' v-3 H'+mix(from,to,p)+' v3" stroke="var(--gold)" opacity="'+p+'" stroke-width="1.5" fill="none"/>';
+     markup+=label((from+to)/2,y-5,q.delta+" butir","var(--gold)",12,650,"middle",p);
+   }
+ }
+ for(const i of visible){
+   const y=cy(i), num=rows[i], hue=inks[i], after=gv&&mov>=.94;
+   let n=parts&&split<.55?num/parts:(s.grow&&add<.55?q.r[i]:num);
+   if(after)n+=i===gv[0]?-gv[2]:i===gv[1]?gv[2]:0;
+   markup+=label(0,y-2,names[i],hue,small?13:15,680,"start")+label(0,y+13,n+" bagian","var(--sub)",small?10.7:11.5,500,"start");
+   let end=q.given?.[i]??"?";
+   if(s.fill||s.target!=null&&i!==s.target||s.target===i&&settle>.7)end=q.u*n;
+   if(gv&&!s.fill)end=i===gv[0]?"−12":i===gv[1]?"+12":"";
+   markup+=label(w-1,y+5.5,end,hue,small?14:17,700,"end");
+   if(parts&&split<1){
+     for(let j=0;j<num/parts;j++){
+       const x=left+slot*parts*j+gap/2;
+       markup+=box(x,y-hh/2,slot*parts-gap,hh,rad,hue,.23*(1-split));
+       markup+=label(x+(slot*parts-gap)/2,y+5,"?",hue,16,600,"middle",1-split);
+     }
+   }
+   for(let j=0;j<num;j++){
+     const transfer=gv&&i===gv[0]&&j>=num-gv[2];
+     const extra=diff&&i===diff[1]&&j>=rows[diff[0]], paired=diff&&!extra;
+     const newpart=s.added&&i===0&&j>=q.r[i], grows=s.grow&&j>=q.r[i];
+     const relevant=(s.focus==null||s.focus===i)&&(!diff||extra)&&(!s.added||newpart);
+     const mark=extra||newpart||grows||transfer;
+     const partColor=mark?"var(--gold)":hue;
+     const order=visible.slice(0,visible.indexOf(i)).reduce((a,b)=>a+rows[b],0)+j;
+     const full=rows.reduce((a,b)=>a+b,0);
+     const delay=2.12*(s.target!=null||s.focus!=null?j/num:order/full);
+     const pulse=reduced.matches?0:Math.pow(Math.max(0,1-Math.abs(t-.6-delay)/.48),2);
+     const show=phase(t,.55+delay,1.04+delay);
+     const come=parts?split:grows?phase(t,1.1+.6*(j-q.r[i]),2.27+.6*(j-q.r[i])):1;
+     const dim=paired?1-.68*phase(t,.33+j*.12,1+j*.12):!relevant?.53:1;
+     let x=left+j*slot+gap/2, yy=y, lift=(s.intro||s.all||s.target===i||s.reveal)&&relevant?pulse*4:0;
+     if(transfer){
+       const dest=rows[gv[1]]+(j-num+gv[2]);
+       x=mix(x,left+dest*slot+gap/2,mov);
+       yy=mix(yy,cy(gv[1]),mov)-Math.sin(mov*Math.PI)*9;
+     }
+     if(grows)x-=slot*(1-come)*.65;
+     if(parts)x-=(j%parts-(parts-1)/2)*(1-split)*gap;
+     const valueSeen=s.fill||s.target!=null&&s.target!==i;
+     const reveal=s.target===i||s.reveal&&relevant;
+     const balls=q.beads&&(valueSeen||reveal);
+     const amount=valueSeen?1:reveal?(balls?phase(t,2.38,3.06):show):0;
+     let tile='<g opacity="'+come+'" transform="translate('+x+' '+(yy-hh/2-lift)+')">';
+     const strength=mark?.31:.19;
+     tile+=box(0,0,pitch,hh,rad,partColor,(strength+.19*pulse)*dim);
+     if(mark){
+       tile+=box(2,hh-4,pitch-4,2,1,partColor,.58);
+     }
+     const size=clamp(pitch/(q.u>=10?1.44:1),11,small?16:18);
+     const valueX=balls?pitch*.73:pitch/2;
+     if(amount<1)tile+=label(valueX,hh/2+size*.34-4*amount,"?",partColor,size,600,"middle",(.5+.42*dim)*(1-amount));
+     if(amount>0)tile+=label(valueX,hh/2+size*.34+7*(1-amount),q.u,partColor,size,690,"middle",amount*(.58+.42*dim));
+     if(balls){
+       const r=Math.min(5.3,pitch*.082);
+       for(let v=0;v<q.u;v++){
+         const order=v*num+j, start=.12+order*1.78/(q.u*num-1);
+         const p=valueSeen?1:phase(t,start,start+.63);
+         if(!p)continue;
+         const posX=pitch*.31+(v%2-.5)*r*2.46, posY=hh/2+(Math.floor(v/2)-.5)*r*2.46;
+         const bx=mix(i===0?w-12-x:posX,posX,p),by=mix(i===0?hh/2:posY-64,posY,p)-Math.sin(p*Math.PI)*14;
+         const circle='<g opacity="'+Math.min(1,6*p)+'" transform="translate('+bx+' '+by+')"><circle r="'+r+'" fill="'+hue+'"/><circle r="'+r*.32+'" cx="'+(-.25*r)+'" cy="'+(-.28*r)+'" fill="var(--paper)" opacity=".8"/></g>';
+         if(p<1)floating.push('<g transform="translate('+x+' '+(yy-hh/2-lift)+')">'+circle+'</g>');
+         else tile+=circle;
+       }
+     }
+     tile+="</g>";
+     if(transfer)floating.push(tile);else markup+=tile;
+   }
+ }
+ stage.innerHTML=markup+floating.join("");
+}
+const tokens=s=>s.eq.split(" ");
+function makeMath(s){
+ const items=tokens(s).map(tok=>{
+   const el=document.createElement("span");
+   const tinted=/^[abcx!]/.test(tok);
+   el.className=tinted?(tok[0]==="!"?"answer":tok[0]):(/^[+÷×−=:→]$/.test(tok)?"op":"");
+   el.textContent=tinted?tok.slice(1):tok;
+   return el;
+ });
+ formula.replaceChildren(...items);
+ formula.setAttribute("aria-label",items.map(e=>e.textContent).join(" "));
+}
+function animateMath(s,t){
+ const els=formula.children;
+ for(let i=0;i<els.length;i++){
+   const delay=s.intro?0:s.split||s.grow?(i<3?0:1.25+(i-3)*.56):.1+(s.move?3.16:2.45)*i/(els.length-1);
+   const p=s.intro||delay===0?1:phase(t,delay,delay+.42);
+   const el=els[i];
+   el.style.opacity=p;
+   el.style.transform="translateY("+((1-p)*9)+"px) scale("+(el.className==="answer"?.89+.11*p:1)+")";
+ }
+}
+const stamp=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+const level=i=>i<3?"Mudah":i<7?"Sedang":"Sulit";
+let idx=0, q=list[0], step=-1, starts=[], duration=0, time=0, rate=1, running=false, raf=0, last=0, lastDraw=0, answered=-1;
+const playIcon='<svg width="15" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.2a.7.7 0 0 1 1-.6L15 7.4a.7.7 0 0 1 0 1.2L4 15.4a.7.7 0 0 1-1-.6Z"/></svg>';
+const pauseIcon='<svg width="15" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="4.3" height="14" rx="1"/><rect x="9.7" y="1" width="4.3" height="14" rx="1"/></svg>';
+function updateMain(){
+ const text=running?"Jeda":time>=duration?"Ulang":time>0?"Lanjut":"Putar";
+ if($(".main").textContent!==text)$(".main").innerHTML=(running?pauseIcon:playIcon)+text;
+}
+function frame(){
+ time=clamp(time,0,duration);
+ const k=starts.reduce((v,s,i)=>time>=s?i:v,0), s=q.steps[k], t=time-starts[k];
+ if(step!==k){
+   step=k;
+   $(".count").textContent="Langkah "+(k+1)+" / "+q.steps.length;
+   $(".ctitle").textContent=s.title;
+   const at=s.cap.indexOf(". ");
+   const lead=at>=0&&!s.intro?s.cap.slice(0,at+2):s.cap;
+   const follow=document.createElement("span");
+   follow.textContent=s.cap.slice(lead.length);
+   $(".caption").replaceChildren(document.createTextNode(lead),follow);
+   $(".back").disabled=k===0;
+   $(".next").disabled=k===q.steps.length-1;
+   stage.setAttribute("aria-label",s.title+". "+s.cap);
+   makeMath(s);
+ }
+ $(".caption span").style.opacity=phase(t,2.75,3.22);
+ draw(q,s,t);
+ animateMath(s,t);
+ slider.value=String(time);
+ track.style.setProperty("--played",(time/duration*100)+"%");
+ const value=stamp(time)+" / "+stamp(duration);
+ if($(".time").textContent!==value){
+   $(".time").textContent=value;
+   slider.setAttribute("aria-valuetext",value+", langkah "+(step+1));
+ }
+ updateMain();
+}
+let lastSnapshot="";
+function remember(){
+ const details={question:idx,seconds:time,speed:rate,quiz:!$(".test").hidden,choice:answered};
+ lastSnapshot=JSON.stringify(details);
+ if(typeof window.openai?.setWidgetState==="function")window.openai.setWidgetState({
+   modelContent:{soal:idx+1,topik:q.topic,langkah:step+1},
+   privateContent:details
+ }).catch(()=>{});
+}
+function stop(){
+ running=false;
+ cancelAnimationFrame(raf);
+ updateMain();
+}
+function advance(now){
+ if(!running)return;
+ time+=Math.max(0,now-last)/1000*rate;
+ last=now;
+ if(time>=duration){
+   time=duration;stop();frame();remember();return;
+ }
+ if(now-lastDraw>=32){frame();lastDraw=now;}
+ raf=requestAnimationFrame(advance);
+}
+function toggleQuiz(on){
+ $(".test").hidden=!on;
+ $(".quiz").setAttribute("aria-expanded",String(on));
+ $(".quiz span").textContent=on?"Tutup pertanyaan":"Cek pemahaman";
+}
+function play(){
+ if(time>=duration)time=0;
+ if(running)return;
+ toggleQuiz(false);
+ running=true;last=performance.now();lastDraw=last;frame();
+ raf=requestAnimationFrame(advance);
+}
+function chooseAnswer(n){
+ const data=q.test;
+ answered=n;
+ $(".feedback").textContent=n<0?"":(data[2]===n?"Tepat. ":"Coba lagi. ")+data[3][n];
+ $(".test").style.setProperty("--tone",data[2]===n?"var(--teal)":"var(--gold)");
+ Array.from($(".choices").children).forEach((b,i)=>b.setAttribute("aria-pressed",String(n===i)));
+}
+function load(i,pos=0){
+ stop();step=-1;idx=i;q=list[i];starts=[];duration=0;
+ q.steps.forEach(s=>{starts.push(duration);duration+=s.dur;});
+ slider.max=duration;time=clamp(pos,0,duration);
+ $(".level").textContent=level(i);
+ $(".level").style.setProperty("--tone",i<3?"var(--teal)":i<7?"var(--gold)":"var(--violet)");
+ $(".prompt").innerHTML=q.prompt;
+ $(".pick").value=i;
+ $(".lastQuestion").disabled=i===0;
+ $(".nextQuestion").disabled=i===list.length-1;
+ Array.from($(".picker").children).forEach((b,j)=>b.setAttribute("aria-current",String(i===j)));
+ track.replaceChildren(...starts.slice(1).map(t=>{
+   const mark=document.createElement("i");mark.style.left=t/duration*100+"%";return mark;
+ }));
+ $(".checktitle").textContent=q.test[0];
+ $(".choices").replaceChildren(...q.test[1].map((label,j)=>{
+   const btn=document.createElement("button");btn.type="button";btn.textContent=label;
+   btn.onclick=()=>{chooseAnswer(j);remember()};return btn;
+ }));
+ chooseAnswer(-1);toggleQuiz(false);frame();
+}
+const jump=n=>{stop();time=starts[clamp(n,0,starts.length-1)];play();remember()};
+const pick=i=>{if(i!==idx&&list[i]){load(i);remember();}};
+list.forEach((item,i)=>{
+ const btn=document.createElement("button");btn.type="button";btn.textContent=i+1;
+ btn.setAttribute("aria-label","Soal "+(i+1)+", "+level(i)+", "+item.topic);
+ btn.onclick=()=>pick(i);
+ $(".picker").append(btn);
+ $(".pick").append(new Option("Soal "+(i+1)+" dari "+list.length,i));
+});
+$(".pick").onchange=e=>pick(+e.target.value);
+$(".lastQuestion").onclick=()=>pick(idx-1);
+$(".nextQuestion").onclick=()=>pick(idx+1);
+$(".main").onclick=()=>{if(running)stop();else play();remember();};
+$(".back").onclick=()=>jump(step-1);
+$(".next").onclick=()=>jump(step+1);
+$(".again").onclick=()=>jump(step);
+$(".speed").onchange=e=>{rate=+e.target.value;remember()};
+$(".quiz").onclick=()=>{stop();toggleQuiz($(".test").hidden);remember()};
+slider.oninput=()=>{const t=slider.valueAsNumber;stop();time=t;frame()};
+slider.onchange=remember;
+function restore(state){
+ const info=state?.privateContent||{};
+ const signature=JSON.stringify(info);
+ if(signature===lastSnapshot)return;
+ lastSnapshot=signature;
+ const i=Number.isInteger(info.question)&&list[info.question]?info.question:0;
+ rate=[.75,1,1.5,2].includes(info.speed)?info.speed:1;
+ $(".speed").value=rate;
+ load(i,Number.isFinite(info.seconds)?info.seconds:0);
+ if(Number.isInteger(info.choice)&&q.test[1][info.choice])chooseAnswer(info.choice);
+ toggleQuiz(info.quiz===true);
+}
+window.addEventListener("openai:set_globals",e=>{
+ const g=e.detail?.globals;
+ if(g&&"widgetState" in g)restore(g.widgetState);
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&running){stop();remember()}});
+new ResizeObserver(()=>{if(step>=0)draw(q,q.steps[step],time-starts[step])}).observe(stage);
+restore(window.openai?.widgetState);
+})();
+</script>
+
+</body></html>

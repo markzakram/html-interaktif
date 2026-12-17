@@ -1,0 +1,189 @@
+#Rasio berantai dan perpindahan|Banyak kelereng Ayu dan Bima berbanding 3 ∶ 5, sedangkan Bima dan Citra 10 ∶ 7. Bima memberikan 18 kelereng kepada Ayu. Ayu kemudian memberikan 12 kelereng kepada Citra sehingga jumlah kelereng Ayu dan Bima sama. Berapa jumlah kelereng ketiganya?|96;115;126;138;150|bars:Ayu=6;Bima=10;Citra=7|Rasio harus disamakan sebelum mengubah perpindahan menjadi selisih.
+Samakan bagian Bima|3 × 2@6|Ubah rasio 3 ∶ 5 menjadi 6 ∶ 10. Kini rasio gabungan adalah 6 ∶ 10 ∶ 7. Bima dihitung satu kali.
+Cari selisih semula|18 + (18 − 12)@24|Bima kehilangan 18 dan Ayu bertambah bersih 6. Ketika jumlahnya sama, selisih awal pasti 24.
+Nilai satu bagian|24 ÷ (10 − 6)@6|Empat bagian mewakili selisih 24 kelereng.
+Hitung jumlah|(6 + 10 + 7) × 6@138|Perpindahan tidak mengubah jumlah. Akhirnya Ayu dan Bima masing-masing memiliki 42, Citra 54.
+>Lacak selisih bersih|(2 × 18 − 12) ÷ 4 × 23@138|Kiriman Bima mengurangi selisih sebesar 36. Kiriman Ayu ke Citra menambahnya lagi sebesar 12. Jadi 4 bagian setara 24 kelereng dan totalnya 23 bagian.
+
+#Perbandingan senilai bertahap|Enam mesin identik menghasilkan 900 benda dalam 5 jam. Delapan mesin dipakai selama 2 jam pertama. Setelah itu dua mesin berhenti, dan setiap mesin tersisa bekerja pada 80% laju awal. Berapa menit sejak awal untuk menghasilkan 960 benda?|280;300;310;320;360|flow:6 mesin × 5 jam;8 mesin × 2 jam;6 mesin × 80%|Jumlah mesin dan kecepatan per mesin berubah di tengah proses.
+Laju per mesin|900 ÷ (6 × 5)@30|Laju satu mesin dihitung per jam, sehingga pembagi mencakup mesin dan jam.
+Sisa target|960 − 8 × 2 × 30@480|Kurangi target dengan hasil dua jam pertama.
+Laju baru|6 × 30 × 0,8@144|Tersisa enam mesin. Persentase berlaku pada laju masing-masing.
+Durasi total|120 + 480 ÷ 144 × 60@320|Tahap kedua memakan waktu 200 menit. Tambahkan 120 menit pertama.
+>Gunakan jam mesin|960 ÷ 30 − 16@16|Target setara 32 jam kerja satu mesin normal. Separuhnya sudah dikerjakan.
+>Hitung sisa waktu|120 + 16 ÷ 4,8 × 60@320|Enam mesin pada 80% setara 4,8 mesin normal. Konversi jam ke menit di akhir.
+
+#Pekerja dan tenggat|Proyek membutuhkan 24 pekerja selama 30 hari. Setelah bekerja 8 hari, proyek berhenti 6 hari. Sesudahnya produktivitas tiap pekerja menjadi 11/12 dari semula. Berapa pekerja tambahan minimal agar tetap selesai tepat waktu?|6;8;9;10;12|flow:8 hari kerja;6 hari jeda;16 hari sisa|Jeda mengurangi waktu yang tersedia tetapi tidak mengurangi beban pekerjaan.
+Beban tersisa|24 × (30 − 8)@528|Ukur sisa proyek dalam hari kerja satu orang pada laju awal.
+Hitung hari efektif|30 − 8 − 6@16|Waktu berhenti tetap dihitung dalam tenggat.
+Kebutuhan total|528 × 12 ÷ (16 × 11)@36|Setiap orang kini menyelesaikan 11/12 beban normal per hari. Perlu lebih banyak orang untuk menutup kekurangan itu.
+Cari tambahan|36 − 24@12|Yang diminta pekerja tambahan, jadi kurangi total dengan pekerja lama.
+>Bandingkan beban|22 × 12 ÷ (16 × 11)@1,5|Pekerjaan 22 hari harus masuk ke 16 hari dengan laju 11/12. Kebutuhan menjadi 1,5 kali semula.
+>Ambil tambahannya|24 × 0,5@12|Tambahan setengah dari 24 pekerja.
+
+#Debit, kebocoran, dan waktu|Keran A dan B masing-masing dapat mengisi satu bak dalam 4 dan 6 jam. Kebocoran tetap menguras satu bak dalam 12 jam. Dari kosong, A dibuka sendiri selama satu jam, lalu B ikut dibuka. Kebocoran aktif sejak awal. Berapa menit sampai penuh?|150;180;195;210;240|flow:A + bocor;A + B + bocor;Penuh|Laju kebocoran bernilai negatif dan berlaku pada kedua fase.
+Isi setelah satu jam|1/4 − 1/12@1/6|Samakan penyebut. A mengisi tiga bagian dari dua belas dan kebocoran membuang satu.
+Laju fase kedua|1/4 + 1/6 − 1/12@1/3|Kedua keran mengisi bersamaan. Kurangi kebocoran satu kali.
+Waktu tambahan|(5/6) ÷ (1/3)@2,5|Setelah satu jam, sisa bak kosong lima per enam. Bagi dengan laju pengisian bersih.
+Jumlah menit|(1 + 2,5) × 60@210|Masukkan juga satu jam pertama sebelum konversi.
+>Bayangkan 12 liter|60 + (10 ÷ 4) × 60@210|Ambil kapasitas 12 liter. Laju A, B, dan bocor menjadi 3, 2, dan 1 liter per jam. Jam pertama terisi 2, sisanya 10 dengan laju 4.
+
+#Rata-rata gabungan dan koreksi|Rata-rata 24 peserta adalah 72 dan 16 peserta lain 82. Satu nilai di kelompok pertama tercatat 36 padahal 76. Empat peserta susulan masuk dan rata-rata akhir menjadi 78. Berapa rata-rata keempat peserta susulan?|82;84;86;88;90|bars:Kelompok A=24;Kelompok B=16;Susulan=4|Koreksi satu data harus mengubah jumlah nilai tanpa menambah peserta.
+Jumlah nilai awal|24 × 72 + 16 × 82@3040|Gunakan ukuran masing-masing kelompok sebagai bobot.
+Perbaiki catatan|3040 + 76 − 36@3080|Ganti satu nilai dengan nilai sebenarnya. Banyak peserta masih 40.
+Jumlah akhir|44 × 78@3432|Masukkan empat peserta tambahan ke banyak data.
+Rata-rata susulan|(3432 − 3080) ÷ 4@88|Selisih kedua total adalah jumlah nilai empat peserta.
+>Ukur kekurangan|24 × 6 − 16 × 4 − 40@40|Dibanding target 78, kelompok pertama kurang 144 dan kedua lebih 64. Koreksi menutup 40 lagi.
+>Tutup kekurangan|78 + 40 ÷ 4@88|Setiap peserta baru harus menyumbang rata-rata sepuluh di atas target.
+
+#Usia pada tiga waktu|Empat tahun lalu usia Rani dan Dina berbanding 2 ∶ 5. Delapan tahun lagi rasionya menjadi 4 ∶ 7. Berapa tahun dari sekarang agar rasionya menjadi 2 ∶ 3?|12;16;18;20;24|flow:−4 tahun;Sekarang;+8 tahun|Selisih usia tetap. Rasio yang berubah dipakai untuk mencari nilai satu bagian.
+Jarak waktu|4 + 8@12|Dari empat tahun lalu ke delapan tahun mendatang ada 12 tahun. Selisih bagian di kedua rasio sama-sama tiga.
+Nilai satu bagian|12 ÷ (4 − 2)@6|Usia Rani bertambah dua bagian. Satuan bagian sama karena selisih usia tetap.
+Usia Rani sekarang|2 × 6 + 4@16|Usia Dina sekarang 34. Selisih mereka 18 tahun.
+Tahun menuju target|2 × 18 − 16@20|Pada rasio 2 ∶ 3, selisih satu bagian berarti 18 tahun. Rani harus berusia 36 tahun.
+>Ikuti selisih|12 ÷ 2 × 3@18|Dua bagian bertambah selama 12 tahun. Selisih umur tiga bagian, yaitu 18 tahun.
+>Langsung ke target|36 − (12 + 4)@20|Saat rasio 2 ∶ 3, usia yang lebih muda dua kali selisih umur. Kurangi dengan usia sekarang.
+
+#Berpapasan dengan jeda|Dua kota berjarak 280 km. A berangkat pukul 07.00 dengan laju 60 km/jam. B dari arah berlawanan mulai pukul 07.30 dengan laju 75 km/jam. A berhenti pukul 08.30 selama 20 menit. Berapa menit setelah pukul 07.00 mereka bertemu?|130;140;145;150;160|road:meet;280;60;75|Laju gabungan hanya berlaku selama keduanya bergerak.
+Jarak A sampai berhenti|1,5 × 60@90|A sudah berjalan satu setengah jam ketika berhenti.
+Jarak B sampai A lanjut|75 × (1 + 20/60)@100|Dari 07.30 sampai 08.50, B menempuh satu jam dua puluh menit.
+Sisa jarak|280 − 90 − 100@90|Pada pukul 08.50 mereka masih terpisah 90 km.
+Menit sejak awal|110 + 90 ÷ 135 × 60@150|Setelah A bergerak lagi, laju mendekat 135 km/jam. Tambahkan 40 menit ke 08.50, sehingga bertemu pukul 09.30.
+>Kompensasikan jeda|280 + 75 × 0,5 + 60 ÷ 3@337,5|Jika keduanya bergerak dari pukul 07.00 tanpa jeda, tambahkan jarak yang hilang karena B terlambat dan A berhenti.
+>Gunakan laju gabungan|337,5 ÷ 135 × 60@150|Hasil pertemuan sesudah jeda selesai sehingga perhitungan kompensasi berlaku.
+
+#Menyusul dengan istirahat|A berangkat pukul 07.00 dengan laju 36 km/jam. B menyusul di jalur sama pukul 07.40 dengan laju 54 km/jam. Setelah berkendara satu jam, B berhenti 10 menit lalu melanjutkan. Berapa menit sejak B berangkat sampai menyusul A?|80;90;100;110;120|road:chase;90;36;54|Keunggulan awal dan jarak yang bertambah saat pengejar berhenti harus dipisahkan.
+Jarak awal|36 × 40 ÷ 60@24|A bergerak 40 menit sebelum B mulai.
+Sisa sebelum istirahat|24 − (54 − 36)@6|Selama satu jam, B menutup jarak 18 km. Mereka belum bertemu.
+Jarak setelah jeda|6 + 36 × 10 ÷ 60@12|A tetap berjalan selama B berhenti, sehingga jarak bertambah enam kilometer.
+Durasi pengejaran|60 + 10 + 12 ÷ 18 × 60@110|Setelah jeda, 40 menit cukup untuk menutup sisa jarak. Mereka bertemu pukul 09.30.
+>Ganti waktu berhenti|54 × 10 ÷ 60@9|B kehilangan sembilan kilometer terhadap skenario tanpa berhenti.
+>Gabungkan selisih|(24 + 9) ÷ 18 × 60@110|B perlu menutup keunggulan awal dan jarak yang hilang. Pertemuan terjadi sesudah jeda.
+
+#Kecepatan rata-rata perjalanan|Seseorang menempuh sepertiga rute dengan laju 40 km/jam dan sisanya 80 km/jam. Ia beristirahat 30 menit. Jika kecepatan rata-rata termasuk istirahat 54 km/jam, berapa panjang rute dalam km?|180;216;240;270;300|road:route;270;40;80|Fraksi jarak tidak sama dengan fraksi waktu, dan jeda masuk waktu total.
+Pilih rute acuan|60 ÷ 40 + 120 ÷ 80@3|Ambil 180 km untuk mencari laju rata-rata tanpa istirahat. Kedua ruas memakan waktu sama.
+Laju saat bergerak|180 ÷ 3@60|Proporsi jarak tetap, sehingga laju rata-rata bergerak selalu 60 km/jam.
+Waktu bergerak|54 × 0,5 ÷ (60 − 54)@4,5|Selama jeda ada kekurangan 27 km terhadap target 54. Setiap jam bergerak memberi kelebihan 6 km.
+Jarak sebenarnya|60 × 4,5@270|Waktu total lima jam. Cek 270 dibagi lima sama dengan 54.
+>Bandingkan waktu|54 ÷ 60@0,9|Kedua ruas memakan waktu sama sehingga rata-rata bergerak 60. Waktu bergerak 90% dari waktu total.
+>Pulihkan jarak|54 × (0,5 ÷ 0,1)@270|Setengah jam istirahat mewakili 10% waktu total, sehingga waktu total lima jam.
+
+#Diskon bertingkat dan laba|Toko memasang harga 40% di atas modal. Pembeli mendapat diskon 20% lalu potongan tetap Rp12.000. Toko masih untung 8% dari modal. Berapa modal dalam ribuan rupiah?|200;240;280;300;320|flow:Modal;+40%;−20%|Persen pertama berbasis modal, persen berikutnya berbasis harga label. Potongan terakhir bernilai tetap.
+Harga label acuan|100 × 1,4@140|Gunakan modal acuan 100 untuk menghitung persentase.
+Sesudah diskon|140 × 0,8@112|Diskon 20% dari harga label menyisakan 112% dari modal.
+Selisih persen|112 − 108@4|Harga bersih harus 108% dari modal. Potongan tetap berarti empat persen modal.
+Harga modal|12 ÷ 0,04@300|Semua nilai uang dihitung dalam ribuan. Modalnya Rp300.000.
+>Langsung pakai faktor|12 ÷ (1,4 × 0,8 − 1,08)@300|Potongan tetap tepat sama dengan selisih dua faktor harga. Selisihnya 0,04 dari modal.
+
+#Laba, rugi, dan barang rusak|Pedagang membeli 100 buah masing-masing Rp8.000. Sepuluh buah rusak dan tidak laku. Sebanyak 30 buah terjual dengan laba 25% per buah. Agar laba total 20%, berapa harga jual per buah yang tersisa dalam rupiah?|9600;10000;10600;11000;12000|bars:Rusak=10;Terjual=30;Sisa=60|Modal barang rusak tetap menjadi bagian biaya seluruh pembelian.
+Target omzet|100 × 8000 × 1,2@960000|Hitung 20% di atas seluruh modal, termasuk biaya buah yang rusak.
+Omzet tahap pertama|30 × 8000 × 1,25@300000|Tiga puluh buah terjual dengan harga Rp10.000 per buah.
+Sisa yang laku|100 − 10 − 30@60|Barang rusak tidak menghasilkan pendapatan.
+Harga per buah|(960000 − 300000) ÷ 60@11000|Enam puluh buah harus menghasilkan sisa omzet sebesar Rp660.000.
+>Hitung dalam ribuan|(960 − 300) ÷ 60@11|Gunakan ribuan rupiah untuk menghindari banyak nol. Harga sasaran sebelas ribu.
+>Sesuaikan satuan|11 × 1000@11000|Pilihan jawaban memakai rupiah penuh.
+
+#Bunga tunggal dua simpanan|Rp12 juta dibagi ke dua tabungan. Tabungan A berbunga tunggal 8% per tahun selama 9 bulan. Tabungan B berbunga tunggal 12% per tahun selama 6 bulan ditambah bonus 2% dari pokok B. Total penerimaan bunga dan bonus Rp840.000. Berapa juta rupiah pokok B?|4;5;6;7;8|pair:8% · 9 bulan;12% · 6 bulan|Ubah suku tahunan menjadi persentase selama masa simpan sebelum menambahkan bonus.
+Imbalan A dalam persen|8 × 9 ÷ 12@6|Sembilan bulan adalah tiga perempat tahun.
+Imbalan B dalam persen|12 × 6 ÷ 12 + 2@8|Bunga enam bulan sebesar 6%. Bonus menambah dua poin persentase.
+Selisih dari acuan|840 − 12000 × 0,06@120|Gunakan ribuan rupiah. Jika semua dana mendapat 6%, hasilnya hanya Rp720.000.
+Pokok B dalam juta|120 ÷ 0,02 ÷ 1000@6|Selisih berasal dari dua persen pokok B. Ubah ribuan ke jutaan rupiah.
+>Cari persentase rata-rata|840 ÷ 12000 × 100@7|Hasil efektif A dan B masing-masing 6% dan 8%. Rata-rata tepat di tengah berarti pokoknya sama.
+>Bagi sama|12 ÷ 2@6|Setengah dari dua belas juta masuk tabungan B.
+
+#Campuran dan penggantian|Wadah berisi 40 liter larutan gula berkadar 50%. Sepuluh liter diambil dan diganti air. Setelah tercampur rata, 10 liter diambil lagi dan diganti larutan gula berkadar 10%. Berapa liter air lagi yang perlu ditambahkan agar kadar akhir 25%? Anggap volume dapat dijumlahkan.|6;8;9;10;12|flow:40 L · 50%;Ganti dengan air;Ganti · 10%|Dua kali penggantian berbeda dengan penambahan air terakhir. Periksa kapan volume tetap dan kapan bertambah.
+Gula awal|40 × 0,5@20|Gunakan liter ekuivalen gula berdasarkan perbandingan volume.
+Sisa putaran pertama|20 × 30 ÷ 40@15|Setiap kali diambil seperempat volume larutan, gula yang tersisa hanya tiga perempat. Air pengganti tidak menambah gula.
+Gula setelah putaran kedua|15 × 3/4 + 10 × 0,1@12,25|Setelah pengambilan kedua tersisa 11,25 liter gula. Larutan pengganti menambah satu liter gula, sedangkan volume total kembali ke 40.
+Volume yang diperlukan|12,25 ÷ 0,25@49|Air tambahan tidak membawa gula. Agar 12,25 adalah seperempat total, volumenya harus 49 liter.
+Cari air tambahan|49 − 40@9|Pertanyaan meminta tambahan air, sehingga kurangi kebutuhan akhir dengan volume sekarang.
+>Hitung volume akhir|20 × 3 × 3 ÷ 4 + 4@49|Gula awal dikali (3/4)² dan ditambah 1. Untuk kadar 25%, kalikan banyak gula dengan 4 sehingga satu penyebut langsung hilang.
+>Ambil selisih|49 − 40@9|Volume masih 40 liter setelah dua kali penggantian. Sisa sembilan liter dipenuhi air murni.
+
+#Skala dan perubahan luas|Sebuah peta berskala 1 ∶ 20.000 diperbesar sehingga semua panjang cetaknya menjadi 125% semula. Luas taman pada salinan adalah 12,5 cm². Berapa luas taman sebenarnya dalam hektare?|20;25;32;40;50|geom:map;125%;12,5 cm²|Pembesaran linear mengubah luas dengan faktor kuadrat. Satuan luas juga harus dikonversi.
+Skala salinan|20000 ÷ 1,25@16000|Panjang pada kertas membesar. Satu sentimeter sekarang mewakili lebih sedikit jarak nyata.
+Ubah ke meter|16000 ÷ 100@160|Satu sentimeter di salinan mewakili 160 meter di lapangan.
+Luas dalam meter persegi|12,5 × 160²@320000|Skala berlaku pada kedua dimensi.
+Konversi hektare|320000 ÷ 10000@32|Satu hektare sama dengan sepuluh ribu meter persegi.
+>Kembali ke peta asli|12,5 ÷ 1,25²@8|Luas di peta asli hanya 8 cm². Satu sentimeter pada peta asli setara 200 meter.
+>Gunakan hektare|8 × 4@32|Petak 200 × 200 meter berarti empat hektare untuk setiap sentimeter persegi peta asli.
+
+#Himpunan tiga kelompok|Dari 120 peserta, 12 tidak memilih kelas mana pun. Kelas A, B, dan C diikuti 65, 55, dan 45 orang. Irisan A–B, A–C, dan B–C berturut-turut 25, 20, dan 18 orang, termasuk peserta tiga kelas. Berapa orang mengikuti tepat satu kelas?|51;55;57;63;69|venn:65;55;45|Bedakan peserta tepat dua kelas dari irisan berpasangan yang mencakup tiga kelas.
+Ukuran gabungan|120 − 12@108|Peserta di luar ketiga kelas tidak termasuk gabungan.
+Cari irisan tiga|108 − 165 + 63@6|Jumlah ukuran kelas adalah 165 dan total irisan pasangan 63. Tambahkan kembali peserta tiga kelas satu kali.
+Tepat dua|63 − 3 × 6@45|Setiap peserta di ketiga kelas muncul di tiga irisan berpasangan.
+Tepat satu|108 − 45 − 6@57|Kurangi dari gabungan semua peserta yang mengambil lebih dari satu kelas.
+>Hitung kelebihan|165 − 108@57|Ada 57 pendaftaran berlebih. Jumlah irisan 63 melebihi angka ini sebesar 6, yaitu banyak peserta tiga kelas.
+>Gunakan bobot|165 − 2 × 63 + 3 × 6@57|Rumus ini memberi bobot satu pada peserta tunggal dan nol pada sisanya.
+
+#Kombinasi dengan larangan|Dari 5 pria dan 4 wanita dipilih panitia beranggotakan 4 orang dengan minimal 2 wanita. Adi dan Bela termasuk di antara calon, masing-masing pria dan wanita. Keduanya tidak boleh terpilih bersama. Ada berapa panitia yang mungkin?|60;63;65;66;69|bars:Pria=5;Wanita=4;Kursi=4|Kelompok yang melanggar larangan masih harus memenuhi batas minimal wanita.
+Hitung dua wanita|6 × 10@60|Pilih 2 dari 4 wanita dengan 6 cara dan 2 dari 5 pria dengan 10 cara. Urutan tidak berpengaruh.
+Tambahkan sisanya|60 + 4 × 5 + 1@81|Untuk tiga wanita ada 4 pilihan dan 5 calon pria. Memilih semua wanita hanya memberi satu panitia.
+Cari yang dilarang|21 − 6@15|Kunci Adi dan Bela. Dua kursi lain bisa diisi 2 dari 7 orang, kecuali 2 dari 4 pria yang tersisa.
+Kurangi pelanggaran|81 − 15@66|Setiap panitia terlarang dihitung tepat sekali. Semua sisanya memenuhi kedua syarat.
+>Hitung per kasus|60 − 3 × 4@48|Pada kasus dua wanita, kehadiran Adi dan Bela menyisakan 3 pilihan wanita dan 4 pria.
+>Gabungkan kasus|48 + 20 − 3 + 1@66|Kasus tiga wanita dilarang jika dua wanita lain mendampingi Adi dan Bela. Ada 3 pasangan seperti itu. Semua wanita selalu sah.
+
+#Permutasi dengan syarat urutan|Enam buku berbeda A sampai F disusun berjajar. A tidak boleh berdampingan dengan B. C harus di kiri D, dan E harus berada di antara C dan D, tanpa harus bersebelahan. Berapa susunan yang mungkin?|60;72;80;96;120|flow:C di kiri;E di tengah;D di kanan|Ada batas urutan relatif dan larangan berdampingan yang harus diterapkan bersamaan.
+Atur semuanya|6 × 5 × 4 × 3 × 2@720|Enam buku berbeda memberi 6! urutan sebelum diterapkan pembatasan.
+Satukan A dan B|2 × 5 × 4 × 3 × 2@240|Anggap AB sebagai satu blok sehingga tinggal lima objek. Kalikan dua untuk urutan AB atau BA.
+Pisahkan A dan B|720 − 240@480|Tinggal semua susunan yang memisahkan A dan B. Di sini C, D, dan E bebas saling bertukar posisi.
+Kunci urutan C, E, D|480 ÷ 6@80|Ada 3! urutan relatif yang setara untuk tiga buku itu dan hanya C lalu E lalu D yang sah.
+>Atur buku selain A dan B|3 + 1@4|Pertahankan urutan relatif C, E, D. Tiga buku ini menyisakan empat tempat untuk menyisipkan F, termasuk kedua ujungnya.
+>Pilih dua celah berbeda|4 × 5 × 4@80|Setelah empat buku tersusun, ada lima celah termasuk ujung. A menempati salah satunya dan B salah satu dari empat celah lain.
+
+#Peluang bersyarat|Kotak berisi 4 bola merah, 3 biru, dan 2 hijau. Tiga bola diambil acak tanpa pengembalian. Jika diketahui sedikitnya satu bola hijau terambil, berapa peluang ketiga warna muncul?|2/7;3/7;24/49;4/7;32/49|bars:Merah=4;Biru=3;Hijau=2|Informasi tentang bola hijau memperkecil ruang sampel. Urutan pengambilan tidak dibutuhkan.
+Hitung semua pilihan|9 × 8 × 7 ÷ 6@84|Setiap kelompok tiga bola berbeda bisa diurutkan dengan 6 cara. Karena urutan diabaikan, bagi dengan 6.
+Sisihkan tanpa hijau|7 × 6 × 5 ÷ 6@35|Jika tidak ada hijau, kita hanya bisa memilih dari tujuh bola merah dan biru.
+Batasi ruang sampel|84 − 35@49|Hanya 49 kelompok yang konsisten dengan informasi bahwa setidaknya satu hijau terambil.
+Ambil satu per warna|4 × 3 × 2@24|Satu pilihan merah, satu biru, dan satu hijau. Setiap kelompok yang memenuhi target dihitung sekali.
+Bentuk peluang|24 ÷ 49@24/49|Bagi banyak kelompok yang memuat tiga warna dengan banyak kelompok yang masih mungkin.
+>Pisahkan jumlah hijau|2 × 21 + 7@49|Tepat satu hijau memberi 2 × C(7,2) pilihan. Dua hijau menyisakan 7 pilihan untuk bola lain.
+>Pilih merah dan biru|2 × 4 × 3 ÷ 49@24/49|Untuk tiga warna, pilih satu hijau dan sepasang merah–biru. Gunakan penyebut bersyarat tadi.
+
+#Jadwal dan sisa waktu|Bus A berangkat tiap 18 menit mulai pukul 06.00. Bus B tiap 24 menit mulai 06.06. Bus C tiap 30 menit mulai 06.12. Berapa menit setelah pukul 06.00 untuk pertama kalinya ketiganya berangkat serentak?|126;162;198;270;342|flow:06.00 · 18 mnt;06.06 · 24 mnt;06.12 · 30 mnt|Jadwal mulai berbeda. KPK saja hanya memberi jarak antara dua pertemuan.
+Temukan A dan B|3 × 18@54|Kelipatan 18 pertama yang bersisa 6 saat dibagi 24 ialah 54. Saat itu B juga berangkat setelah dua selang 24 menit.
+Tentukan jarak ulang|18 × 24 ÷ 6@72|KPK 18 dan 24 adalah 72. Semua waktu bersama A dan B berbentuk 54 + 72k menit.
+Geser ke jadwal C|54 − 12@42|Terhadap awal C, selisihnya 42 + 72k. Nilai ini harus habis dibagi 30.
+Uji pertemuan bersama|54 + 4 × 72@342|Untuk k dari 0 sampai 4, sisa terhadap 30 berturut-turut 12, 24, 6, 18, 0. Waktu pertama adalah pukul 11.42.
+>Sejajarkan titik awal|30 − 12@18|Mundur satu selang dari tiap keberangkatan pertama. Ketiga jadwal berimpit secara matematis pada 18 menit sebelum pukul 06.00.
+>Lompat satu periode|360 − 18@342|KPK 18, 24, dan 30 adalah 360 menit. Titik bersama berikutnya terjadi ketika semua bus sudah beroperasi.
+
+#Harga tiket dan potongan|Dua tiket dewasa dan tiga tiket anak seharga Rp185.000. Tiga tiket dewasa dan dua tiket anak seharga Rp215.000. Rombongan membeli 8 tiket dewasa dan 7 tiket anak. Setelah diskon 20% khusus tiket anak dan biaya tetap Rp10.000 per transaksi, berapa total satu transaksi dalam ribuan rupiah?|565;575;580;585;590|pair:2D + 3A = 185;3D + 2A = 215|Harga dasar bisa dipulihkan dari selisih transaksi. Potongan hanya berlaku untuk satu kelompok.
+Cari harga sepasang|400 ÷ 5@80|Dalam ribuan rupiah, jumlah kedua transaksi menghasilkan lima pasang tiket dewasa dan anak.
+Cari selisih harga|215 − 185@30|Mengganti satu tiket anak dengan satu dewasa menaikkan tagihan sebesar 30 ribu.
+Tentukan harga anak|(80 − 30) ÷ 2@25|Harga sepasang dikurangi selisihnya adalah dua kali harga anak. Harga dewasa menjadi 55 ribu.
+Terapkan potongan|8 × 55 + 7 × 25 × 0,8 + 10@590|Setiap tiket anak kini seharga 20 ribu. Tambahkan biaya transaksi hanya sekali.
+>Gabungkan paket|185 + 2 × 215@615|Satu paket pertama ditambah dua paket kedua tepat memberi delapan dewasa dan tujuh anak.
+>Potong bagian anak|615 − 7 × 5 + 10@590|Harga anak 25 diperoleh dari (3 × 185 − 2 × 215) ÷ 5. Diskon per anak 5 ribu dan biaya tetap 10 ribu.
+
+#Barisan kursi dan blok kosong|Gedung memiliki 20 baris kursi dengan kenaikan tetap. Baris ke-4 berisi 26 kursi dan baris ke-16 berisi 62 kursi. Baris ke-8 sampai ke-11 ditutup. Jika 75% kursi yang tersedia terisi, berapa banyak kursi yang masih kosong di baris terbuka?|176;180;185;188;192|flow:Baris 4 · 26;Tutup 8–11;Baris 16 · 62|Baris yang ditutup berada di dekat tengah, tetapi rata-ratanya berbeda dari rata-rata seluruh gedung.
+Cari beda tiap baris|(62 − 26) ÷ 12@3|Dari baris ke-4 ke baris ke-16 ada 12 kenaikan, sehingga tiap baris bertambah tiga kursi.
+Jumlahkan semua baris|10 × (17 + 74)@910|Baris pertama berisi 26 − 9 = 17 kursi. Baris terakhir 62 + 12 = 74. Ada sepuluh pasang dari kedua ujung.
+Kurangi blok tertutup|2 × (38 + 47)@170|Baris ke-8 sampai ke-11 berisi 38, 41, 44, dan 47 kursi. Pasangkan kedua ujungnya.
+Cari kursi kosong|(910 − 170) ÷ 4@185|Sebanyak 25% dari 740 kursi terbuka masih kosong. Kursi yang ditutup tidak masuk hitungan.
+>Gunakan titik tengah|26 + 6,5 × 3@45,5|Rata-rata gedung ada pada posisi 10,5. Beda per baris adalah 36 ÷ 12 = 3. Blok tertutup berpusat satu baris lebih awal.
+>Ambil seperempat|5 × 45,5 − 42,5@185|Bagikan faktor 1/4 ke 20 baris penuh dan 4 baris tertutup. Rata-rata blok tertutup hanya 42,5.
+
+#Volume dan perpindahan air|Bak beralas 60 cm × 40 cm berisi air setinggi 25 cm. Dua kubus padat identik bersisi 20 cm dimasukkan hingga terendam penuh. Saat itu 4 liter air meluap. Setelah kedua kubus diangkat tanpa membawa air, berapa cm jarak permukaan air dari bibir bak?|5;6;20/3;7;25/3|geom:tank;60 × 40;2 kubus|Air yang meluap mengubah volume air tersisa. Selisih tinggi yang ditanya diukur dari bibir bak.
+Hitung volume kedua kubus|2 × 20³@16000|Kedua kubus memindahkan air sebanyak volume totalnya dalam cm³ karena terendam seluruhnya.
+Cari kapasitas bak|60 × 40 × 25 + 16000 − 4000@72000|Air awal 60.000 cm³ ditambah kubus lalu dikurangi luapan 4.000 cm³. Bak kini penuh sampai bibir.
+Hitung air yang tersisa|60000 − 4000@56000|Saat kubus diangkat tidak ada lagi air yang hilang. Volume ini tetap berada di bak.
+Ubah ruang kosong ke tinggi|(72000 − 56000) ÷ 2400@20/3|Bagi volume udara dengan luas alas. Hasil tepatnya 6⅔ cm.
+>Lihat ruang bekas kubus|2 × 20³ ÷ (60 × 40)@20/3|Luapan membuktikan bak penuh. Mengangkat kubus membuat ruang kosong tepat sebesar kedua kubus, berapa pun volume luapannya.
+
+#Luas jalur dan biaya|Taman persegi panjang berkeliling 100 m. Panjangnya 10 m lebih dari lebarnya. Dibuat jalur selebar 2 m di seluruh sisi bagian dalam. Paving dijual per kotak yang menutup 3 m² seharga Rp90.000. Setelah menambah cadangan 8% dari luas jalur, berapa biaya minimal dalam ribuan rupiah?|5850;5940;5960;6030;6120|geom:path;100 m;2 m|Jalur bertemu di empat sudut. Cadangan dihitung sebelum pembulatan jumlah kotak.
+Cari sisi panjang|(50 + 10) ÷ 2@30|Setengah keliling adalah jumlah kedua sisi. Sisi panjang 30 m sehingga sisi pendek 20 m.
+Pisahkan luas jalur|30 × 20 − 26 × 16@184|Bagian dalam kehilangan dua meter pada masing-masing ujung setiap sisi. Kurangi luas tengah dari luas taman.
+Hitung kebutuhan kotak|184 × 1,08 ÷ 3@66,24|Tambahkan 8% pada luas jalur lalu bagi dengan cakupan setiap kotak. Simpan pecahannya sampai tahap pembelian.
+Beli kotak utuh|67 × 90@6030|Kebutuhan 66,24 kotak harus dibulatkan ke atas. Enam puluh enam kotak tidak cukup.
+>Koreksi empat sudut|100 × 2 − 4 × 2²@184|Kalikan keliling dengan lebar jalur, lalu kurangi empat persegi sudut yang terhitung dua kali.
+>Batasi jumlah kotak|67 × 90@6030|Kebutuhan 198,72 m² melampaui 198 m² yang ditutup oleh 66 kotak. Satu kotak lagi mencukupi.
+
+#Median dan frekuensi data|Nilai 60, 70, 80, dan 90 memiliki frekuensi berturut-turut 4, a, b, dan 3. Ada 24 peserta dengan rata-rata 75. Dua nilai 60 kemudian dikoreksi menjadi 90. Berapa selisih median baru dan median awal?|0;2,5;5;7,5;10|flow:60 · 4 dan 70 · a;80 · b dan 90 · 3;2 nilai dikoreksi|Gunakan rata-rata untuk mengungkap frekuensi, lalu tentukan dua data tengah sebelum dan sesudah koreksi.
+Cari frekuensi gabungan|24 − 4 − 3@17|Frekuensi a dan b berjumlah 17. Keduanya belum bisa ditentukan hanya dari jumlah peserta.
+Cari jumlah nilai terkait|24 × 75 − 4 × 60 − 3 × 90@1290|Sisakan jumlah nilai untuk peserta bernilai 70 atau 80.
+Tentukan frekuensi 80|(1290 − 17 × 70) ÷ 10@10|Jika semua bernilai 70, kekurangannya 100. Artinya sepuluh orang mendapat 80 dan tujuh orang mendapat 70.
+Periksa posisi tengah|80 − 80@0|Semula 11 peserta bernilai di bawah 80, lalu menjadi 9. Data ke-12 dan ke-13 tetap bernilai 80, sehingga median tidak berubah.
+>Gunakan simpangan|3 × 4 − 3 × 3@3|Dalam satuan 5 poin dari 75, nilai ekstrem memberi defisit 3. Jadi b − a = 3. Bersama a + b = 17 diperoleh a = 7 dan b = 10.
+>Lacak batas median|80 − 80@0|Kelompok nilai 80 mengisi urutan 12–21, lalu 10–19. Kedua posisi tengah tetap di kelompok ini.

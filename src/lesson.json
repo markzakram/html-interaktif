@@ -1,0 +1,33 @@
+{
+ "question":"75% × 48 ÷ (9/8)",
+ "description":"Tujuh puluh lima persen dikali 48 dibagi sembilan per delapan",
+ "index":2,
+ "result":32,
+ "baseNumber":48,
+ "percent":75,
+ "divisor":[9,8],
+ "fraction":[3,4],
+ "fast":{
+   "total":20,
+   "steps":[
+     [0,"Kurangi seperempat","Nilai 75% sama dengan 100% dikurangi 25%. Seperempat dari 48 adalah 12. Cukup kurangi 48 dengan 12 untuk memperoleh 36."],
+     [7,"Bagi dengan 9 dulu","Membagi dengan 9/8 sama dengan mengalikan dengan 8/9. Karena 36 habis dibagi 9, hitung 36 ÷ 9 lebih dulu. Dengan begitu kamu tidak perlu menghitung 36 × 8."],
+     [14,"Kalikan dengan 8","Setelah 36 dibagi 9, kita masih punya faktor 8. Jadi hasilnya 4 × 8. Untuk memeriksa, 32 × 9/8 harus kembali menjadi 36."]
+   ],
+   "cues":[
+     [0,"<strong>75%</strong> berarti satu bagian penuh dikurangi seperempatnya. Ambil seperempat dari 48."],
+     [2.6,"Seperempat dari 48 adalah <strong>12</strong>. Jadi, cukup kurangi 48 dengan 12."],
+     [5.1,"Kita dapat <b>36</b>. Sekarang perhatikan pecahan pembagi."],
+     [7,"Membagi dengan <b>9/8</b> sama dengan membagi dengan <b>9</b>, lalu mengalikan dengan <b>8</b>."],
+     [10.4,"Dahulukan <strong>36 ÷ 9</strong> agar angka tetap kecil. Hasilnya <b>4</b>."],
+     [14,"Tinggal kalikan <b>4 × 8</b>."],
+     [16.45,"Jawabannya <b>C, 32</b>. Kuncinya, cari pembagian yang habis sebelum mengalikan."]
+   ]
+ },
+ "follow":[
+   {"title":"Ubah persen ke pecahan","label":"Ubah 75% menjadi pecahan paling sederhana.","tip":"75% sama dengan 75/100. Coba bagi kedua angka dengan 25.","explain":"75 dan 100 sama-sama dibagi 25. Hasilnya 3/4."},
+   {"title":"Balik pecahan pembagi","label":"Ketuk bilangan yang harus dibalik agar tanda bagi menjadi kali.","tip":"Perhatikan pecahan yang terletak tepat setelah tanda bagi.","explain":"Hanya pembagi yang dibalik. Mengalikan dengan 8/9 sama dengan membagi dengan 9/8."},
+   {"title":"Pilih pasangan faktor","label":"Pilih satu angka di atas dan satu di bawah. Sederhanakan sampai penyebutnya 1.","tip":"Cari dua angka yang memiliki faktor persekutuan lebih besar dari 1.","explain":"Setiap pasangan dibagi dengan faktor yang sama. Nilai seluruh pecahan tetap."},
+   {"title":"Hitung hasil akhir","label":"Kalikan semua faktor yang tersisa.","tip":"Faktor 1 boleh diabaikan. Gunakan angka yang belum dicoret atau nilai penggantinya.","explain":"Jawaban C benar. Jika 32 dikali 9/8, kita kembali mendapatkan 36, tepat 75% dari 48."}
+ ]
+}

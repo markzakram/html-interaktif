@@ -1,0 +1,60 @@
+Bagaimana menghilangkan pembagian oleh 9/8?|Kalikan dengan 8/9|Kalikan dengan 9/8|Kurangi dengan 9/8|Pembagi dikalikan kebalikannya menghasilkan satu.
+Apa syarat agar (A² − B²) ÷ (A + B) dapat disederhanakan menjadi A − B?|A + B ≠ 0|A dan B harus positif|A − B ≠ 0|Faktor yang dicoret adalah penyebut sehingga nilainya tidak boleh nol.
+Jika dua bilangan sama-sama digandakan, bagaimana selisih kuadratnya berubah?|Menjadi empat kali|Menjadi dua kali|Tidak berubah|Setiap kuadrat memuat dua faktor 2.
+Apa yang diperoleh saat kedua ruas persamaan dibalik?|Penyebut terluar = 19/12|Penyebut terluar = 12/19|Langsung x = 19/12|Kebalikan dari 1 dibagi sebuah ekspresi adalah ekspresi itu sendiri.
+Apa akibat menaikkan pembagi positif tanpa mengubah pembilang positif?|Hasil bagi mengecil|Hasil bagi membesar|Pengaruhnya selalu nol|Makin besar ukuran tiap bagian, makin sedikit bagian yang dapat dibuat.
+Jika t = 2ˣ, bentuk mana yang mewakili persamaannya?|t² + 2t = 80|2t + t + 1 = 80|t⁴ + 2t = 80|4ˣ sama dengan (2ˣ)² dan 2ˣ⁺¹ adalah 2 kali 2ˣ.
+Jika kedua akar dinamai a dan b, bentuk mana yang menghilangkan suku sekawan di dalam akar?|a² + b²|a + b|a² − b²|Pada penjumlahan kuadrat, +20√6 dan −20√6 saling menghapus.
+Jika kedua bilangan ditulis 18a dan 18b, syarat apa yang wajib berlaku?|FPB(a,b) = 1|a dan b harus prima|a dan b harus genap|Semua faktor bersama sudah dikeluarkan lewat angka 18.
+Perubahan apa yang membuat bilangan n habis dibagi 8, 12, dan 18 sekaligus?|n + 5|n − 5|n + 3|Bandingkan jarak tiap sisa ke kelipatan berikutnya.
+Untuk menjaga dua digit akhir saat memangkatkan, sisa pembagian mana yang cukup disimpan?|Terhadap 100|Terhadap 10|Terhadap 2|Kelipatan seratus tidak mengubah satuan maupun puluhan.
+Mengapa dua suku silang saat menguadratkan jumlah harus dikoreksi?|x × 1/x = 1|x + 1/x = 1|x − 1/x = 0|Perkalian sebuah bilangan tak nol dengan kebalikannya selalu satu.
+Kombinasi mana menghasilkan koefisien x dan z pada target sebelum dibagi tiga?|2 kali persamaan I + II|I + 2 kali persamaan II|2 kali persamaan I − II|Cek koefisien x dan z sekaligus, lalu pastikan y juga cocok.
+Mengapa kelipatan 25 perlu dihitung lagi ketika mencari banyak faktor 5?|25 memuat dua faktor 5|25 selalu berakhir nol|25 tidak habis dibagi 5|Menghitung kelipatan 5 sekali baru menghitung satu faktor untuk tiap kelipatan.
+Jika 1/[a(a+3)] = k × [1/a − 1/(a+3)], berapa k?|1/3|3|1|Dengan penyebut sama, selisih dua pembilangnya adalah tiga.
+Apa bentuk setara dari a ◆ b?|(a − b)² + ab|(a − b)²|(a + b)² − ab|Bandingkan koefisien suku ab setelah kedua kurung dikalikan.
+Jika digit ratusan, puluhan, satuan berturut-turut r, p, s, berapa selisih dengan bilangan terbalik?|99(r − s)|100(r − s)|99(r + s)|Koefisien puluhan sama, sedangkan ratusan dan satuan bertukar.
+Jika selisih tingkat tiga konstan, bagaimana pola selisih tingkat dua?|Berubah dengan beda tetap|Semua nilainya sama|Selalu berlipat dua|Selisih tingkat tiga mengukur perubahan selisih tingkat dua.
+Bagaimana cara memisahkan dua aturan agar A dan B dapat dilacak?|Pisahkan posisi ganjil dan genap|Pisahkan bilangan ganjil dan genap|Bagi deret di tengah|Setiap jalur mengambil satu suku lalu melewati satu suku.
+Jika pengali pertama 2, pergeseran c mana memenuhi 5 − c = 2(3 − c)?|c = 1|c = 2|c = −1|Cek pergeseran yang sama pada pasangan 5 dan 13.
+Empat suku mana yang dapat mengungkap konstanta tanpa menebak salah satu huruf?|6, 12, 22, 41|2, 6, 12, 22|2, 12, 22, 41|Aturan hanya berlaku pada empat suku yang berurutan.
+Relasi apa yang terlihat antara pembilang p dan penyebut q setiap suku?|q = 2p + 1|q = 2p − 1|q = p + 2|Uji rumus pada beberapa pasangan, misalnya 3 dan 7 serta 6 dan 13.
+Pengali mana yang menghasilkan sisa prima berurutan?|2|3|1|Kurangi setiap suku dengan kelipatan suku sebelumnya lalu cek sisanya.
+Jika setiap hasil kali ditambah c, berapa kontribusi tetap pada B − 2A?|−c|0|+c|Konstanta dalam A ikut dikalikan dua.
+Dalam jalur ganjil, A berada pada posisi ke berapa?|Ke-5|Ke-9|Ke-4|Hitung posisi 1, 3, 5, 7, 9 hanya dalam jalur itu.
+Operasi mana yang langsung mengikuti 178?|Perkalian|Pengurangan|Penjumlahan|Perubahan 171 ke 178 menutup satu siklus.
+Jika satu suku di tengah salah, berapa beda berurutan yang ikut berubah?|Dua|Satu|Tiga|Suku itu dipakai pada langkah masuk dan langkah keluar.
+Jika Q lebih jauh dari pecahan pertama daripada dari pecahan terakhir, di mana posisi Q?|Di kanan titik tengah P|Di kiri titik tengah P|Tepat di titik tengah P|Bayangkan ketiga nilai pada satu garis bilangan dalam urutan menaik.
+Jika harga awal Q dipilih 100, berapa faktor gabungan dua perubahan harga P?|1|1,05|0,95|Kenaikan dan penurunan berurutan harus dikalikan sebagai faktor harga.
+Bagaimana membandingkan pangkat lewat blok yang memberikan bukti pasti?|Periksa blok dan faktor sisanya|Bandingkan blok saja|Bandingkan eksponen saja|Blok yang lebih besar belum menjamin hasil akhir jika faktor sisanya lebih kecil.
+Apa pengali untuk merasionalkan √101 − 10 tanpa mengubah nilainya?|(√101 + 10)/(√101 + 10)|√101 + 10|√101 − 10|Pilih bentuk satu yang membuat pembilang menjadi selisih kuadrat.
+Pada −1 < x < 0, bagaimana tanda (−x)(1 − x²)?|Positif|Negatif|Nol|Kedua faktor lebih besar daripada nol di seluruh interval.
+Bagaimana membuktikan bahwa satu hubungan belum dapat dipastikan?|Tunjukkan dua pasangan sah dengan hasil berlawanan|Coba satu pasangan yang sama|Pilih pasangan dengan hasil terbesar|Dua contoh berlawanan menggugurkan klaim satu urutan tetap.
+Apa risiko membulatkan ketiga nilai ke dua desimal sebelum membandingkan?|Urutannya bisa hilang|Semua akan tetap berbeda|Pasti membalik urutan|Selisih sebenarnya lebih kecil daripada ketelitian pembulatan.
+Jika jarak pergi dan pulang sama, kecepatan mana yang dipakai lebih lama?|60 km/jam|90 km/jam|Keduanya sama lama|Durasi sama dengan jarak dibagi laju.
+Mengapa 50 cm harus dibagi dua saat mencari sisi persegi panjang?|Keliling memuat dua pasang sisi|Luas setengah keliling|Setiap sisi panjangnya 25 cm|Satu panjang dan satu lebar membentuk setengah keliling.
+Berapa nilai 99 × 101 relatif terhadap 100²?|Kurang satu|Lebih satu|Sama|Tuliskan 99 dan 101 sebagai 100 dikurangi dan ditambah satu.
+Saat Bima memberi 18 kelereng kepada Ayu, sebelum kiriman ke Citra, berapa perubahan Bima dikurangi Ayu?|Berkurang 36|Berkurang 18|Tidak berubah|Yang satu kehilangan 18, sementara yang lain mendapat 18.
+Satuan mana yang paling tepat untuk mengukur produktivitas satu mesin?|Benda per jam per mesin|Benda per mesin saja|Jam seluruh pabrik|Jumlah mesin dan lamanya bekerja sama-sama memengaruhi produksi.
+Apa dampak jeda kerja terhadap proyek?|Waktu tersisa berkurang, beban tetap|Beban dan waktu sama-sama turun|Waktu tersisa tetap|Tenggat tidak bergeser dan tidak ada pekerjaan yang selesai selama jeda.
+Bagaimana memasukkan kebocoran pada tahap dua keran terbuka?|Kurangi laju bocor satu kali|Kurangi dua kali|Tambahkan laju bocor|Ada dua sumber air, tetapi hanya satu saluran kebocoran.
+Ketika skor 36 dikoreksi menjadi 76, apa yang berubah?|Jumlah nilai naik 40, peserta tetap|Peserta bertambah satu|Rata-rata langsung naik 40|Nilai lama diganti dalam kelompok yang sama.
+Mengapa satu bagian usia pada dua rasio awal memiliki nilai sama?|Selisih usia tetap dan keduanya berselisih tiga bagian|Jumlah usia tetap|Usia bertambah dengan rasio yang sama|Bandingkan 5 − 2 dengan 7 − 4.
+Saat A beristirahat dan B terus melaju, berapa laju penyusutan jarak?|75 km/jam|135 km/jam|15 km/jam|Hanya satu orang yang bergerak saat itu.
+Apa yang terjadi pada selisih jarak selama pengejar beristirahat?|Bertambah sesuai laju A|Mengecil sesuai laju B|Tidak berubah|A masih bergerak sementara B berhenti.
+Bagaimana durasi bergerak di kedua ruas dibandingkan?|Sama lama|Ruas kedua dua kali lebih lama|Ruas pertama dua kali lebih lama|Ruas kedua berjarak dua kali lipat dengan laju juga dua kali lipat.
+Diskon 20% dihitung dari nilai yang mana?|Harga label setelah dinaikkan|Modal|Laba akhir|Perhatikan harga yang berlaku tepat sebelum diskon.
+Berapa buah yang masuk perhitungan modal total?|100 buah|90 buah|60 buah|Pedagang membayar semua buah yang dibeli, termasuk yang rusak.
+Tambahan bonus 2% dihitung dari nilai yang mana?|Pokok tabungan B|Bunga tabungan B|Total kedua tabungan|Bonus pokok tidak dikalikan lagi dengan fraksi tahun.
+Bagian gula mana yang terambil pada putaran kedua?|Seperempat gula yang tersisa saat itu|Seperempat gula awal|Semua gula yang tersisa|Larutan tercampur rata sebelum pengambilan berikutnya.
+Jika panjang pada peta dikali 1,25, berapa faktor pengali luasnya?|1,25²|1,25|2 × 1,25|Kedua dimensi panjang dan lebar berubah bersama.
+Berapa kali seorang peserta tiga kelas masuk dalam jumlah tiga irisan berpasangan?|Tiga kali|Dua kali|Satu kali|Ia ada dalam pasangan AB, AC sekaligus BC.
+Jika Adi dan Bela sudah dipilih, apa syarat bagi dua anggota sisanya?|Minimal satu wanita|Keduanya harus wanita|Keduanya harus pria|Bela baru mengisi satu dari dua posisi wanita yang diwajibkan.
+Berapa urutan relatif C, D, E yang memenuhi kedua syarat?|Hanya C–E–D|C–E–D dan D–E–C|Semua enam urutan|C di kiri D dan E terletak di antara keduanya.
+Apa penyebut peluang setelah informasi tentang bola hijau diketahui?|Kelompok dengan sedikitnya satu hijau|Semua kelompok tiga bola|Kelompok tepat satu hijau|Sertakan juga hasil dengan dua bola hijau.
+Apa yang diberikan KPK ketika waktu mulai ketiga bus berbeda?|Selang pengulangan pertemuan|Menit pertemuan pertama secara langsung|Waktu bus yang tercepat|Selaraskan titik acuan dahulu untuk menemukan waktu pertama.
+Jika dua harga paket dikurangkan, besaran apa yang tersisa?|Selisih harga dewasa dan anak|Jumlah kedua harga|Harga dua tiket anak|Satu paket menukar satu tiket anak dengan satu tiket dewasa.
+Berapa kenaikan yang terjadi dari baris ke-4 hingga ke-16?|12 kenaikan|13 kenaikan|16 kenaikan|Hitung jarak antarnomor baris.
+Apa petunjuk terpenting dari meluapnya air?|Bak penuh tepat sebelum kubus diangkat|Volume kubus sama dengan luapan|Air tersisa tepat empat liter|Luapan memastikan permukaan air mencapai bibir bak.
+Jika lebar jalur 2 m, berapa pengurangan panjang total bagian tengah?|4 meter|2 meter|8 meter|Jalur menempati kedua ujung setiap dimensi.
+Posisi mana yang menentukan median 24 nilai yang telah diurutkan?|Ke-12 dan ke-13|Ke-12 saja|Ke-11 dan ke-12|Jumlah data genap membuat median berada di antara dua posisi tengah.

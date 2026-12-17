@@ -1,0 +1,75 @@
+#Pecahan yang berdekatan|P adalah rata-rata dari 2025/2026 dan 2027/2028. Jika Q = 2026/2027, tentukan hubungan P dan Q tanpa pembulatan.|P < Q;P = Q;P > Q;Tidak pasti|pair:(2025/2026 + 2027/2028) ÷ 2;2026/2027|Pembilang dan penyebut tampak simetris. Selisih dua pecahan berurutan ternyata tidak tetap.
+Selisih kiri|2026² − 2025 × 2027@1|Kurangi Q dengan pecahan pertama. Dari selisih kuadrat diperoleh pembilang 1, sedangkan penyebutnya 2026 × 2027.
+Selisih kanan|2027² − 2026 × 2028@1|Kurangi pecahan terakhir dengan Q. Pembilangnya juga 1, tetapi penyebutnya 2027 × 2028.
+Bandingkan penyebut|2028 − 2026@2|Kedua penyebut punya faktor positif 2027. Faktor lain di kanan lebih besar dua satuan, sehingga selisih kanan lebih kecil.
+Cari letak rata-rata|P ? Q@P < Q|Jarak dari pecahan pertama ke Q lebih besar daripada jarak dari Q ke pecahan terakhir. Titik tengah P berada di kiri Q.
+>Bandingkan kekurangan|2027² − 2026 × 2028@1|Kekurangan P dari 1 adalah rata-rata 1/2026 dan 1/2028, yaitu 2027 dibagi (2027² − 1).
+>Bandingkan dengan satu|P ? Q@P < Q|Kekurangan Q hanya 1/2027 atau 2027 dibagi 2027². Dengan pembilang sama, kekurangan P lebih besar, sehingga P lebih kecil.
+
+#Persentase bertingkat|Harga awal P lebih murah 0,2% dari Q. Harga P naik 25% lalu turun 20%. Harga Q turun 10%, naik 11%, lalu turun lagi 0,1%. Bandingkan kedua harga akhir jika tidak ada pembulatan.|P < Q;P = Q;P > Q;Tidak pasti|pair:P awal = 99,8% × Q;Q awal = 100%|Ada dua harga awal berbeda. Pembulatan ke dua desimal pada angka acuan 100 akan menghilangkan selisih.
+Pilih dasar 100|100 − 0,2@99,8|Jika Q dimulai dari 100, maka P dimulai dari 99,8. Perbandingan akhir tidak dipengaruhi pemilihan satuan ini.
+Pulihkan P|99,8 × 1,25 × 0,8@99,8|Kedua faktor harga saling meniadakan karena hasil kalinya satu.
+Dua perubahan Q|100 × 0,9 × 1,11@99,9|Harga naik 11% dari 90. Nilai ini menjadi dasar untuk potongan terakhir.
+Turunkan Q sekali lagi|99,9 × 0,999@99,8001|Potongan 0,1% dari 99,9 hanya 0,0999. Simpan semua angka di belakang koma.
+Bandingkan|P ? Q@P < Q|Selisihnya hanya 0,0001 pada acuan 100, tetapi tetap positif untuk Q dikurangi P.
+>Lihat dua faktor identik|0,9 × 1,11@0,999|Dua perubahan P saling meniadakan. Dibanding harga awal Q, P tetap 0,998 sedangkan harga akhir Q adalah 0,999².
+>Kenali kuadrat kecil|P ? Q@P < Q|Kuadrat (1 − 0,001) adalah 1 − 0,002 + 0,000001. Suku kuadrat positif itulah kelebihan Q atas P.
+
+#Pangkat lintas basis|P = 2⁶³ dan Q = 3⁴⁰. Bandingkan tanpa menggunakan logaritma atau kalkulator.|P < Q;P = Q;P > Q;Tidak pasti|pair:2⁶³;3⁴⁰|Pangkat besar tidak bisa dibandingkan hanya dari basis atau eksponennya.
+Cari blok P|2¹¹@2048|Mulai dari 2¹⁰ = 1024. Gandakan sekali agar bisa dibandingkan dengan 3⁷. Nanti kita periksa juga pangkat yang tersisa.
+Cari blok Q|3⁷@2187|Karena 2¹¹ lebih kecil, lima blok memberi 2⁵⁵ lebih kecil dari 3³⁵.
+Bandingkan sisa|2⁸ − 3⁵@13|Sisa ini justru memihak P. Kita perlu blok pembanding yang lebih tajam.
+Susun blok kuat|3¹² − 2¹⁹@7153|3¹² = 531441 dan 2¹⁹ = 524288. Tiga blok memberi 3³⁶ lebih besar dari 2⁵⁷.
+Selesaikan|P ? Q@P < Q|Sisa 3⁴ = 81 juga lebih besar dari 2⁶ = 64. Maka setiap faktor Q lebih besar.
+>Gunakan blok 12 dan 4|P ? Q@P < Q|3¹² > 2¹⁹ karena 531441 > 524288. Ambil tiga blok ini dan satu faktor 3⁴ > 2⁶. Pangkat 3 menjadi 40 dan pangkat 2 menjadi 63.
+
+#Akar dan jarak bilangan|P = √101 − 10 dan Q = 10 − √99. Hubungan apa yang benar?|P < Q;P = Q;P > Q;Tidak pasti|pair:√101 − 10;10 − √99|Bilangan dalam akar berjarak sama dari 100, tetapi selisih akarnya tidak simetris.
+Rasionalkan P|101 − 10²@1|Kalikan dengan sekawan. P menjadi 1 dibagi (√101 + 10).
+Rasionalkan Q|10² − 99@1|Q menjadi 1 dibagi (10 + √99). Kedua pembilang sama.
+Bandingkan|P ? Q@P < Q|Penyebut P lebih besar karena √101 melebihi √99. Pada pembilang positif yang sama, nilai P lebih kecil.
+>Gunakan batas 20|P ? Q@P < Q|P memiliki penyebut lebih dari 20 dan Q kurang dari 20 setelah dirasionalkan. Jadi P < 1/20 < Q.
+
+#Variabel dan tanda|Diketahui −1 < x < 0. P = x³ − x dan Q = x² − x⁴. Hubungan keduanya berlaku untuk semua x dalam interval tersebut. Tentukan hubungannya.|P < Q;P = Q;P > Q;Tidak pasti|pair:x³ − x;x² − x⁴|Nilai x negatif membuat pembagian sembarangan berisiko membalik tanda.
+Uji contoh x = −1/2|1/2 − 1/8@3/8|Pada contoh ini P positif. Untuk bukti umum, tulis P sebagai (−x)(1 − x²).
+Uji Q pada titik sama|1/4 − 1/16@3/16|Q = x²(1 − x²). Satu contoh membantu membangun dugaan, tetapi belum membuktikan untuk semua x.
+Buktikan interval|P ? Q@P > Q|Q = (−x)P. Karena P positif dan 0 < −x < 1, perkalian ini mengecilkan P untuk seluruh interval.
+>Bandingkan rasio|Q/P = −x  ⇒  P ? Q@P > Q|P positif dan rasio Q terhadap P terletak di antara nol dan satu. Q pasti lebih kecil.
+
+#Informasi belum cukup|a dan b bilangan bulat positif ganjil, keduanya bukan kelipatan 3. Jumlahnya 42 dan selisih mutlaknya kurang dari 10. Jika P = ab dan Q = 430, apa yang dapat dipastikan?|P < Q;P = Q;P > Q;Tidak pasti|pair:a × b;430|Setiap contoh harus memenuhi empat batasan. Pasangan yang menghasilkan produk terbesar belum tentu diizinkan.
+Cari titik tengah|42 ÷ 2@21|Tuliskan pasangan sebagai 21 − d dan 21 + d. Agar keduanya ganjil, d harus genap. Jarak 2d kurang dari 10.
+Uji jarak terdekat|19 × 23@437|Nilai d = 0 gugur karena 21 kelipatan 3. Dengan d = 2, kedua bilangan sah dan produknya di atas 430.
+Uji pilihan lain|17 × 25@425|Dengan d = 4 keduanya ganjil, bukan kelipatan 3, berjumlah 42 dan berselisih 8. Kini P kurang dari 430.
+Ambil kesimpulan|P ? Q@Tidak pasti|Dua contoh yang sama-sama memenuhi seluruh ketentuan menghasilkan arah berbeda. Informasi belum menentukan satu hubungan.
+>Pakai selisih kuadrat|21² − 430@11|Jika d adalah setengah selisih, P − Q = 11 − d². Dua nilai d yang sah ialah 2 dan 4.
+>Uji tanda|4 < 11 < 16@Tidak pasti|Kuadrat 2 dan 4 mengapit 11. Pasangan 19 dan 23 serta 17 dan 25 sah, sehingga tanda P − Q bisa berbeda.
+
+#Urutan tiga besaran|P = 7/11, Q = 63,64% × 99,99% dan R = 0,6363. Urutkan ketiga besaran dari yang paling kecil tanpa pembulatan.|Q < R < P;Q < P < R;P < R < Q;R < Q < P;R < P < Q|pair:7/11;63,64% × 99,99%;0,6363|Persen dicampur dengan desimal berulang. Perbedaan baru terlihat setelah empat angka desimal.
+Hitung besarnya koreksi|0,6364 ÷ 10000@0,00006364|Faktor 99,99% berarti nilai semula berkurang seperseratus persen, yaitu sepersepuluh ribu.
+Tentukan Q|0,6364 − 0,00006364@0,63633636|Q masih lebih besar daripada R yang sama dengan 0,63630000.
+Uji Q terhadap P|0,63633636 × 11@6,99969996|Jika Q dikali 11 menghasilkan kurang dari 7, Q lebih kecil daripada 7/11.
+Susun urutan|P, Q, R@R < Q < P|Selisih paling kecil terjadi antara Q dan P. Pertahankan digit desimal sampai urutan sudah pasti.
+>Gunakan batas|0,6364 − 0,00006@0,63634|Koreksi Q lebih dari 0,00006 tetapi kurang dari 0,0001. Jadi Q berada di antara 0,6363 dan 0,63634.
+>Baca desimal berulang|P, Q, R@R < Q < P|Nilai 7/11 = 0,636363… melewati batas atas Q. R adalah batas bawah yang tidak tercapai oleh Q.
+
+#Laju dan rata-rata|P adalah kecepatan rata-rata perjalanan pergi 60 km/jam dan pulang 90 km/jam pada jarak sama. Q adalah rata-rata bila durasi pada kedua kecepatan sama. R = 74 km/jam. Urutkan dari yang terkecil.|P < Q < R;P < R < Q;Q < P < R;R < P < Q;Q < R < P|pair:jarak sama;waktu sama;74 km/jam|Kondisi jarak sama dan durasi sama menghasilkan dua jenis rata-rata.
+Waktu untuk P|180 ÷ 60 + 180 ÷ 90@5|Ambil jarak 180 km per arah. Waktu pergi tiga jam dan pulang dua jam.
+Hitung P|360 ÷ 5@72|Jarak total dibagi waktu total memberi laju rata-rata untuk dua ruas sama panjang.
+Hitung Q|(60 + 90) ÷ 2@75|Jika masing-masing kecepatan ditempuh satu jam, jarak total 150 km dalam dua jam.
+Urutkan|P, Q, R@P < R < Q|Nilai 74 terletak di antara 72 dan 75.
+>Gunakan rata-rata harmonik|P, Q, R@P < R < Q|Untuk jarak sama, gunakan 2 × 60 × 90 ÷ 150 = 72. Untuk waktu sama gunakan 150 ÷ 2 = 75.
+
+#Geometri luas setara|P adalah luas persegi dengan diagonal √288 cm. Q adalah luas persegi panjang berkeliling 50 cm dengan selisih sisi 7 cm. R adalah luas segitiga siku-siku dengan sisi miring √580 cm dan selisih kedua kaki 2 cm. Bandingkan ketiganya.|P = Q = R;P < Q = R;Q < P = R;R < P = Q;P > Q > R|pair:persegi;persegi panjang;segitiga|Tak satu pun luas diketahui. Identitas kuadrat bisa mengungkap luas tanpa mencari panjang setiap sisi.
+Hitung P|288 ÷ 2@144|Kuadrat diagonal persegi sama dengan dua kali kuadrat sisi. Luas persegi adalah setengah kuadrat diagonal.
+Cari sisi panjang|(25 + 7) ÷ 2@16|Setengah keliling persegi panjang adalah jumlah sisi panjang dan lebar. Lebarnya 25 dikurangi 16, yaitu 9.
+Hitung Q|16 × 9@144|Kalikan kedua sisinya untuk memperoleh luas persegi panjang.
+Hitung R|(580 − 2²) ÷ 4@144|Untuk kaki a dan b, a² + b² = 580. Kurangi (a − b)² = 4 agar tersisa 2ab. Bagi empat untuk memperoleh luas ab/2.
+Simpulkan|P, Q, R@P = Q = R|Ketiganya mempunyai luas 144 cm² walaupun bentuk dan data yang diberikan berbeda.
+>Bandingkan empat kali luas|25² − 7²@576|Untuk persegi panjang, (p + l)² − (p − l)² = 4pl. Empat kali luas persegi juga 2 × 288 = 576.
+>Samakan skala|P, Q, R@P = Q = R|Empat kali luas segitiga adalah 2ab = 580 − 4 = 576. Membagi ketiga nilai dengan empat menjaga kesetaraannya.
+
+#Bandingkan produk panjang|P = 99 × 101 × 1001 dan Q = 100 × 100 × 1000. Jika R = Q + 9.000, urutkan dari nilai terkecil.|P < Q < R;Q < P < R;Q < R < P;R < P < Q;P = R > Q|pair:99×101×1001;100²×1000;Q + 9000|Selisih satu satuan pada bilangan jutaan menentukan urutan dua nilai teratas.
+Sederhanakan|99 × 101@9999|Kalikan sebagai (100 − 1)(100 + 1), yaitu 100² dikurangi 1.
+Hitung selisih P − Q|10000 − 1001@8999|P = (10000 − 1)(1000 + 1). Bagian 10000 × 1000 sama dengan Q.
+Selisih R − P|9000 − 8999@1|R hanya satu satuan lebih besar daripada P.
+Susun urutan|P, Q, R@Q < P < R|Selisih P terhadap Q positif, dan R melampaui P satu satuan.
+>Buang bagian sama|0 < 8999 < 9000@Q < P < R|Kurangi semua nilai dengan Q. Yang tersisa adalah 8999 untuk P, nol untuk Q, dan 9000 untuk R.

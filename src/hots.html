@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>TIU Numerik • 60 Tantangan HOTS</title>
+<script>try{if(localStorage.getItem("tiu60.theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div class="wrap" inert>
+<header class="mast"><div class="page head">
+ <div class="brand"><svg viewBox="0 0 40 40" width="41" height="41" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="12" fill="var(--primary)"/><g stroke="var(--ink)" fill="none" stroke-width="3.5" stroke-linecap="round"><path d="M12 29 28 11"/><circle cx="13" cy="13" r="3.2"/><circle cx="27" cy="27" r="3.2"/></g></svg><div><b>TIU Numerik</b><small>Latihan SKD · 60 soal HOTS</small></div></div>
+ <div class="tools">
+  <button id="showInfo" class="plain" aria-label="Tentang latihan" title="Tentang latihan"><i data-icon="info"></i><span>Panduan</span></button>
+  <div class="switch" role="group" aria-label="Pilihan tema">
+   <button id="dark" data-theme="dark" aria-label="Tema gelap" title="Gelap"><i data-icon="moon"></i><span>Gelap</span></button>
+   <button id="light" data-theme="light" aria-label="Tema terang" title="Terang"><i data-icon="sun"></i><span>Terang</span></button>
+  </div>
+ </div>
+</div></header>
+<div class="page layout">
+ <div id="dock">
+  <aside id="catalog">
+   <div class="row catalog-head"><h2>Daftar materi</h2><button class="ico" id="closeMenu" aria-label="Tutup daftar"><i data-icon="x"></i></button></div>
+   <label class="search"><i data-icon="search"></i><input type="search" id="search" placeholder="Cari soal atau materi…" aria-label="Cari di semua materi"></label>
+   <nav id="groups" aria-label="Kelompok soal"></nav>
+   <div class="row list-title"><span id="listTitle"></span><span id="nShown"></span></div>
+   <div id="topics" role="navigation" aria-label="Daftar soal"></div>
+   <div class="progress"><div class="row"><span id="trackLabel">Ikuti selesai</span><b id="counter"></b></div><div class="meter"><div id="progressBar"></div></div></div>
+  </aside>
+ </div>
+ <main>
+  <div class="row crumbs">
+   <button id="openMenu"><i data-icon="list"></i>Daftar soal</button>
+   <div class="group"><span class="caps" id="groupName"></span><span id="difficulty"><i data-icon="bars"></i>HOTS</span></div>
+   <div class="pager"><button id="prev" class="ico" aria-label="Soal sebelumnya"><i data-icon="left"></i></button><span id="index"></span><button id="next" class="ico" aria-label="Soal berikutnya"><i data-icon="right"></i></button></div>
+  </div>
+  <div class="row title-line"><h1 id="name"></h1><button id="why" class="plain" aria-expanded="false" aria-controls="challenge"><i data-icon="bulb"></i><span>Letak tantangan</span></button></div>
+  <div id="challenge" hidden></div>
+  <section class="card question" aria-label="Soal">
+   <p id="question"></p>
+   <div id="choices"></div>
+   <div class="response" id="response" role="status" hidden></div>
+  </section>
+  <div id="modes" role="group" aria-label="Mode pembahasan">
+   <button data-mode="0" aria-label="Tonton pembahasan"><i data-icon="video"></i>Tonton<span> pembahasan</span></button>
+   <button data-mode="1" aria-label="Ikuti pembahasan"><i data-icon="pen"></i>Ikuti<span> pembahasan</span></button>
+   <button data-mode="2"><i data-icon="bolt"></i>Cara cepat</button>
+  </div>
+  <section id="player" class="card">
+   <div class="stage">
+    <div class="row super"><span id="stepCount"></span><div id="stepName"></div><button id="expand" class="ico" aria-label="Perbesar pembahasan" title="Perbesar pembahasan"><i data-icon="expand"></i></button></div>
+    <div id="diagram"></div>
+    <div id="math"></div>
+    <div id="caption" aria-live="polite"></div>
+   </div>
+   <div class="player-foot">
+    <div class="scrub"><input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Posisi animasi"><div id="ticks"></div></div>
+    <div class="row controls">
+     <div class="transport">
+      <button id="play" class="main-btn"></button>
+      <button id="stepBack" class="ico" title="Langkah sebelumnya" aria-label="Langkah sebelumnya"><i data-icon="back"></i></button>
+      <button id="stepNext" class="ico" title="Langkah berikutnya" aria-label="Langkah berikutnya"><i data-icon="forward"></i></button>
+      <button id="replay" class="ico" title="Putar dari awal" aria-label="Putar dari awal"><i data-icon="replay"></i></button>
+      <span id="time"></span>
+     </div>
+     <div class="prefs"><label><input type="checkbox" id="pauses">Jeda tiap langkah</label>
+      <select id="speed" aria-label="Kecepatan animasi"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
+     </div>
+    </div>
+    <nav id="steps" aria-label="Pilih langkah pembahasan"></nav>
+   </div>
+  </section>
+  <section class="card" id="guided" hidden>
+   <div class="row guide-header"><strong id="part"></strong><button class="plain" id="restart"><i data-icon="replay"></i>Ulangi</button></div>
+   <div id="trail"></div>
+   <div class="guide-stage">
+    <h2 id="task"></h2>
+    <div id="taskDiagram"></div>
+    <div id="formula"></div>
+    <div id="actions"></div>
+    <section id="numbers">
+     <div class="entry"><div id="fieldHolder"></div><button class="ico" id="erase" aria-label="Bersihkan isian" title="Bersihkan"><i data-icon="x"></i></button><button class="main-btn" id="check">Periksa<i data-icon="right"></i></button></div>
+     <div id="pad"></div>
+    </section>
+    <div id="feedback" class="response" role="status" hidden></div>
+    <div class="row lower"><button id="hint" class="plain"><i data-icon="bulb"></i>Petunjuk</button><button id="reveal" class="plain">Lihat langkah ini<i data-icon="eye"></i></button><button id="continue" class="main-btn">Lanjut<i data-icon="right"></i></button></div>
+   </div>
+  </section>
+  <div class="under"><button class="plain" id="showReview"><i data-icon="book"></i>Semua langkah</button><span id="underText"></span><button class="plain" id="nextUnder">Soal berikutnya<i data-icon="right"></i></button></div>
+ </main>
+</div>
+<dialog id="menu" aria-label="Daftar soal"></dialog>
+<dialog id="review" class="card" aria-labelledby="reviewName">
+ <div class="row"><h2 id="reviewName"></h2><button class="ico" id="closeReview" aria-label="Tutup semua langkah"><i data-icon="x"></i></button></div>
+ <div id="reviewText"></div>
+</dialog>
+<dialog id="info" class="card" aria-labelledby="infoTitle">
+ <div class="row"><h2 id="infoTitle">Panduan belajar</h2><button class="ico" id="closeInfo" aria-label="Tutup panduan"><i data-icon="x"></i></button></div>
+ <p>Pilih satu dari 60 variasi soal di daftar materi. Kamu boleh membuka pembahasan langsung atau menguji jawaban lebih dulu.</p>
+ <p><b>Tonton pembahasan</b> untuk mengikuti animasi. Klik nama langkah untuk melompat. Gunakan spasi untuk putar atau jeda dan tombol panah untuk berpindah langkah.</p>
+ <p><b>Ikuti pembahasan</b> untuk memilih strategi, menghitung tiap tahap, lalu menyimpulkan. Gunakan tanda / untuk pecahan. Tanda centang mencatat pembahasan yang selesai di mode ini, termasuk jika memakai bantuan.</p>
+ <p><b>Cara cepat</b> memperlihatkan jalan singkat dan syarat penggunaannya. Pilih <b>Letak tantangan</b> untuk melihat hal yang diuji.</p>
+ <hr>
+ <p>Keempat kelompok mengikuti pembagian kemampuan numerik dalam <a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17" target="_blank" rel="noopener noreferrer">KepmenPANRB 674 Tahun 2026, hlm. 17</a>. Tautan sumber memerlukan internet.</p>
+ <p>Semua soal adalah latihan orisinal. Variasi dan label HOTS disusun untuk latihan penalaran tingkat lanjut. Tingkat kesulitan belum diuji pada peserta. Tema dan tanda selesai disimpan di peramban ini jika penyimpanan diizinkan.</p>
+</dialog>
+</div>
+<div id="startup" role="status">Menyiapkan pembahasan interaktif…</div>
+<noscript>Aktifkan JavaScript untuk membuka latihan.</noscript>
+<script type="application/json" id="db"><!--LESSONS--></script>
+<script type="application/octet-stream" id="bundled"><!--LIB--></script>
+<script>/*CODE*/</script>
+</body>
+</html>

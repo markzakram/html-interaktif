@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>TIU Numerik · Persen dan pecahan</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#0b0f14;--panel:#121820;--ink:#f2f6fc;--muted:#a6b1c2;--thin:#28313d;--aqua:#77e5cb;--gold:#ffcf7b;--rose:#ff8f89;--active:#1b2d2f;--ui:"Segoe UI",system-ui,-apple-system,sans-serif}
+html{background:var(--base);font:16px/1.5 var(--ui);color:var(--ink)}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:safe center}
+button,select,input{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,select{border:0;background:none;padding:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:inherit;transition:background-color .15s,color .15s,box-shadow .15s}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8dcec9;outline-offset:3px}
+button:disabled{opacity:.28;cursor:default}
+button:not(:disabled):active{transform:translateY(1px)}
+button svg,.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;flex:none;display:block}
+[hidden]{display:none!important}
+.wrap{width:min(1152px,94vw);margin:0 auto;padding:30px 0 26px}
+header,.identity,.metadata,.row,.toolbar,.playgroup,.options,.asideTitle,.trackrow{display:flex;align-items:center}
+header{justify-content:space-between;gap:12px;padding:0 2px;margin-bottom:22px}
+.identity{gap:13px}
+.brand{width:37px;height:37px;flex:none}
+h1,h2,p{margin:0}
+h1{font-size:20px;font-weight:680;letter-spacing:-.65px}
+.pageName{font-size:15px;color:var(--muted);font-weight:500;border-left:1px solid #343e4c;padding-left:16px}
+.metadata{gap:15px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.level{display:inline-flex;align-items:center;gap:7px;border-radius:100px;padding:4px 11px 5px;color:var(--gold);background:#2d2519;font-size:12px;font-weight:600}
+.level svg{height:13px;width:15px;fill:currentColor}
+main{display:grid;grid-template-columns:minmax(0,1fr) 301px;gap:19px;align-items:stretch}
+.player,.chapters{border:1px solid var(--thin);border-radius:21px;overflow:hidden;background:var(--panel)}
+.player{min-width:0;display:flex;flex-direction:column;position:relative;container:player/inline-size}
+.screen{isolation:isolate;position:relative;background:radial-gradient(ellipse at 46% 37%,#13222b73,transparent 67%),#080d14;display:flex;flex:1;flex-direction:column;padding:22px 26px 0}
+.screen:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(#9eafc626 .85px,transparent .98px);background-size:21px 21px;mask-image:linear-gradient(180deg,transparent 1%,#000 23%,#000 65%,transparent 95%)}
+.row{justify-content:space-between;gap:10px;min-height:37px}
+.mainHeading{display:flex;align-items:center;gap:11px;min-width:0}
+.mainHeading h2{font-size:17px;line-height:1.35;letter-spacing:-.33px;font-weight:600;text-wrap:balance}
+.stepId{display:inline-flex;min-width:33px;align-items:center;justify-content:center;border-radius:9px;height:30px;font:650 13px/1 var(--ui);color:var(--aqua);background:#15352f;font-variant-numeric:tabular-nums}
+.why{border-radius:40px;border:1px solid #323d49;padding:7px 12px;color:#d4dce8;font-size:12px;white-space:nowrap;font-weight:550}
+.why svg{width:16px;height:16px}
+.why:hover,.why[aria-pressed=true]{background:#193632;color:var(--aqua);border-color:#29584c}
+.canvas{flex:1;display:flex;align-items:center;justify-content:center;position:relative;margin:0 -7px;min-height:0}
+#stage{display:block;width:100%;height:auto;max-height:43vh;min-height:225px;overflow:visible;user-select:none}
+#stage path,#stage line{stroke-linecap:round;stroke-linejoin:round}
+.under{min-height:111px;display:grid;align-items:center;padding:5px 0 12px}
+.caption{margin:auto;max-width:660px;min-height:78px;display:flex;align-items:center;justify-content:center;text-align:center;color:#dce6f3;line-height:1.55;font-size:17px;font-weight:410;letter-spacing:-.1px;text-wrap:pretty}
+.caption p{max-width:605px}
+.caption b{color:var(--aqua);font-weight:620}
+.caption strong{color:var(--gold);font-weight:620}
+.caption.help{font-size:15px;line-height:1.5;text-align:left;justify-content:flex-start;border-radius:13px;padding:12px 18px;max-width:none;background:#152827;color:#e8f6f3}
+.answers{min-width:0;display:flex;flex-direction:column;gap:9px;align-items:center}
+.options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:min(100%,643px)}
+.options button{padding:11px 10px;gap:10px;min-height:51px;background:#121b26;border:1px solid #293645;border-radius:11px;font-size:18px;font-weight:570;font-variant-numeric:tabular-nums}
+.options button span{font-size:11px;font-weight:600;color:#adbace;background:#26303d;display:grid;place-content:center;height:21px;width:21px;border-radius:6px}
+.options button:hover{background:#1c2938;border-color:#476174}
+.options button.right{background:#102f2b;border-color:#488e77;color:var(--aqua)}
+.options button.wrong{background:#301e23;border-color:#b0645d;color:#ffaaa3}
+.options .right span,.options .wrong span{color:#0d151d;background:var(--aqua)}
+.options .wrong span{background:var(--rose)}
+.response{text-align:center;min-height:24px;font-size:14px;color:var(--muted);line-height:1.45;margin:1px auto 0;text-wrap:balance}
+.response.ok{color:var(--aqua)}
+.response.hint{color:#ffb6a5}
+.controller{border-top:1px solid #202834;padding:9px 23px 18px;background:var(--panel)}
+.trackrow{gap:18px;min-height:36px}
+.track{position:relative;flex:1;display:flex;align-items:center;height:32px}
+.track:focus-within{outline:2px solid var(--aqua);border-radius:6px;outline-offset:3px}
+.track input{position:absolute;inset:0;z-index:3;width:100%;height:100%;padding:0;margin:0;opacity:0;cursor:pointer;touch-action:pan-y}
+.timeline{position:relative;flex:1;display:flex;height:5px;background:linear-gradient(90deg,var(--aqua) var(--pos,0%),#36404c var(--pos,0%));border-radius:4px;pointer-events:none}
+.timeline i{position:absolute;inset-block:-1px;width:4px;background:var(--panel)}
+.timeline:after{content:"";position:absolute;width:13px;height:13px;top:50%;left:var(--pos,0%);transform:translate(-50%,-50%);border-radius:50%;background:var(--aqua);box-shadow:0 0 0 3px #10181f}
+.digits{font:500 13px/1.4 var(--ui);letter-spacing:.15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.digits span+span{color:var(--muted);margin-left:3px}
+.toolbar,.playgroup{gap:7px}
+.toolbar{justify-content:space-between;margin-top:5px}
+.action{background:var(--aqua);border-radius:12px;min-height:45px;white-space:nowrap;color:#08221d;letter-spacing:-.2px;padding:0 19px;font-size:14px;font-weight:660;margin-right:6px}
+.action:hover{background:#98f7dd;box-shadow:0 0 20px #75ffdb11}
+.action svg{width:17px;height:17px;fill:currentColor;stroke-width:0}
+.ctrl,.speed,.orig{border-radius:9px;min-height:40px;min-width:40px;color:#cbd6e5}
+.ctrl:not(:disabled):hover,.speed:hover,.orig:hover{background:#25303e;color:white}
+.ctrl svg{width:21px;height:21px}
+.speed{display:flex;align-items:center;position:relative;justify-content:center;padding:0 10px;background:#202936;min-width:62px;font-size:13px;font-weight:600;gap:5px}
+.speed svg{width:13px;height:13px}
+.speed select{position:absolute;inset:0;opacity:0;min-width:100%;height:100%}
+.speed:focus-within{outline:2px solid var(--aqua)}
+.speed option{background:#141a24;color:white}
+.orig{font-size:13px;font-weight:530;padding:0 10px}
+.orig svg{width:17px;height:17px}
+.chapters{padding:24px 18px 19px;display:flex;flex-direction:column}
+.asideTitle{justify-content:space-between;padding:0 7px 17px}
+.asideTitle h2{font-size:17px;letter-spacing:-.35px;font-weight:650}
+.asideTitle span{font-size:12px;color:var(--muted)}
+#chapters{display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:4px}
+.part{flex:1;display:flex;width:100%;align-items:center;justify-content:flex-start;gap:11px;position:relative;padding:10px 8px;border-radius:12px;text-align:left;line-height:1.35}
+.part:hover{background:#1c2532}
+.part .num{background:#1f2732;color:#acbbce;flex:none;width:31px;height:31px;font-size:13px;display:grid;place-content:center;border-radius:50%;font-weight:600}
+.part .info{flex:1;display:grid;gap:2px}
+.part .name{color:#dce4ef;font-weight:540;font-size:14px}
+.part .start{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.part.active{background:#18312f}
+.part.visited .num{color:var(--aqua)}
+.part.active .num{color:#13231f;background:var(--aqua)}
+.part.active .name{color:var(--aqua)}
+.part.active .start{color:#acd1c9}
+.part svg{height:16px;width:16px;opacity:0;color:var(--aqua)}
+.part:hover svg,.part.active svg{opacity:1}
+.prefs{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid #29333f;margin:18px 5px 0;padding:17px 1px 2px;color:#d7e1ec;font-size:13px;cursor:pointer}
+.prefs input{margin:0;appearance:none;flex:none;width:38px;height:22px;border-radius:14px;background:#33404f;position:relative}
+.prefs input:after{content:"";position:absolute;top:4px;left:4px;background:#e3ecf5;height:14px;width:14px;border-radius:50%;transition:transform .14s}
+.prefs input:checked{background:var(--aqua)}
+.prefs input:checked:after{background:#17352e;transform:translateX(16px)}
+.shortcut{display:flex;justify-content:center;gap:25px;color:#98a5b7;margin:21px 0 0;font-size:12px}
+.shortcut span{display:flex;gap:7px;align-items:center}
+kbd{font:500 11px/1.45 var(--ui);padding:2px 6px;border:1px solid #303a47;min-width:23px;text-align:center;border-radius:5px;background:#171d26;color:#c3cede}
+.player:fullscreen{width:100%;height:100%;border:0;border-radius:0;overflow:auto}
+.player:fullscreen #stage{max-height:calc(100vh - 320px);min-height:165px}
+.player:fullscreen .screen{padding-inline:max(22px,6vw)}
+.player:fullscreen .controller{padding-inline:max(22px,6vw)}
+.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:1000px){
+  .wrap{width:min(94vw,840px);padding:21px 0}
+  main{grid-template-columns:1fr;gap:16px}
+  .chapters{padding:18px}
+  #chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .asideTitle{padding-bottom:9px}
+  .part{height:100%}
+  .part svg{display:none}
+  .prefs{margin-top:11px;padding-top:14px}
+}
+@media (max-width:670px){
+  .wrap{width:calc(100% - 24px);padding:17px 0}
+  header{margin-bottom:16px}
+  h1{font-size:17px}
+  .identity{gap:9px}
+  .brand{width:31px;height:31px}
+  .pageName,.shortcut{display:none}
+  .metadata{gap:8px;font-size:12px}
+  .level{font-size:11px;padding:4px 9px}
+  .player,.chapters{border-radius:17px}
+  .chapters{padding:16px 11px}
+  #chapters{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .part{gap:8px;padding:9px 6px}
+  .part .name{font-size:13px}
+  .part .num{height:26px;width:26px;font-size:12px}
+  .part .start{font-size:11px}
+  .asideTitle h2{font-size:16px}
+}
+@container player (max-width:685px){
+  .screen{padding:16px 17px 0}
+  .controller{padding:7px 16px 14px}
+  .action{padding:0 14px;min-height:44px;margin-right:2px}
+  .playgroup{gap:3px}
+  .caption{font-size:16px}
+  .orig span{display:none}
+  .wideplay{display:none}
+  .mainHeading h2{font-size:16px}
+}
+@container player (max-width:495px){
+  .screen{padding:13px 12px 0}
+  .row{gap:5px}
+  .mainHeading{gap:7px}
+  .mainHeading h2{font-size:15px}
+  .stepId{min-width:26px;height:26px;font-size:12px}
+  .why{padding:7px 8px;font-size:11px;gap:4px}
+  .why svg{width:15px;height:15px}
+  #stage{min-height:185px}
+  .canvas{margin-inline:-8px}
+  .under{min-height:115px;padding-bottom:10px}
+  .options{gap:6px}
+  .options button{padding:8px 2px;flex-direction:column;gap:4px;font-size:16px;border-radius:10px;line-height:1.35}
+  .options button span{background:none;color:var(--muted);height:17px}
+  .options .right span,.options .wrong span{background:none;color:inherit}
+  .response{font-size:12.5px;min-height:35px}
+  .caption{font-size:15px;min-height:96px;text-wrap:pretty}
+  .caption.help{font-size:14px;padding:11px 13px}
+  .controller{padding:5px 10px 11px}
+  .playgroup{gap:1px}
+  .action{font-size:13px;gap:5px;padding:0 11px}
+  .ctrl,.orig{min-width:39px;height:44px;padding:0}
+  .ctrl svg{width:18px;height:18px}
+  .speed{padding:0 7px;font-size:12px;min-width:47px}
+  .toolbar{gap:3px}
+  .trackrow{padding-inline:4px;gap:13px}
+  .digits{font-size:12px}
+  .screenBtn{display:none}
+}
+@container player (max-width:345px){
+  .action{padding:0 9px}
+  .action svg{width:14px;height:14px}
+  .why span{display:none}
+  .why{min-width:32px;min-height:32px}
+  .mainHeading h2{font-size:14px}
+  .speed{padding:0 5px;min-width:42px}
+  .ctrl,.orig{min-width:32px}
+}
+@media (pointer:coarse){
+  .shortcut{display:none}
+  .speed select{font-size:16px}
+}
+@media (max-height:560px) and (orientation:landscape){
+  .wrap{padding:10px 0}
+  header{margin-bottom:9px}
+  .screen{padding-top:6px}
+  #stage{min-height:126px;max-height:40vh}
+  .under{min-height:70px;padding:4px 0}
+  .caption{font-size:14px;min-height:55px}
+  .controller{padding-block:1px 7px}
+  .toolbar{margin:0}
+  .options button{min-height:35px;padding:5px}
+  .answers{gap:4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol viewBox="0 0 24 24" id="ic-play"><path d="M5 3.9a1.32 1.32 0 0 1 2-1.16L21 11a1.16 1.16 0 0 1 0 2L7 21.26a1.32 1.32 0 0 1-2-1.16z"/></symbol>
+  <symbol viewBox="0 0 24 24" id="ic-pause"><rect x="5" y="3" width="5" height="18" rx="1.35"/><rect x="14" y="3" width="5" height="18" rx="1.35"/></symbol>
+  <symbol viewBox="0 0 24 24" id="ic-next"><path d="M19.5 5v14M5 5l10.5 7L5 19z"/></symbol>
+  <symbol viewBox="0 0 24 24" id="ic-again"><path d="M3 4v6h6M3.5 9A9 9 0 1 1 4 16"/></symbol>
+  <symbol viewBox="0 0 24 24" id="ic-full"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></symbol>
+  <symbol viewBox="0 0 24 24" id="ic-close"><path d="M4 8h4V4m12 4h-4V4M8 20v-4H4m16 0h-4v4"/></symbol>
+  <symbol viewBox="0 0 24 24" id="ic-down"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol viewBox="0 0 24 24" id="ic-right"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol viewBox="0 0 24 24" id="ic-info"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+  <symbol viewBox="0 0 24 24" id="ic-card"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 14h6"/></symbol>
+ </defs>
+</svg>
+<div class="wrap">
+<header>
+ <div class="identity">
+   <svg class="brand" aria-hidden="true" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="#77e5cb"/><path d="M11 29 29 11" stroke="#0f2a26" stroke-width="3.2" stroke-linecap="round"/><circle cx="13.3" cy="13.3" r="3.6" stroke="#0f2a26" stroke-width="2.7"/><circle cx="26.7" cy="26.7" r="3.6" stroke="#0f2a26" stroke-width="2.7"/></svg>
+   <h1>TIU Numerik</h1><span class="pageName">Operasi hitung</span>
+ </div>
+ <div class="metadata"><span>Soal 01</span><span class="level"><svg viewBox="0 0 16 14" aria-hidden="true"><rect x="1" y="8" width="3" height="5" rx="1"/><rect x="6.5" y="4" width="3" height="9" rx="1"/><rect x="12" y="1" width="3" height="12" rx="1" opacity=".32"/></svg>Sedang</span></div>
+</header>
+<main>
+ <section class="player" aria-label="Pembahasan soal" id="player">
+   <div class="screen">
+     <div class="row">
+       <div class="mainHeading"><span class="stepId" id="step" hidden>01</span><h2 id="title">Berapa hasil operasi berikut?</h2></div>
+       <button type="button" id="why" class="why" aria-pressed="false" aria-label="Mengapa langkah ini benar?" hidden><svg aria-hidden="true"><use href="#ic-info"/></svg><span>Mengapa?</span></button>
+     </div>
+     <div class="canvas">
+       <svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-label="75 persen dikali 48 dibagi sembilan per delapan">
+         <g id="poster"></g>
+         <g id="work"></g>
+       </svg>
+     </div>
+     <div class="under">
+       <div class="answers" id="answers">
+         <div class="options" role="group" aria-label="Pilih jawaban">
+           <button type="button" aria-pressed="false"><span>A</span>4</button>
+           <button type="button" aria-pressed="false"><span>B</span>16</button>
+           <button type="button" aria-pressed="false"><span>C</span>32</button>
+           <button type="button" aria-pressed="false"><span>D</span>36</button>
+           <button type="button" aria-pressed="false"><span>E</span>40,5</button>
+         </div>
+         <p class="response" id="response" role="status">Pilih jawaban atau langsung putar pembahasan.</p>
+       </div>
+       <div class="caption" id="caption" aria-live="polite" aria-atomic="true" hidden><p></p></div>
+     </div>
+   </div>
+   <div class="controller">
+     <div class="trackrow">
+       <div class="track"><div class="timeline" id="line"></div><input type="range" id="seek" min="0" max="64" step="0.01" value="0" aria-label="Geser waktu pembahasan"></div>
+       <div class="digits"><span id="now">0:00</span><span id="duration">/ 1:04</span></div>
+     </div>
+     <div class="toolbar">
+       <div class="playgroup">
+         <button type="button" id="play" class="action"><svg aria-hidden="true"><use href="#ic-play"/></svg><span id="playtext">Putar<span class="wideplay"> pembahasan</span></span></button>
+         <button type="button" id="prev" class="ctrl" title="Langkah sebelumnya (←)" aria-label="Langkah sebelumnya" disabled><svg style="transform:scaleX(-1)" aria-hidden="true"><use href="#ic-next"/></svg></button>
+         <button type="button" id="repeat" class="ctrl" title="Ulangi langkah (R)" aria-label="Ulangi langkah ini"><svg aria-hidden="true"><use href="#ic-again"/></svg></button>
+         <button type="button" id="next" class="ctrl" title="Langkah berikutnya (→)" aria-label="Langkah berikutnya"><svg aria-hidden="true"><use href="#ic-next"/></svg></button>
+       </div>
+       <div class="playgroup">
+         <button type="button" id="original" class="orig" title="Lihat soal" aria-label="Lihat soal" hidden><svg aria-hidden="true"><use href="#ic-card"/></svg><span>Soal</span></button>
+         <label class="speed">
+           <span id="speedlabel">1×</span><svg class="icon" aria-hidden="true"><use href="#ic-down"/></svg>
+           <select id="speed" aria-label="Kecepatan putar">
+             <option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option>
+           </select>
+         </label>
+         <button type="button" class="ctrl screenBtn" id="fullscreen" title="Layar penuh (F)" aria-label="Layar penuh"><svg aria-hidden="true"><use href="#ic-full"/></svg></button>
+       </div>
+     </div>
+   </div>
+ </section>
+ <aside class="chapters" aria-label="Pilih bagian pembahasan">
+   <div class="asideTitle"><h2>Langkah pembahasan</h2><span>6 tahap</span></div>
+   <nav id="chapters" aria-label="Langkah pembahasan"></nav>
+   <label class="prefs"><span>Jeda tiap langkah</span><input type="checkbox" id="stopAt" role="switch"></label>
+ </aside>
+</main>
+<div class="shortcut" aria-hidden="true">
+ <span><kbd>Spasi</kbd> Putar atau jeda</span>
+ <span><kbd>←</kbd><kbd>→</kbd> Pindah langkah</span>
+ <span><kbd>R</kbd> Ulangi langkah</span>
+</div>
+<noscript>Aktifkan JavaScript untuk memutar pembahasan. Soal ini meminta hasil 75% × 48 ÷ (9/8).</noscript>
+</div>
+<script>
+"use strict";
+(()=>{
+const glyphs=__OUTLINES__;
+const $=id=>document.getElementById(id);
+const svg=(tag,attr,parent)=>{
+ const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+ for(const key in attr)el.setAttribute(key,attr[key]);
+ parent.append(el);return el;
+};
+const clamp=v=>Math.max(0,Math.min(1,v));
+const ease=x=>.5-.5*Math.cos(x*Math.PI);
+const blend=(a,b,p)=>a+(b-a)*p;
+const white="#f0f5ff",mint="#77e5cb",gold="#ffcf7b",salmon="#ff7d78",blue="#88c7ff",soft="#a9b9d0";
+const tint=(a,b,p)=>{
+ if(p===0)return a;if(p===1)return b;
+ const f=(v,k)=>parseInt(v.slice(k,k+2),16);
+ return "rgb("+[1,3,5].map(k=>Math.round(blend(f(a,k),f(b,k),p))).join(",")+")";
+};
+const list=new Map();
+let parent=$("poster");
+function element(id,type,x,y,color,props={}){
+ const el=svg("g",{"data-part":id},parent);
+ const base={x,y,c:color,a:1,p:0,r:0,h:1,w:1,...props};
+ const o={id,el,type,base,last:{...base},changes:[]};
+ list.set(id,o);return o;
+}
+function num(id,str,x,y,h,c=white,pre=false){
+ const o=element(id,"num",x,y,c,{h,p:pre?1:0});
+ const spacing=ch=>str.length>1&&"×÷=+".includes(ch)?115:0;
+ const width=Array.from(str).reduce((n,ch)=>n+glyphs[ch][0]+2*spacing(ch),0);
+ let left=-width/2;
+ o.paths=Array.from(str).map(ch=>{
+   const [w,d]=glyphs[ch];left+=spacing(ch);
+   const path=svg("path",{d,pathLength:1,transform:"translate("+(left+w*.5)+" 0)","stroke-width":14,"stroke-dasharray":"1.01 1.01"},o.el);
+   left+=w+spacing(ch);return path;
+ });
+ return o;
+}
+function path(id,d,x,y,c,sw=3,pre=false){
+ const o=element(id,"path",x,y,c,{p:pre?1:0});
+ o.line=svg("path",{d,fill:"none","stroke-width":sw,pathLength:1,"stroke-dasharray":"1.01 1.01"},o.el);
+ return o;
+}
+function bar(id,x,y,w,c=white,pre=false){
+ const o=element(id,"bar",x,y,c,{w,p:pre?1:0});
+ o.line=svg("line",{y1:0,y2:0,"stroke-width":3.5},o.el);return o;
+}
+function change(ids,at,dur,to,arcX=0,arcY=0){
+ for(const id of ids.split(" ")){
+   const o=list.get(id);
+   if(!o)throw new Error("Unknown token "+id);
+   const from={};
+   for(const k in to){from[k]=o.last[k];o.last[k]=to[k]}
+   o.changes.push({at,dur,from,to,arcX,arcY});
+ }
+}
+const write=(id,t,d=.65)=>change(id,t,d,{p:1});
+const hide=(id,t,d=.44)=>change(id,t,d,{a:0});
+const color=(id,t,c,d=.5)=>change(id,t,d,{c});
+function move(id,t,d,x,y,h,bendX=0,bendY=0){
+ const to={x,y};if(h!=null)to.h=h;change(id,t,d,to,bendX,bendY);
+}
+function paint(o,t){
+ const s={...o.base};
+ for(const key of o.changes){
+   if(t<key.at)continue;
+   const u=clamp((t-key.at)/key.dur);
+   const p=key.to.p===1?(u+ease(u))*.5:ease(u);
+   for(const k in key.to){
+     s[k]=k==="c"?tint(key.from[k],key.to[k],p):blend(key.from[k],key.to[k],p);
+   }
+   if(p<1){s.x+=key.arcX*Math.sin(p*Math.PI);s.y+=key.arcY*Math.sin(p*Math.PI)}
+ }
+ const el=o.el;
+ if(s.p<=.0001||s.a<=.0001){el.style.display="none";return}
+ el.style.display="";
+ const same=o.cache&&Object.keys(s).every(k=>s[k]===o.cache[k]);if(same)return;
+ o.cache=s;
+ el.setAttribute("opacity",s.a);
+ el.setAttribute("transform","translate("+s.x+" "+s.y+") rotate("+s.r+")"+(o.type==="num"?" scale("+s.h/680+")":""));
+ if(o.type==="num"){
+   el.setAttribute("fill",s.c);el.setAttribute("stroke",s.c);
+   const n=o.paths.length;
+   o.paths.forEach((path,i)=>{
+     const p=clamp(s.p*(1+.57*(n-1))-i*.57);
+     path.setAttribute("stroke-dashoffset",1.01*(1-clamp(p*1.15)));
+     path.setAttribute("fill-opacity",clamp((p-.43)/.57));
+     path.setAttribute("stroke-opacity",p===0?0:1-clamp((p-.8)/.2));
+   });
+ }else{
+   o.line.setAttribute("stroke",s.c);
+   if(o.type==="bar"){o.line.setAttribute("x1",-s.w*s.p*.5);o.line.setAttribute("x2",s.w*s.p*.5)}
+   else o.line.setAttribute("stroke-dashoffset",1.01*(1-s.p));
+ }
+}
+function callout(id,x,y,w,h,t,end,c){
+ const a=w/2,b=h/2,r=14;
+ path(id,"M0 "+(-b)+" H"+(a-r)+" q"+r+" 0 "+r+" "+r+" v"+(h-2*r)+" q0 "+r+" "+(-r)+" "+r+" H"+(-a+r)+" q"+(-r)+" 0 "+(-r)+" "+(-r)+" v"+(-h+2*r)+" q0 "+(-r)+" "+r+" "+(-r)+" Z",x,y,c,2.8);
+ write(id,t,.93);hide(id,end,.45);
+}
+function slash(id,x,y,w,h,t,end){
+ path(id,"M"+(-w/2)+" "+h/2+" Q -3 4 "+w/2+" "+(-h/2),x,y,salmon,5.8);
+ write(id,t,.49);hide(id,end,.48);
+}
+function aux(id,text,x,y,h,t,end,c=mint){
+ num(id,text,x,y,h,c);write(id,t,1.08);hide(id,end,.45);
+}
+function under(id,x,y,w,t,end,c){
+ const a=w/2;
+ path(id,"M"+(-a)+" 0 q2 10 16 10 H-14 q10 0 14 11 q4 -11 14 -11 H"+(a-16)+" q14 0 16 -10",x,y,c,3);
+ write(id,t,.72);hide(id,end);
+}
+// The question is always available independently of the current frame.
+num("p75","75%",151,164,76,gold,true);
+num("ptimes","×",309,164,65,white,true);
+num("p48","48",426,164,76,white,true);
+num("pdiv","÷",542,164,68,white,true);
+num("p9","9",658,110,67,mint,true);
+bar("pbar",658,164,93,mint,true);
+num("p8","8",658,218,67,mint,true);
+for(const o of list.values())paint(o,0);
+parent=$("work");
+
+// 1 · Each term is drawn as a vector. The 75 travels into the numerator.
+num("n75","75",101,146,72,gold);
+num("pct","%",192,146,72,gold);
+num("x1","×",274,146,62);
+num("n48","48",390,146,72);
+num("div","÷",510,146,64);
+num("n9","9",628,96,60,mint);
+bar("lineB",628,146,87,mint);
+num("n8","8",628,196,60,mint);
+write("n75",0,.98);write("pct",.34,.72);write("x1",.7,.62);
+write("n48",.93,.91);write("div",1.31,.58);
+write("n9",1.55,.61);write("lineB",1.74,.48);write("n8",1.91,.6);
+under("u75",140,200,188,2.02,3.33,gold);
+move("n75",3.25,1.18,143,96,60,-12,-11);
+move("pct",3.29,.92,161,194,38,33,1);hide("pct",3.53,.66);
+bar("lineA",143,146,144,gold);write("lineA",3.53,.77);
+num("n100","100",143,196,57,gold);write("n100",4.07,1.09);
+color("n8 n9 lineB",3.28,white);
+color("n48 x1 div n9 n8 lineB",5.44,soft);
+aux("over75","75÷25=3",216,286,34,5.45,9.29,gold);
+aux("over100","100÷25=4",535,286,34,6.6,9.29,gold);
+slash("cut75",143,96,106,72,6.36,9.35);slash("cut100",143,196,137,72,7.23,9.35);
+num("n3","3",214,67,38,mint);write("n3",6.91,.58);
+num("n4","4",230,215,38,mint);write("n4",7.86,.58);
+hide("n75 n100",9.26,.58);
+move("n3",9.46,1.12,143,96,60,0,-11);
+move("n4",9.46,1.12,143,196,60,0,11);
+change("lineA",9.46,1.12,{w:86});
+color("n3 n4",10.14,gold);color("n48 x1 div n9 n8 lineB",9.52,white);
+// 2 · Swap numerator and denominator on opposing arcs.
+color("n3 n4 lineA",12,white);
+color("n9 n8 lineB div",12,mint);
+callout("flipFocus",563,146,261,192,12.1,13.59,mint);
+const loop=path("flipTrail","M0 -51 C85 -51 85 51 0 51 C-85 51 -85 -51 0 -51",628,146,mint,2.4);
+change("flipTrail",13.7,.2,{a:.48});write("flipTrail",13.79,1.24);hide("flipTrail",15.64,.54);
+move("n9",13.9,1.92,628,196,60,67,0);
+move("n8",13.9,1.92,628,96,60,-67,0);
+change("div",13.85,1.35,{r:90,h:33});hide("div",14.34,.62);
+num("x2","×",510,146,62,mint);write("x2",14.79,.93);
+change("x2",12,.18,{r:-42});change("x2",14.79,.93,{r:0});
+function miniFrac(id,up,down,x,y,t,end,c){
+ num(id+"U",up,x,y-22,29,c);num(id+"D",down,x,y+22,29,c);
+ bar(id+"Bar",x,y,43,c);
+ write(id+"U",t,.46);write(id+"Bar",t+.18,.4);write(id+"D",t+.31,.44);
+ if(end!=null)hide(id+"U "+id+"Bar "+id+"D",end);
+}
+miniFrac("before","9","8",246,274,16.75,20.22,soft);
+aux("proofX","×",311,274,31,17.12,20.22,white);
+miniFrac("after","8","9",376,274,17.61,20.22,mint);
+aux("proof1","=1",472,274,36,18.18,20.22,white);
+// 3 · Move the product into one fraction before cancelling common factors.
+color("n8 n9 lineB x2",20.22,white);
+move("n3",21.25,1.55,193,96,60,0,-14);
+move("x1",21.25,1.55,276,96,52);
+move("n48",21.25,1.55,380,96,60);
+move("x2",21.25,1.55,484,96,52);
+move("n8",21.25,1.55,567,96,60,0,-14);
+move("n4",21.25,1.55,303,196,60,0,19);
+move("n9",21.25,1.55,457,196,60,0,19);
+change("lineA",21.25,1.55,{x:380,w:457});
+change("lineB",21.25,1.55,{x:567,w:15});hide("lineB",21.57,.67);
+num("x3","×",380,196,49);write("x3",22.04,.77);
+color("n8 n4",23.28,gold);
+color("n3 n48 x1 x2 x3 n9",23.28,soft);
+aux("over8","8÷4=2",229,287,36,24.46,29.51,gold);
+aux("over4","4÷4=1",531,287,36,25.59,29.51,gold);
+slash("cut8",567,96,67,75,25.1,29.64);slash("cut4",303,196,67,75,26.17,29.64);
+num("n2","2",626,62,39,mint);write("n2",25.59,.55);
+num("one4","1",244,213,39,mint);write("one4",26.76,.55);
+hide("n8 n4",29.56,.49);hide("one4 x3",30.03,.53);
+move("n2",29.81,1.16,567,96,60,0,-12);
+move("n9",29.81,1.16,380,196,60);
+color("n3 n48 x1 x2 n9",30.04,white);color("n2",31.31,white);
+// 4 · One denominator survives.
+color("n3 n9",32.14,gold);
+color("x1 x2 n2 n48",32.14,soft);
+aux("over3","3÷3=1",229,287,36,33.35,39.04,gold);
+aux("over9","9÷3=3",531,287,36,34.7,39.04,gold);
+slash("cut3",193,96,64,74,34.02,39.1);
+slash("cut9",380,196,67,75,35.25,39.1);
+num("one3","1",134,62,39,mint);write("one3",34.51,.57);
+num("last3","3",437,213,39,mint);write("last3",35.81,.57);
+hide("n3 n9",39.01,.54);hide("one3 x1",39.33,.54);
+move("last3",39.24,1.11,380,196,60,0,11);
+move("n48",39.24,1.11,288,96,60);
+move("x2",39.24,1.11,403,96,52);
+move("n2",39.24,1.11,494,96,60);
+change("lineA",39.24,1.11,{w:313});
+color("n48 n2 x2",39.55,white);color("last3",41.12,white);
+// 5 · Shift the factor 2 outside the fraction and collapse the quotient.
+move("n48",42.24,1.35,253,96,60);
+move("last3",42.24,1.35,253,196,60);
+move("x2",42.24,1.35,396,146,60,0,8);
+move("n2",42.24,1.35,513,146,71,18,0);
+change("lineA",42.24,1.35,{x:253,w:137});
+color("n48 last3 lineA",43.47,gold);
+under("u48",253,240,139,43.84,45.14,gold);
+aux("over48","48÷3=16",380,282,40,45.03,49.63,mint);
+move("n48",47.57,1.01,253,146,41);
+move("last3",47.57,1.01,253,146,41);change("lineA",47.61,.76,{w:3});
+hide("n48 last3 lineA",47.79,.69);
+num("n16","16",253,146,72,mint);write("n16",48.36,.98);
+color("n16",51.24,white);color("n2",51.42,gold);
+// 6 · Restore a single line, write the result, and verify it in reverse.
+move("n16",52.28,1.22,145,146,72);
+move("x2",52.28,1.22,266,146,61);
+move("n2",52.28,1.22,363,146,72);
+num("equals","=",473,146,65,white);write("equals",53.46,.68);
+num("n32","32",611,146,84,mint);write("n32",54.14,1.05);
+callout("answerBox",611,146,173,131,55.23,57,mint);
+hide("n16 x2 n2 equals",56.92,.65);
+move("n32",57.3,1.16,380,113,101,0,-21);
+callout("resultBox",380,113,214,152,58.23,70,mint);
+aux("check32","32×",270,262,37,59.25,70,white);
+miniFrac("check","9","8",378,262,59.87,null,mint);
+aux("check36","=36",494,262,37,60.77,70,white);
+const total=64;
+
+const steps=[
+ [0,"Ubah persen ke pecahan","Persen berarti per seratus. Nilai pecahan tetap sama saat pembilang dan penyebut sama-sama dibagi 25. Karena itu, 75/100 senilai dengan 3/4."],
+ [12,"Balik pecahan pembagi","Misalkan hasil baginya adalah suatu bilangan. Jika bilangan itu dikali 9/8, kita mendapat nilai semula. Mengalikan dengan 8/9 menghilangkan faktor 9/8 karena hasil kali keduanya 1."],
+ [21,"Sederhanakan 8 dan 4","Kita boleh membagi faktor di atas dan di bawah garis pecahan dengan bilangan yang sama. Di sini pembaginya 4. Angka 8 menjadi 2 dan angka 4 menjadi 1."],
+ [32,"Sederhanakan 3 dan 9","Mencoret berarti membagi kedua faktor dengan pembagi yang sama. Setelah dibagi 3, penyebut 9 menjadi 3. Mengabaikan sisa 3 ini akan membuat hasilnya tiga kali terlalu besar."],
+ [42,"Bagi 48 dengan 3","Untuk menghitung 48 ÷ 3 di kepala, pecah 48 menjadi 30 + 18. Masing-masing dibagi 3 menghasilkan 10 dan 6. Jadi, 10 + 6 = 16."],
+ [52,"Kalikan dan cek hasil","Cek dengan operasi kebalikan. Jika hasilnya 32, maka 32 × 9/8 harus sama dengan 75% dari 48. Kedua sisi bernilai 36, jadi jawaban C tepat."]
+];
+const cues=[
+ [0,"Kita mulai dengan mengubah <strong>75%</strong> menjadi pecahan agar lebih mudah dihitung."],
+ [3.18,"Persen berarti per seratus. Letakkan <strong>75</strong> di atas garis dan <strong>100</strong> di bawahnya."],
+ [5.62,"Bagi kedua angka dengan <strong>25</strong>. Pembilangnya menjadi <b>3</b>, penyebutnya menjadi <b>4</b>."],
+ [9.43,"Jadi, <strong>75%</strong> sama dengan <strong>tiga per empat</strong>. Nilainya tetap sama."],
+ [12,"Perhatikan pecahan setelah tanda bagi. <b>Hanya pecahan pembagi</b> yang kita balik."],
+ [14.53,"Tanda bagi berubah menjadi kali. Angka <b>8 naik</b> menjadi pembilang dan <b>9 turun</b> menjadi penyebut."],
+ [17.55,"Mengapa dibalik? Pecahan dikali kebalikannya selalu menghasilkan <b>1</b> selama pecahan itu tidak nol."],
+ [21,"Gabungkan semua faktor dalam satu pecahan. Bilangan 48 masuk ke atas karena <b>48 = 48/1</b>."],
+ [23.87,"Cari faktor yang sama di atas dan di bawah. Angka <strong>8</strong> dan <strong>4</strong> sama-sama bisa dibagi <strong>4</strong>."],
+ [26.69,"Setelah dibagi 4, kita memperoleh <b>2</b> di atas dan <b>1</b> di bawah."],
+ [29.4,"Perkalian dengan 1 tidak mengubah nilai. Di bawah garis, sekarang hanya tersisa <b>9</b>."],
+ [32,"Sekarang perhatikan <strong>3 di atas</strong> dan <strong>9 di bawah</strong>. Bagi keduanya dengan <strong>3</strong>."],
+ [35.64,"Angka 3 menjadi <b>1</b> dan angka 9 menjadi <b>3</b>. Ingat, penyebutnya masih ada."],
+ [38.9,"Hilangkan faktor 1. Kita masih perlu membagi hasil perkalian di atas dengan <b>3</b>."],
+ [42,"Agar angkanya tetap kecil, bagi <strong>48</strong> dengan <strong>3</strong> dahulu. Faktor 2 tetap ikut dikalikan."],
+ [45.63,"Cari bilangan yang jika dikali 3 menghasilkan 48. Karena 3 × 16 = 48, hasil baginya <b>16</b>."],
+ [49.52,"Sekarang hanya tersisa <b>16 × 2</b>. Coba hitung sebelum langkah terakhir."],
+ [52,"Mengalikan dengan <strong>2</strong> sama dengan menjumlahkan 16 dengan dirinya sendiri."],
+ [54.94,"Hasilnya <b>32</b>. Itu pilihan <b>C</b>. Mari kita periksa dengan operasi kebalikan."],
+ [58.85,"<b>C benar.</b> Kalikan 32 dengan 9/8. Hasilnya 36, sama dengan 75% dari 48."]
+];
+const hints=[
+ "Belum tepat. Setelah 36 dibagi 9, masih ada faktor 8 yang perlu dikalikan.",
+ "Hampir. Angka 16 masih perlu dikalikan dengan faktor 2.",
+ "Tepat! Putar pembahasan untuk melihat cara menyederhanakannya.",
+ "Itu hasil 75% × 48. Masih ada pembagian dengan 9/8.",
+ "Coba lagi. Saat membagi dengan 9/8, kalikan dengan kebalikannya, yaitu 8/9."
+];
+const stamp=t=>Math.floor(t/60)+":"+String(Math.floor(t)%60).padStart(2,"0");
+const atTime=(t,arr)=>arr.reduce((idx,entry,i)=>t>=entry[0]?i:idx,0);
+const query="75 persen dikali 48 dibagi sembilan per delapan";
+let time=0, speed=1, playing=false, cover=true, extra=false, autoStop=null, raf=0, last=0;
+let oldStep=-2,oldCue=-2,oldPlay="",oldStamp="",oldExtra=false,priorPos=-1;
+const chapterButtons=steps.map(([t,title],i)=>{
+ const btn=document.createElement("button");
+ btn.type="button";btn.className="part";btn.setAttribute("aria-label","Langkah "+(i+1)+". "+title+". "+stamp(t));
+ btn.innerHTML='<span class="num">'+(i+1)+'</span><span class="info"><span class="name">'+title+'</span><span class="start">'+stamp(t)+'</span></span><svg aria-hidden="true"><use href="#ic-right"/></svg>';
+ btn.addEventListener("click",()=>{jump(i);if($("player").getBoundingClientRect().top< -25)$("player").scrollIntoView({block:"start"})});
+ $("chapters").append(btn);
+ if(i>0){
+   const marker=document.createElement("i");marker.style.left=(t/total*100)+"%";$("line").append(marker);
+ }
+ return btn;
+});
+const sceneNodes=[...list.values()].filter(o=>o.el.parentNode===$("work"));
+const answerButtons=[...document.querySelectorAll(".options button")];
+answerButtons.forEach((btn,i)=>btn.addEventListener("click",()=>{
+ answerButtons.forEach((other,j)=>{
+   other.className=i===j?(i===2?"right":"wrong"):"";
+   other.setAttribute("aria-pressed",String(i===j));
+ });
+ $("response").textContent=hints[i];
+ $("response").className="response "+(i===2?"ok":"hint");
+}));
+function render(){
+ const k=cover?-1:atTime(time,steps);
+ const n=cover?-1:atTime(time,cues);
+ const stepChanged=k!==oldStep;
+ if(stepChanged){
+   $("poster").style.display=cover?"":"none";$("work").style.display=cover?"none":"";
+   $("answers").hidden=!cover;$("caption").hidden=cover;$("step").hidden=cover;
+   $("original").hidden=cover;$("why").hidden=cover;
+   $("prev").disabled=k<=0;$("next").disabled=k===steps.length-1;
+   $("title").textContent=cover?"Berapa hasil operasi berikut?":steps[k][1];
+   $("step").textContent=String(k+1).padStart(2,"0");
+   chapterButtons.forEach((button,i)=>{
+     button.classList.toggle("active",k===i);
+     button.classList.toggle("visited",i<k);
+     if(i===k)button.setAttribute("aria-current","step");else button.removeAttribute("aria-current");
+   });
+   oldStep=k;
+ }
+ if(!cover&&(time!==priorPos||stepChanged))for(const o of sceneNodes)paint(o,time);
+ priorPos=time;
+ if(stepChanged||n!==oldCue||oldExtra!==extra){
+   $("why").setAttribute("aria-pressed",String(extra));
+   $("why").querySelector("span").textContent=extra?"Tutup":"Mengapa?";
+   $("why").setAttribute("aria-label",extra?"Tutup alasan":"Mengapa langkah ini benar?");
+   $("caption").classList.toggle("help",extra);
+   $("caption").firstElementChild.innerHTML=cover?"":extra?steps[k][2]:cues[n][1];
+   $("stage").setAttribute("aria-label",cover?query:steps[k][1]+". "+$("caption").textContent);
+   oldExtra=extra;oldCue=n;
+ }
+ const pos=stamp(time);
+ if(pos!==oldStamp||stepChanged){
+   $("now").textContent=pos;
+   $("seek").setAttribute("aria-valuetext",pos+" dari "+stamp(total)+(cover?"":", langkah "+(k+1)));
+   oldStamp=pos;
+ }
+ $("line").style.setProperty("--pos",time/total*100+"%");
+ $("seek").value=time;
+ const state=playing?"Jeda":time>=total?"Ulang":time===0?"Putar":"Lanjut";
+ const key=state+String(cover);
+ if(key!==oldPlay){
+   $("play").querySelector("use").setAttribute("href",playing?"#ic-pause":"#ic-play");
+   $("playtext").innerHTML=state+(cover&&time===0?'<span class="wideplay"> pembahasan</span>':"");
+   $("play").setAttribute("aria-label",state+(state==="Lanjut"||state==="Jeda"?"kan pembahasan":state==="Ulang"?"i pembahasan":" pembahasan"));
+   oldPlay=key;
+ }
+}
+function freeze(){
+ playing=false;cancelAnimationFrame(raf);
+}
+function tick(now){
+ if(!playing)return;
+ const before=atTime(time,steps),until=steps[before+1]?.[0]??total;
+ const value=Math.min(total,time+Math.max(0,now-last)*speed/1000);
+ last=now;
+ if(value>=until&&until<total&&$("stopAt").checked){
+   autoStop=until;time=until-.035;freeze();
+ }else{
+   time=value;if(time>=total)freeze();
+ }
+ render();
+ if(playing)raf=requestAnimationFrame(tick);
+}
+function start(){
+ freeze();extra=false;cover=false;
+ if(time>=total)time=0;
+ if(autoStop!=null){time=autoStop;autoStop=null}
+ playing=true;last=performance.now();render();raf=requestAnimationFrame(tick);
+}
+function toggle(){if(playing){freeze();render()}else start()}
+function jump(index){
+ if(index<0||index>=steps.length)return;
+ freeze();autoStop=null;time=steps[index][0];start();
+}
+function navigate(delta){jump((cover?-1:atTime(time,steps))+delta)}
+function scrub(t){
+ freeze();cover=t<=0;autoStop=null;extra=false;
+ time=Math.min(total,Math.max(0,t));render();
+}
+$("play").onclick=toggle;
+$("next").onclick=()=>navigate(1);
+$("prev").onclick=()=>navigate(-1);
+$("repeat").onclick=()=>jump(cover?0:atTime(time,steps));
+$("original").onclick=()=>{freeze();extra=false;cover=true;render()};
+$("why").onclick=()=>{freeze();extra=!extra;render()};
+$("seek").addEventListener("pointerdown",()=>{if(playing){freeze();render()}});
+$("seek").oninput=e=>scrub(e.target.valueAsNumber);
+$("seek").onkeydown=e=>{
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();scrub(time+(e.key==="ArrowLeft"?-1:1))}
+};
+$("speed").onchange=e=>{speed=Number(e.target.value);$("speedlabel").textContent=e.target.selectedOptions[0].textContent};
+async function fullscreen(){
+ try{
+   if(document.fullscreenElement)await document.exitFullscreen();
+   else if(document.fullscreenEnabled)await $("player").requestFullscreen();
+ }catch{$("fullscreen").hidden=true}
+}
+if(!document.fullscreenEnabled)$("fullscreen").hidden=true;
+$("fullscreen").onclick=fullscreen;
+document.addEventListener("fullscreenchange",()=>{
+ const full=!!document.fullscreenElement;
+ $("fullscreen").querySelector("use").setAttribute("href",full?"#ic-close":"#ic-full");
+ $("fullscreen").setAttribute("aria-label",full?"Keluar layar penuh":"Layar penuh");
+ $("fullscreen").title=full?"Keluar layar penuh (F)":"Layar penuh (F)";
+});
+document.addEventListener("keydown",e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.defaultPrevented||e.target.closest("input,select"))return;
+ if(e.key===" "){
+   if(e.target.closest("button")&&e.target.matches(":focus-visible"))return;
+   e.preventDefault();toggle();
+ }else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+   e.preventDefault();navigate(e.key==="ArrowRight"?1:-1);
+ }else if(e.key.toLowerCase()==="r"){e.preventDefault();$("repeat").click()}
+ else if(e.key.toLowerCase()==="f"){e.preventDefault();fullscreen()}
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing){freeze();render()}});
+render();
+})();
+__GLYPH_NOTICE__
+</script>
+</body>
+</html>

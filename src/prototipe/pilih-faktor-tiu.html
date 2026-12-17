@@ -1,0 +1,179 @@
+<div id="contoh-faktor" class="viz-dotted-background" lang="id">
+<style>
+#contoh-faktor{container-type:inline-size;padding:8px}
+#contoh-faktor .cf{
+ --pg:light-dark(#ffffff,#131a22);--ink:light-dark(#192838,#f0f6ff);--mut:light-dark(#526578,#afbdd0);
+ --soft:light-dark(#f3f6f9,#1d2632);--edge:light-dark(#d8e2ea,#344456);
+ --mark:light-dark(#046f5e,#7ee9ce);--pair:light-dark(#a2530a,#ffcd74);--cut:light-dark(#be473b,#ff9187);
+ font:400 14px/1.45 "Segoe UI",system-ui,sans-serif;box-sizing:border-box;border:1px solid var(--edge);
+ border-radius:19px;overflow:hidden;background:var(--pg);color:var(--ink)
+}
+#contoh-faktor .cf *{box-sizing:border-box}
+#contoh-faktor .cf [hidden]{display:none!important}
+#contoh-faktor .cf-head{padding:18px 21px 0}
+#contoh-faktor .cf-head h3{display:flex;align-items:center;gap:9px;margin:0;font:650 17px/1.25 "Segoe UI",system-ui,sans-serif;letter-spacing:-.35px}
+#contoh-faktor .cf-head p{margin:5px 0 0;color:var(--mut)}
+#contoh-faktor .cf-head svg{color:var(--mark);width:21px;height:21px}
+#contoh-faktor .cf button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border:none;gap:6px;background:none;font:600 13px/1.2 "Segoe UI",system-ui,sans-serif;border-radius:10px;color:var(--ink);margin:0;padding:8px 11px;min-height:38px}
+#contoh-faktor .cf button:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+#contoh-faktor .cf button:hover:not(:disabled){background:var(--soft)}
+#contoh-faktor .cf button:disabled{opacity:.44;cursor:default}
+#contoh-faktor .cf-board{width:min(84%,354px);margin:20px auto 16px;display:grid;gap:10px}
+#contoh-faktor .cf-top,#contoh-faktor .cf-base{display:flex;gap:clamp(8px,2.5cqw,18px);justify-content:center;align-items:center}
+#contoh-faktor .cf-rule{height:2.5px;border-radius:2px;background:var(--ink)}
+#contoh-faktor .cf-x{font:400 clamp(20px,5cqw,29px)/1 Georgia,serif;color:var(--mut)}
+#contoh-faktor .cf button.cf-term{height:clamp(49px,10cqw,58px);min-width:clamp(50px,12cqw,72px);padding:0 6px;font:400 clamp(28px,6.5cqw,38px)/1 Georgia,"Times New Roman",serif;position:relative;isolation:isolate;flex-shrink:0;color:var(--ink);background:var(--soft);border:1px solid var(--edge);border-radius:12px}
+#contoh-faktor .cf .cf-term:not(:disabled):hover{border-color:var(--mark)}
+#contoh-faktor .cf .cf-term[aria-pressed=true]{color:var(--pair);background:color-mix(in srgb,var(--pair) 10%,var(--pg));border-color:var(--pair);box-shadow:inset 0 0 0 1.5px var(--pair)}
+#contoh-faktor .cf .cf-term[aria-pressed=true]:after{content:"✓";font:700 11px/1 "Segoe UI",sans-serif;position:absolute;right:4px;top:3px;color:var(--pair)}
+#contoh-faktor .cf .cf-term:disabled{opacity:.6;background:transparent;border-style:dashed}
+#contoh-faktor .cf .cf-term.changed{background:color-mix(in srgb,var(--mark) 10%,var(--pg));border-color:color-mix(in srgb,var(--mark) 62%,var(--edge));color:var(--mark);opacity:1}
+#contoh-faktor .cf .cf-term.miss{color:var(--cut);border-color:var(--cut)}
+#contoh-faktor .cf-old{position:absolute;inset:0;display:grid;place-content:center;color:var(--ink);opacity:0}
+#contoh-faktor .cf-old:after{content:"";position:absolute;left:7%;right:7%;top:49%;height:3px;border-radius:3px;background:var(--cut);transform:rotate(-38deg);transform-origin:center}
+#contoh-faktor .cf-note{margin:0 18px;padding:11px 14px;min-height:65px;display:grid;align-content:center;gap:4px;text-align:center;color:var(--mut);background:var(--soft);border-radius:12px;font-size:14px;text-wrap:pretty}
+#contoh-faktor .cf-note[data-tone=good]{color:var(--mark);background:color-mix(in srgb,var(--mark) 8%,var(--pg))}
+#contoh-faktor .cf-note[data-tone=bad]{color:var(--cut);background:color-mix(in srgb,var(--cut) 7%,var(--pg))}
+#contoh-faktor .cf-details{display:flex;justify-content:center;align-items:center;gap:8px 28px;flex-wrap:wrap;font-size:16px;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+#contoh-faktor .cf-details:empty{display:none}
+#contoh-faktor .cf-actions{padding:12px 16px 14px;display:flex;gap:3px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#contoh-faktor .cf-actions button{color:var(--mut)}
+#contoh-faktor .cf-actions svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#contoh-faktor .cf-actions .cf-hint,#contoh-faktor .cf-actions .cf-next{background:color-mix(in srgb,var(--mark) 10%,var(--pg));color:var(--mark)}
+#contoh-faktor .cf-actions .cf-hint:hover:not(:disabled),#contoh-faktor .cf-actions .cf-next:hover:not(:disabled){background:color-mix(in srgb,var(--mark) 17%,var(--pg))}
+@media(prefers-reduced-motion:no-preference){
+ #contoh-faktor .cf-old{animation:cfDisappear .84s ease-in both}
+ #contoh-faktor .cf-old:after{animation:cfSlash .48s ease-in-out both}
+ #contoh-faktor .cf-new{animation:cfIn .32s ease-out .71s both}
+ @keyframes cfSlash{from{transform:rotate(-38deg) scaleX(0)}to{transform:rotate(-38deg) scaleX(1)}}
+ @keyframes cfDisappear{0%,71%{opacity:1}100%{opacity:0;transform:translateY(-9px)}}
+ @keyframes cfIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+}
+@media(pointer:coarse){#contoh-faktor .cf-actions button{min-height:44px}}
+@container(max-width:430px){
+ #contoh-faktor .cf-head{padding:14px 13px 0}
+ #contoh-faktor .cf-note{margin:0 10px;font-size:13px;padding:11px 7px}
+ #contoh-faktor .cf-actions{padding:9px 9px 11px}
+ #contoh-faktor .cf-actions button{padding:7px 8px;font-size:12.5px;gap:4px}
+ #contoh-faktor .cf-actions .cf-undo svg{display:none}
+ #contoh-faktor .cf-details{font-size:14px;gap:7px 14px}
+ #contoh-faktor .cf-board{width:88%}
+}
+</style>
+<section class="cf" aria-label="Contoh interaksi pembahasan pecahan">
+ <div class="cf-head">
+   <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.1" aria-hidden="true"><path d="M5 19 19 5"/><circle cx="6.75" cy="6.75" r="3"/><circle cx="17.25" cy="17.25" r="3"/></svg>Sederhanakan pecahan</h3>
+   <p>Pilih satu angka di atas garis dan satu di bawahnya.</p>
+ </div>
+ <div class="cf-board">
+   <div class="cf-top" role="group" aria-label="Pembilang"></div>
+   <div class="cf-rule" aria-hidden="true"></div>
+   <div class="cf-base" role="group" aria-label="Penyebut"></div>
+ </div>
+ <div class="cf-note" role="status" aria-atomic="true"><div class="cf-msg"></div><div class="cf-details"></div></div>
+ <div class="cf-actions">
+   <button class="cf-hint" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 14c0-2-3-3-3-6a6 6 0 0 1 12 0c0 3-3 4-3 6ZM8 17h4"/></svg>Petunjuk</button>
+   <button class="cf-next" type="button" hidden>Ganti angka</button>
+   <button class="cf-undo" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4 3 9l5 5M4 9h8a5 5 0 0 1 5 5"/></svg>Urungkan</button>
+   <button class="cf-reset" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v5h5M3.5 7a7 7 0 1 1 .5 7"/></svg>Ulangi</button>
+ </div>
+</section>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById("contoh-faktor"), get=s=>root.querySelector(".cf-"+s);
+ const sets=[[3,48,8,4,9],[5,36,3,6,10],[4,15,7,5,6]];
+ const keys=[],gcd=(a,b)=>b?gcd(b,a%b):a;
+ let variant=0,values=[],past=[],pick=-1,lastKey="";
+ const possible=(row,i,j)=>i>=0&&i<3&&j>=3&&j<5&&Number.isInteger(i)&&Number.isInteger(j)&&gcd(row[i],row[j])>1;
+ function result(row,i,j){
+   const v=row.slice(),d=gcd(v[i],v[j]);v[i]/=d;v[j]/=d;return v;
+ }
+ function info(text,tone="",details=[]){
+   get("msg").textContent=text;get("note").dataset.tone=tone;
+   get("details").replaceChildren(...details.map(txt=>{const el=document.createElement("span");el.textContent=txt;return el}));
+ }
+ function paint(previous=null,failed=[]){
+   const done=values[3]===1&&values[4]===1;
+   keys.forEach((b,i)=>{
+     const changed=previous&&previous[i]!==values[i];
+     b.className="cf-term"+(changed?" changed":"")+(failed.includes(i)?" miss":"");
+     b.setAttribute("aria-pressed",String(i===pick));b.disabled=values[i]===1||done;
+     b.setAttribute("aria-label",(i<3?"Pembilang ":"Penyebut ")+values[i]);
+     b.textContent=values[i];
+     if(changed){
+       const from=document.createElement("span"),to=document.createElement("span");
+       from.className="cf-old";to.className="cf-new";from.textContent=previous[i];to.textContent=values[i];
+       from.setAttribute("aria-hidden","true");b.replaceChildren(from,to);
+     }
+   });
+   get("hint").hidden=done;get("next").hidden=!done;
+   get("undo").disabled=!past.length&&pick===-1;
+   if(done){
+     const top=values.slice(0,3).filter(n=>n!==1),total=top.reduce((v,n)=>v*n,1);
+     info("Penyebutnya sudah 1. Kalikan angka yang tersisa di atas.","good",[top.join(" × ")+" = "+total]);
+   }else if(pick!==-1){
+     info("Kamu memilih "+values[pick]+". Sekarang pilih satu angka di "+(pick<3?"bawah":"atas")+" garis.");
+   }else if(!previous)info(past.length?"Lanjutkan sampai penyebutnya bernilai 1.":"Ada beberapa cara yang benar. Pasangan mana yang kamu pilih lebih dulu?");
+ }
+ function choose(i){
+   if(values[i]===1)return;
+   if(pick<0||pick===i){pick=pick===i?-1:i;paint();save();return}
+   if((pick<3)===(i<3)){
+     pick=i;paint();info("Keduanya berada di sisi yang sama. Pasangkan "+values[i]+" dengan angka di sisi lain garis pecahan.","bad");save();return;
+   }
+   const a=Math.min(i,pick),b=Math.max(i,pick);pick=-1;
+   if(!possible(values,a,b)){
+     paint(null,[a,b]);info(values[a]+" dan "+values[b]+" hanya punya faktor persekutuan 1. Pilih pasangan lain.","bad");save();return;
+   }
+   const old=values,d=gcd(old[a],old[b]);values=result(old,a,b);past.push([a,b]);paint(old);
+   const calc=[a,b].map(k=>old[k]+" ÷ "+d+" = "+values[k]);
+   if(values[3]!==1||values[4]!==1)info("Tepat. Kedua angka bisa dibagi "+d+".","good",calc);
+   else{
+     get("msg").textContent="Keduanya dibagi "+d+". Penyebutnya kini 1.";
+     get("details").lastElementChild.textContent="Hasil akhir   "+get("details").lastElementChild.textContent;
+   }
+   save();
+ }
+ function rebuild(){
+   values=sets[variant].slice();
+   for(const [i,j] of past)values=result(values,i,j);
+   paint();
+ }
+ [get("top"),get("base")].forEach((box,k)=>{
+   for(let j=0;j<(k?2:3);j++){
+     if(j){const times=document.createElement("span");times.className="cf-x";times.textContent="×";times.setAttribute("aria-hidden","true");box.append(times)}
+     const btn=document.createElement("button"),i=keys.length;btn.type="button";keys.push(btn);btn.onclick=()=>choose(i);box.append(btn);
+   }
+ });
+ get("hint").onclick=()=>{
+   let pairs=[];
+   for(const i of [2,0,1])for(const j of [3,4])if(possible(values,i,j))pairs.push([i,j]);
+   if(!pairs.length)return;
+   const [a,b]=pairs.find(x=>x.includes(pick))||pairs[0];
+   if(![a,b].includes(pick)){pick=-1;paint()}
+   info("Coba "+values[a]+" di atas dan "+values[b]+" di bawah. Keduanya bisa dibagi "+gcd(values[a],values[b])+".");
+ };
+ get("undo").onclick=()=>{if(pick<0)past.pop();pick=-1;rebuild();save()};
+ get("reset").onclick=()=>{past=[];pick=-1;rebuild();save()};
+ get("next").onclick=()=>{variant=(variant+1)%sets.length;past=[];pick=-1;rebuild();save()};
+ function save(){
+   const v={variant,pairs:past.slice(),pick};lastKey=JSON.stringify(v);
+   if(typeof window.openai?.setWidgetState==="function")window.openai.setWidgetState({
+     modelContent:{contoh:variant+1,pembilang:values.slice(0,3),penyebut:values.slice(3)},privateContent:v
+   }).catch(()=>{});
+ }
+ function restore(state){
+   const v=state?.privateContent||{},key=JSON.stringify(v);if(key===lastKey)return;lastKey=key;
+   variant=Number.isInteger(v.variant)&&sets[v.variant]?v.variant:0;
+   values=sets[variant].slice();past=[];
+   for(const pair of Array.isArray(v.pairs)?v.pairs:[]){
+     if(!Array.isArray(pair)||pair.length!==2||!possible(values,...pair))break;
+     values=result(values,...pair);past.push(pair);
+   }
+   pick=Number.isInteger(v.pick)&&values[v.pick]>1?v.pick:-1;paint();
+ }
+ window.addEventListener("openai:set_globals",e=>{if(e.detail?.globals&&"widgetState" in e.detail.globals)restore(e.detail.globals.widgetState)});
+ restore(window.openai?.widgetState);
+})();
+</script>

@@ -1,0 +1,14 @@
+{
+  "name": "tiu-html-interaktif",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Latihan TIU Numerik dan pembahasan HTML interaktif",
+  "scripts": {
+    "test": "node tests/koleksi.cjs && node tests/check60.cjs && node tests/interaction.cjs",
+    "test:arsip": "node tests/verify.cjs && node tests/matrix.cjs",
+    "test:tampilan": "node tests/final60.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

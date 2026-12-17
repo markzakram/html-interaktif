@@ -1,0 +1,71 @@
+#Selisih bertingkat|Deret 4, 7, A, 27, 48, 79, 122, B memiliki selisih tingkat tiga yang konstan. Hitung A + B.|177;185;191;193;201|seq:4,7,A,27,48,79,122,B;+3,+7,+13,+21,+31,+43,+57|Dua suku hilang membuat pola harus dilacak dari tengah ke kedua arah.
+Baca bagian utuh|79 − 48@31|Di bagian yang lengkap, selisih pertama berturut-turut adalah 21, 31, dan 43.
+Turunkan lagi|(43 − 31) − (31 − 21)@2|Selisih kedua berubah dari 10 ke 12. Pertambahannya tetap.
+Lacak ke kiri|27 − (21 − 8)@14|Sebelum 10 ada 8. Maka langkah menuju 27 sebesar 13. Kurangi dari 27 untuk mendapat A.
+Lacak ke kanan|122 + 43 + (12 + 2)@179|Selisih kedua naik dari 12 menjadi 14. Jadi selisih pertama naik dari 43 menjadi 57. Tambahkan 57 ke 122 untuk mendapatkan B.
+Jumlahkan|14 + 179@193|Periksa deret selisih kedua, yaitu 4, 6, 8, 10, 12, dan 14.
+>Ambil dari tengah|27 − 13 + 122 + 57@193|Selisih kedua naik dua per langkah. Mundur dari 21 menjadi 13 dan maju dari 43 menjadi 57. Gabungkan kedua ujung.
+
+#Dua barisan berselang|Pada deret 2, 90, 5, 83, 11, 73, 23, 60, A, B, terdapat dua pola berselang. Satu memakai operasi linear, yang lain memiliki selisih kedua tetap. Hitung 2A − B.|44;47;50;53;60|odd:2,90,5,83,11,73,23,60,A,B|Posisi ganjil dan genap mengikuti aturan berbeda.
+Pisahkan posisi ganjil|2 × 23 + 1@47|Baca 2, 5, 11, 23. Masing-masing dikali dua lalu ditambah satu. A ada di jalur ini.
+Selisih genap|13 + 3@16|Urutan 90, 83, 73, 60 berkurang 7, 10, dan 13. Selisih pengurang selalu tiga.
+Temukan B|60 − 16@44|Suku genap berikutnya mengikuti jalur kedua.
+Gabungkan|2 × 47 − 44@50|Perhatikan koefisien dua di depan A.
+>Gabung dua pola|4 × 23 + 2 − 60 + 16@50|Masukkan A = 2 × 23 + 1 dan B = 60 − 16 langsung ke target. Kelompokkan 92 − 60 dan 2 + 16.
+
+#Pengali yang berubah|Pola 3, 5, 13, 49, 241, A, B memakai pengali bulat berurutan setelah setiap suku dikurangi konstanta yang sama. Berapa B − A?|7200;8400;8640;9840;10080|seq:3,5,13,49,241,A,B;×2−1,×3−2,×4−3,×5−4,×6−5,×7−6|Cari pergeseran yang mengubah pola gabungan menjadi perkalian murni.
+Geser titik awal|241 − 1@240|Kurangi semua suku dengan satu. Diperoleh 2, 4, 12, 48, 240 dengan pengali 2, 3, 4, 5.
+Lanjut satu langkah|240 × 6 + 1@1441|Untuk memperoleh A, kalikan nilai yang sudah digeser dengan 6 lalu kembalikan satu.
+Lanjut lagi|1440 × 7 + 1@10081|Untuk B, gunakan A dikurangi satu sebagai masukan.
+Hitung selisih|10081 − 1441@8640|Dua tambahan satu saling menghapus saat dikurangkan.
+>Hilangkan konstanta|240 × 6 × (7 − 1)@8640|Pada deret setelah digeser, A menjadi 240 × 6 dan B tujuh kali angka itu. Selisih kedua suku asli tetap sama.
+
+#Rekurensi tiga suku|Pada deret 2, A, 6, 12, 22, 41, C, B, masing-masing suku mulai suku keempat adalah jumlah tiga suku sebelumnya ditambah konstanta yang sama. Tentukan A + B.|140;141;143;145;147|seq:2,A,6,12,22,41,C,B|Satu aturan perlu digunakan mundur dan maju. Jangan menganggap angka tambahan bernilai nol.
+Cari konstanta|41 − (6 + 12 + 22)@1|Cari empat suku berurutan yang diketahui. Suku 41 mengungkap tambahan tetap satu.
+Telusuri A|12 − (2 + 6 + 1)@3|Suku keempat sama dengan 2 + A + 6 + 1. Cek juga A + 6 + 12 + 1 = 22.
+Cari C|12 + 22 + 41 + 1@76|Geser ke tiga suku persis sebelum C. Masukkan konstanta satu kali.
+Cari B|22 + 41 + 76 + 1@140|Suku 12 sudah keluar dari kelompok terakhir dan digantikan oleh C.
+Gabungkan dua arah|3 + 140@143|Jumlahkan A dan B. Nilai C hanya diperlukan sebagai penghubung.
+>Bandingkan dua jendela|12 − 6 − 2 − 1@3|Dari 41 diketahui konstanta 1. Maka A = 12 − 6 − 2 − 1 = 3.
+>Lipat dua suku tengah|3 + 12 + 2 × (22 + 41 + 1)@143|Ganti C dalam B dengan 12 + 22 + 41 + 1. Angka 22, 41, dan konstanta satu masing-masing muncul dua kali.
+
+#Deret pecahan|Deret 1/3, 3/7, 6/13, 10/21, 15/31 berlanjut dengan pola beda kedua tetap pada pembilang dan penyebut. Jika suku ketujuh dalam bentuk paling sederhana adalah a/b, hitung a + b.|64;73;81;85;91|seq:1/3,3/7,6/13,10/21,15/31,?,?|Pembilang dan penyebut perlu dilacak terpisah sampai dua posisi berikutnya.
+Lanjutkan pembilang|15 + 6 + 7@28|Pembilang bertambah 2, 3, 4, dan 5. Lanjutkan dengan enam lalu tujuh.
+Lanjutkan penyebut|31 + 12 + 14@57|Penyebut bertambah 4, 6, 8, 10, lalu 12 dan 14.
+Periksa bentuk sederhana|57 − 2 × 28@1|Penyebut satu lebih besar daripada dua kali pembilang. Tidak ada faktor bersama lebih besar dari satu.
+Jumlahkan|28 + 57@85|Gunakan suku ketujuh, bukan suku berikutnya yang langsung terlihat.
+>Kenali hubungan|3 × 28 + 1@85|Pembilang ketujuh adalah 7 × 8 ÷ 2 = 28. Penyebut selalu dua kali pembilang ditambah satu.
+
+#Pengali dan bilangan prima|Dalam 4, 10, 23, 51, 109, A, B, setiap suku diperoleh dari pengali bulat tetap dan penambah berupa bilangan prima berurutan. Tentukan B.|449;461;467;471;479|seq:4,10,23,51,109,A,B;×2+2,×2+3,×2+5,×2+7,×2+11,×2+13|Selisih biasa menutupi pola bilangan prima pada sisa perkalian.
+Uji pengali|23 − 2 × 10@3|Dengan pengali dua, sisa pertama 2 dan sisa kedua 3.
+Verifikasi|109 − 2 × 51@7|Sisa berikutnya adalah 5 dan 7. Ini konsisten dengan deret prima.
+Lewati bilangan komposit|109 × 2 + 11@229|Bilangan 9 bukan prima. Penambah setelah tujuh adalah sebelas.
+Hitung B|229 × 2 + 13@471|Sesudah sebelas, penambah prima berikutnya tiga belas.
+>Lompat dua suku|4 × 109 + 2 × 11 + 13@471|Dua kali penggandaan memberi faktor empat. Penambah 11 ikut digandakan satu kali.
+
+#Deret dalam kelompok|Perhatikan kelompok (2, 5, 14), (4, 7, 32), (8, 9, 76), (16, 11, A), (32, 13, B). Ada hubungan yang sama di tiap kelompok. Temukan pola dari perkalian dan penambahan. Tentukan B − 2A.|56;60;64;68;72|flow:2 · 5 → 14;4 · 7 → 32;8 · 9 → 76|Koreksi yang sama tidak selalu hilang saat suku diberi bobot berbeda.
+Baca koreksi|14 − 2 × 5@4|Uji juga 32 − 4 × 7 serta 76 − 8 × 9. Koreksinya sama.
+Hitung A|16 × 11 + 4@180|Pakai kedua angka dalam kelompok keempat.
+Hitung B|32 × 13 + 4@420|Pakai faktor pada kelompok kelima, lalu tambahkan koreksi sekali.
+Terapkan bobot|420 − 2 × 180@60|Angka 4 dalam A ikut dikali dua.
+>Faktorkan 32|32 × (13 − 11) − 4@60|Dua kali 16 sama dengan 32. Selisih suku hasil kali menjadi 32 × 2, sedangkan koreksi bersih adalah 4 − 8.
+
+#Dua pola pangkat|Pada 2, 6, 5, 24, 10, 60, 17, 120, A, B, dua jalur berselang memuat pola kuadrat dan pola hasil kali tiga bilangan berurutan. Berapa B − A?|154;174;180;184;194|odd:2,6,5,24,10,60,17,120,A,B|Nomor urut di dalam jalur berbeda dari posisi dalam deret penuh.
+Jalur ganjil|5² + 1@26|Urutan 2, 5, 10, 17 adalah kuadrat 1 sampai 4 ditambah satu. A adalah suku ganjil kelima.
+Jalur genap|5 × 6 × 7@210|Terlihat 1 × 2 × 3, 2 × 3 × 4, hingga 4 × 5 × 6. Lanjutkan dari 5.
+Selisih|210 − 26@184|B lebih besar. Kurangi nilai A dari B sesuai perintah.
+>Gunakan faktor yang sama|120 ÷ 4 × 7 − 26@184|Pada jalur genap, ganti faktor 4 dengan 7 dalam hasil kali terakhir. Jalur ganjil memberi 25 + 1.
+
+#Siklus tiga operasi|Pada 6, 12, 9, 14, 42, 38, 44, 176, 171, 178, A, B, tiga operasi berbeda berulang dalam urutan tetap. Bilangan yang dipakai pada setiap operasi bertambah satu tiap siklus. Tentukan B.|878;883;884;889;890|seq:6,12,9,14,42,38,44,176,171,178,A,B|Temukan posisi sekarang dalam siklus sebelum menentukan parameter berikutnya.
+Baca pengali|176 ÷ 44@4|Pengali pada awal siklus berturut-turut 2, 3, dan 4. Setelah 178 mulailah siklus keempat.
+Hitung A|178 × 5@890|Pengali baru adalah lima. Jangan meneruskan tambahan tujuh dari siklus sebelumnya.
+Lacak pengurang|5 + 1@6|Pada siklus sebelumnya pengurangnya 3, 4, dan 5. Berikutnya enam.
+Hitung B|890 − 6@884|Berhenti setelah operasi kedua dalam siklus keempat.
+>Gabung dua gerak|178 × 5 − 6@884|Setiap siklus mengalikan dengan k lalu mengurangi k + 1. Pengali setelah 4 adalah 5.
+
+#Koreksi suku yang salah|Dalam 5, 9, 18, 34, 60, 95, 144, 208 ada satu suku salah. Setelah dikoreksi, bedanya berupa kuadrat bilangan berurutan. Tentukan jumlah suku pengganti dan suku kesembilan.|332;342;348;349;358|seq:5,9,18,34,60,95,144,208,?;+4,+9,+16,+25,+36,+49,+64,+81|Satu suku yang salah merusak dua beda berurutan.
+Kenali selisih|34 − 18@16|Beda pertama 4, 9, dan 16 adalah kuadrat 2, 3, 4.
+Perbaiki suku|34 + 5²@59|Beda sesudah 16 harus 25. Dari 59 menuju 95 selisihnya 36, sehingga kedua sisi cocok.
+Lanjutkan|208 + 9²@289|Setelah kuadrat 8, selisih berikutnya adalah kuadrat 9.
+Penuhi target|59 + 289@348|Jumlahkan suku yang sudah benar dengan suku tambahan.
+>Cek dari kanan|95 − 36 + 208 + 81@348|Pasangan beda 26 dan 35 seharusnya 25 dan 36. Pulihkan suku dari 95, lalu langsung tambahkan suku kesembilan.

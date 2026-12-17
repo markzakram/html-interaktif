@@ -1,0 +1,160 @@
+
+:root{--ML__static-fonts:true}
+body{justify-content:flex-start}
+math-field{--contains-highlight-background-color:#1d4543;--contains-highlight-color:#9af5df;--text-highlight-background-color:#1d4543}
+@media(min-width:1001px){
+ body .wrap{padding-top:clamp(15px,calc((100vh - 782px)/2),92px)}
+ #practice #practicePanel .screen{min-height:495px}
+}
+#startup{text-align:center;font-size:15px;color:var(--aqua);padding:1.5rem}
+.wrap{padding:19px 0}
+header{margin-bottom:16px}
+.modeNav{display:flex;align-items:center;background:#121922;border-radius:15px;gap:5px;border:1px solid #273340;padding:5px;margin-bottom:17px}
+.modeNav button{border-radius:11px;flex:1;min-width:0;height:45px;font-size:15px;color:#b9c8d9;font-weight:600;letter-spacing:-.2px}
+.modeNav button svg{width:18px;height:18px}
+.modeNav button span{margin-left:-4px}
+.modeNav button:hover{background:#1a2531}
+.modeNav button[aria-pressed=true]{background:#203c3b;color:#8af0d7;box-shadow:inset 0 0 0 1px #335e56}
+.modeNav button[data-mode=fast][aria-pressed=true]{background:#392d17;color:#ffcf7b;box-shadow:inset 0 0 0 1px #65502a}
+#movie .screen{padding-top:18px}
+#movie .under{min-height:99px}
+#movie #stage{max-height:40vh}
+#movie .player:fullscreen #stage{max-height:calc(100vh - 309px)}
+.shortcut{margin-top:15px}
+#fastTip{font-size:14px;color:#b9c6d8;line-height:1.55;margin:0 7px 12px}
+[data-view=fast] #movie{--aqua:var(--gold)}
+[data-view=fast] .part.active,[data-view=fast] .stepId{background:#30291c}
+[data-view=fast] .part.active .start{color:#d8c498}
+[data-view=fast] .caption b{color:#77e5cb}
+[data-view=fast] .action:hover{background:#ffdb97}
+[data-view=fast] .part{max-height:86px}
+[data-view=fast] #chapters{justify-content:center;gap:12px}
+#practicePanel .screen{min-height:440px;padding:14px 23px}
+.guideHeader{justify-content:space-between}
+.guideHeader .stepId{padding:0 10px;font-size:12px;font-weight:600}
+#tryAgain{color:#b4c3d4}
+.ref{display:flex;gap:8px;align-items:center;color:#dce5f1;font:21px/1.05 Georgia,"Times New Roman",serif;margin:0 auto}
+.ref>span:first-child{font:500 12px/1.2 var(--ui);color:var(--muted);margin-right:3px}
+.frac{display:inline-flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:center;font-size:.84em;line-height:1.05;vertical-align:middle}
+.frac span{display:block;min-width:.98em}
+.frac span:first-child{padding:0 .16em .08em}
+.frac span:nth-child(2){border-top:2px solid currentColor;padding:.08em .16em 0}
+.ref .frac span:nth-child(2){border-width:1px}
+.ruler{height:4px;margin-top:13px;border-radius:8px;overflow:hidden;background:#273442}
+.ruler div{height:100%;background:var(--aqua);transition:width .4s ease;border-radius:7px}
+.exercise{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;min-width:0;padding:23px 0}
+.exercise h2{font-size:clamp(17px,2.7cqw,21px);line-height:1.4;text-wrap:balance;text-align:center;letter-spacing:-.32px;font-weight:600;max-width:620px}
+.practiceArea{display:grid;gap:22px;place-items:center;min-height:175px;align-content:center;max-width:100%;width:100%}
+#fieldRow,.moveLine,.factorLine,.checkEquation{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3cqw,24px);font:clamp(34px,7cqw,62px)/1.1 "KaTeX_Main",Georgia,serif}
+#fieldRow{width:100%}
+#fieldRow .eq{font-size:.84em;color:#afbdd0}
+.lhs{color:var(--gold)}
+#fieldHolder{display:flex;max-width:46%;height:103px;min-width:112px;width:clamp(122px,23cqw,165px);align-items:center;justify-content:center}
+math-field{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;height:100%;min-width:0;background:#11232c;border:1.6px solid #49736f;border-radius:16px;--caret-color:#86f2d5;--selection-background-color:#2f6768;--smart-fence-color:var(--aqua);color:var(--aqua);font-size:clamp(29px,5cqw,40px);padding:0 6px;overflow:hidden;outline:none}
+math-field:focus-within{border-color:var(--aqua);box-shadow:0 0 0 3px #6af0cf1b}
+math-field::part(container){width:100%;max-height:100%}
+math-field::part(content){text-align:center}
+math-field::part(menu-toggle),math-field::part(virtual-keyboard-toggle){display:none}
+#pad{width:min(100%,415px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+#pad button{background:#202b3a;border:1px solid #334253;color:#f2f6ff;border-radius:10px;font-weight:560;font-size:18px;min-height:43px}
+#pad button:hover{background:#2b3b50;border-color:#4b596c}
+#pad button[data-key="/"]{background:#23443e;color:var(--aqua)}
+#pad .clearEntry{grid-column:1/-1;justify-self:center;background:transparent;border:0;border-radius:6px;font-size:13px;min-height:28px;color:var(--muted);padding:2px 13px}
+.moveLine,.factorLine{font-size:clamp(29px,6cqw,47px);gap:clamp(8px,2.2cqw,19px);color:#c1ccdb}
+.moveLine button,.factor{font:inherit;line-height:1;background:#152334;color:#f4f8fc;position:relative;border-radius:14px;border:1px solid #31455b;width:clamp(62px,14cqw,110px);min-height:clamp(82px,16cqw,120px)}
+.moveLine button:not(:disabled):hover,.factor:not(:disabled):hover{border-color:#589883;background:#1b3439}
+.moveLine .correct,.factor.changed{background:#13342e;border-color:#418475;color:var(--aqua)}
+.moveLine .incorrect,.factor.incorrect{border-color:var(--rose);color:var(--rose)}
+.moveLine button:disabled,.factor:disabled{opacity:1}
+.moveLine button:disabled:not(.correct){background:transparent;border-color:transparent}
+.fractionBoard{display:grid;width:min(94%,460px);gap:12px}
+.factorLine{font-size:clamp(26px,5.6cqw,45px)}
+.factor{width:clamp(57px,12cqw,99px);min-height:clamp(54px,10cqw,75px)}
+.factor[aria-pressed=true]{color:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:#352a18}
+.factor[aria-pressed=true]:after{content:"✓";font:700 13px/1 var(--ui);position:absolute;top:6px;right:6px}
+.factor:disabled:not(.changed){opacity:.55;border-style:dashed}
+.middle{background:#b6c4d8;height:3px;border-radius:4px}
+.was{position:absolute;inset:0;display:grid;place-content:center;color:var(--gold)}
+.redLine{height:4px;border-radius:20px;position:absolute;width:80%;top:50%;left:10%;rotate:-35deg;background:#ff7d78}
+.workings{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px 13px;color:var(--gold);font-size:clamp(15px,3cqw,22px);min-height:35px;font-variant-numeric:tabular-nums}
+.workings span{padding:5px 12px;border-radius:9px;background:#2b251b;white-space:nowrap}
+.message{display:flex;align-items:center;justify-content:center;text-align:center;min-height:63px;padding:11px 16px;border-radius:13px;background:#141e29;color:#b6c5d5;text-wrap:pretty;font-size:15px;line-height:1.45}
+.message[data-tone=ok]{color:var(--aqua);background:#112927}
+.message[data-tone=error]{color:#ffaaa2;background:#2b1920}
+.message[data-tone=hint]{color:var(--gold);background:#2c2519}
+.guideBottom{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--thin)}
+#guideNext{margin:0;min-width:127px}
+#guideNext:disabled{opacity:.45}
+#hint{color:var(--gold);margin-left:auto}
+#guideBack{margin-right:auto}
+#guideParts{display:grid;gap:9px}
+#guideParts button{min-height:69px}
+#guideParts button:disabled{opacity:.64}
+#guideParts .active .num{color:#09231b}
+#guideParts .active.visited .num{background:var(--aqua);color:#0f2924}
+.sideSummary{margin:16px 5px 1px;border-top:1px solid var(--thin);padding-top:16px;font-size:13px}
+.sideSummary strong{color:#d9e3f1;font-size:13px;font-weight:600}
+.sideSummary p{margin:6px 0 0;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.58}
+#completion{gap:18px}
+.finishMark{display:flex;align-items:center;gap:7px;color:var(--aqua);font-weight:530}
+.finalFormula{font:clamp(34px,8cqw,68px)/1.35 "KaTeX_Main",Georgia,serif;color:var(--aqua)}
+.checkEquation{font-size:clamp(25px,5cqw,36px);color:var(--muted);gap:14px}
+@media(max-width:1000px){
+ #guideParts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .sideSummary{margin-top:10px;padding-top:10px}
+ #fastTip{margin-bottom:8px}
+ #practicePanel .screen{min-height:423px}
+}
+@media(max-width:670px){
+ .modeNav{margin-bottom:13px;gap:3px;padding:4px;border-radius:13px}
+ .modeNav button{font-size:13px;gap:6px;height:41px;border-radius:10px}
+ .modeNav button span{display:none}
+ .modeNav button svg{width:16px;height:16px}
+ .modeNav button:last-child{flex:1.27}
+ .wrap{padding-top:14px}
+ #practicePanel .screen{padding:13px;min-height:404px}
+ #movie #stage{max-height:unset}
+ [data-view=fast] #chapters{display:flex;gap:2px}
+ #fastTip{font-size:13px}
+ #guideParts .name{font-size:12.5px}
+ #guideParts .part{padding:8px 6px}
+ .part .num{min-width:26px}
+}
+@container player (max-width:570px){
+ .guideHeader .ref{font-size:18px;gap:6px}
+ .ref>span:first-child{display:none}
+ .guideHeader .stepId{padding:0 7px;font-size:11px}
+ .exercise{padding:20px 0;gap:16px}
+ #fieldHolder{height:84px}
+ #pad{gap:6px}
+ #pad button{font-size:17px;min-height:43px}
+ .practiceArea{gap:18px}
+ .message{font-size:14px;padding:10px 12px;min-height:64px}
+ .guideBottom{padding:12px;gap:4px}
+ .guideBottom .orig{font-size:12px;gap:4px;padding:3px 6px}
+ .guideBottom .orig svg{width:16px;height:16px}
+ #guideNext{min-width:99px;padding:0 13px}
+ #guideBack span{display:none}
+ .fractionBoard{width:92%}
+}
+@container player (max-width:365px){
+ .guideBottom{padding:10px 8px;gap:1px}
+ .guideBottom .orig{padding:0 3px;font-size:12px}
+ .guideHeader .ref{font-size:16px}
+ #undo svg{display:none}
+ #guideNext{min-width:85px;padding:0 8px}
+ #fieldHolder{max-width:42%;min-width:95px}
+ .message{font-size:13px}
+ .exercise h2{font-size:16px}
+ .shortAnswer .lhs{font-size:27px}
+}
+@media(max-width:365px){
+ .modeNav button{font-size:12px;gap:4px}
+ .modeNav button svg{height:14px;width:14px}
+ #practicePanel .screen{padding:11px}
+}
+@media(max-height:580px) and (orientation:landscape){
+ #movie #stage{min-height:120px;max-height:34vh}
+ #movie .under{min-height:64px}
+ #movie .screen{padding-top:5px}
+}
